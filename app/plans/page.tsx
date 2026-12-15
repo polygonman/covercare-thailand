@@ -57,6 +57,9 @@ export default function PlansPage() {
                   </Link>
                   {/* Body */}
                   <div className="p-6 flex flex-col gap-4 flex-1" style={{ background: "var(--glass-bg)" }}>
+                    {p.notice && (
+                      <div className="rounded-xl px-4 py-3 text-sm" role="note" style={{ background: "#FFF6E5", border: "1px solid #F5D58A", color: "#7A4F00", lineHeight: 1.5 }}>{p.notice}</div>
+                    )}
                     <p className="text-sm leading-relaxed" style={{ color: "var(--ink-600)" }}>{p.positioning}</p>
                     <div>
                       <div className="text-xs text-ink-400">All-in from, e.g. age 35 male</div>

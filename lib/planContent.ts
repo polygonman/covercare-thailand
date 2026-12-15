@@ -16,6 +16,7 @@ export interface PlanContent {
   image: string
   brochure: string
   accent: string // overlay gradient for the card/hero
+  notice?: string // time-sensitive note shown on the card and detail page
 }
 
 export const PLAN_CONTENT: PlanContent[] = [
@@ -54,6 +55,8 @@ export const PLAN_CONTENT: PlanContent[] = [
     image: "/plan-images/double-care.jpg",
     brochure: "/brochures/my-double-care.pdf",
     accent: "linear-gradient(120deg, rgba(2,132,122,0.82), rgba(8,47,73,0.88))",
+    notice:
+      "Closing soon to new applicants. From next year, new health plans in Thailand are expected to include co-payment — apply while Double Care is still open to keep its current terms.",
   },
   {
     slug: "my-double-care-15m",
@@ -90,6 +93,8 @@ export const PLAN_CONTENT: PlanContent[] = [
     image: "/plan-images/double-care.jpg",
     brochure: "/brochures/my-double-care.pdf",
     accent: "linear-gradient(120deg, rgba(0,66,128,0.82), rgba(8,30,66,0.9))",
+    notice:
+      "Closing soon to new applicants. From next year, new health plans in Thailand are expected to include co-payment — apply while Double Care is still open to keep its current terms.",
   },
   {
     slug: "first-class-ultra-80m",

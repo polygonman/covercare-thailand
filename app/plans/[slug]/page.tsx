@@ -64,6 +64,14 @@ export default async function PlanDetail({ params }: { params: Promise<{ slug: s
           </div>
         </section>
 
+        {p.notice && (
+          <section className="pb-4">
+            <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
+              <div className="rounded-xl px-4 py-3 text-sm" role="note" style={{ background: "#FFF6E5", border: "1px solid #F5D58A", color: "#7A4F00", lineHeight: 1.5 }}>{p.notice}</div>
+            </div>
+          </section>
+        )}
+
         {/* Best for */}
         <section className="pb-4">
           <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
