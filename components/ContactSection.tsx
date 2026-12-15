@@ -29,7 +29,7 @@ const channels = [
     external: false,
   },
   {
-    href: "#contact",
+    href: `https://wa.me/66611965363?text=${encodeURIComponent("Hi! I'd like to book a free 30-minute call about health insurance. My preferred day and time is: ")}`,
     iconStyle: { background: "linear-gradient(160deg, var(--navy-600), var(--navy-900))" },
     icon: Calendar,
     label: "Book a 30-min call",

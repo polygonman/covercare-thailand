@@ -32,37 +32,70 @@ export async function POST(request: Request) {
     createdAt: new Date().toISOString(),
   }
 
-  // Fan out to all destinations in parallel
-  const tasks: Promise<unknown>[] = []
+  const results = await deliverLead(lead)
 
-  // Formspree — always on, delivers to covercareTH@gmail.com
-  tasks.push(
-    (async () => {
-      const form = new FormData()
-      Object.entries({ ...lead, needs: lead.needs.join(", ") }).forEach(([k, v]) =>
-        form.append(k, String(v))
-      )
-      await fetch("https://formspree.io/f/xzdodkda", {
-        method: "POST",
-        body: form,
-        headers: { Accept: "application/json" },
-      })
-    })()
-  )
-
-  // Notion CRM — when credentials are configured
-  tasks.push(import("@/lib/notion").then(({ createLeadRow }) => createLeadRow(lead)))
-
-  // Resend emails — when API key is configured
-  if (process.env.RESEND_API_KEY) {
-    tasks.push(
-      import("@/lib/email").then(({ sendLeadNotification, sendLeadConfirmation }) =>
-        Promise.all([sendLeadNotification(lead), sendLeadConfirmation(lead)])
-      )
-    )
+  // A lead only counts as received if at least one channel that a human reads
+  // actually accepted it. Before, every failure was swallowed and the visitor
+  // always saw "Thank you!" — so a broken Formspree/email setup lost leads silently.
+  if (!results.formspree && !results.email && !results.notion) {
+    console.error("[contact] Lead NOT delivered to any channel", { results })
+    return NextResponse.json({ error: "Delivery failed", delivered: results }, { status: 502 })
   }
 
-  await Promise.allSettled(tasks)
+  return NextResponse.json({ success: true, score: lead.score, delivered: results })
+}
 
-  return NextResponse.json({ success: true, score: lead.score })
+type DeliveryResults = { formspree: boolean; notion: boolean; email: boolean }
+
+async function deliverLead(lead: Lead): Promise<DeliveryResults> {
+  const [formspree, notion, email] = await Promise.all([
+    sendToFormspree(lead),
+    import("@/lib/notion")
+      .then(({ createLeadRow }) => createLeadRow(lead))
+      .catch((err) => {
+        console.error("[notion] Error:", err)
+        return false
+      }),
+    process.env.RESEND_API_KEY
+      ? import("@/lib/email")
+          .then(({ sendLeadNotification, sendLeadConfirmation }) =>
+            Promise.all([sendLeadNotification(lead), sendLeadConfirmation(lead)])
+          )
+          .then(([notified]) => notified)
+          .catch((err) => {
+            console.error("[email] Error:", err)
+            return false
+          })
+      : skipped("[email] Skipped — RESEND_API_KEY not set at runtime"),
+  ])
+  console.log("[contact] Lead delivery", { formspree, notion, email })
+  return { formspree, notion, email }
+}
+
+// Formspree — always on, delivers to covercareTH@gmail.com
+async function sendToFormspree(lead: Lead): Promise<boolean> {
+  try {
+    const form = new FormData()
+    Object.entries({ ...lead, needs: lead.needs.join(", ") }).forEach(([k, v]) =>
+      form.append(k, String(v))
+    )
+    const res = await fetch("https://formspree.io/f/xzdodkda", {
+      method: "POST",
+      body: form,
+      headers: { Accept: "application/json" },
+    })
+    if (!res.ok) {
+      console.error("[formspree] Failed:", res.status, await res.text().catch(() => ""))
+      return false
+    }
+    return true
+  } catch (err) {
+    console.error("[formspree] Error:", err)
+    return false
+  }
+}
+
+async function skipped(reason: string): Promise<boolean> {
+  console.log(reason)
+  return false
 }

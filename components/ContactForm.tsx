@@ -23,6 +23,20 @@ const schema = z.object({
 
 type FormData = z.infer<typeof schema>
 
+function whatsAppFallbackText(lead: FormData | null): string {
+  if (!lead) return "Hi! I tried to send the quote form on your website but it didn't go through."
+  const lines = [
+    "Hi! I tried to send the quote form on your website but it didn't go through. My details:",
+    `Name: ${lead.name}`,
+    `Email: ${lead.email}`,
+    `WhatsApp: ${lead.whatsapp}`,
+    `Situation: ${SEGMENT_LABELS[lead.segment]}`,
+    `Needs: ${lead.needs.join(", ")}`,
+  ]
+  if (lead.message) lines.push(`Note: ${lead.message}`)
+  return lines.join("\n")
+}
+
 const STEPS = ["Who are you?", "What do you need?", "How can we reach you?"]
 
 const inputBase: React.CSSProperties = {
@@ -42,6 +56,7 @@ export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState("")
+  const [failedLead, setFailedLead] = useState<FormData | null>(null)
 
   const {
     register,
@@ -81,18 +96,21 @@ export default function ContactForm() {
   const onSubmit = async (data: FormData) => {
     setSubmitting(true)
     setError("")
+    setFailedLead(null)
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       })
-      if (!res.ok) throw new Error("Submission failed")
-      const json = await res.json()
+      const json = await res.json().catch(() => null)
+      // Only show "Thank you!" when the server confirms the lead was delivered.
+      if (!res.ok || !json?.success) throw new Error("Submission failed")
       Analytics.formCompleted(json.score ?? 0)
       setSubmitted(true)
     } catch {
-      setError("Something went wrong. Please try WhatsApp instead.")
+      setFailedLead(data)
+      setError("Sorry — your details didn't reach us. Please send them on WhatsApp instead so we don't miss you.")
     } finally {
       setSubmitting(false)
     }
@@ -308,7 +326,24 @@ export default function ContactForm() {
               />
             </div>
           </div>
-          {error && <p className="text-sm mt-2" style={{ color: "#D14343" }}>{error}</p>}
+          {error && (
+            <div
+              role="alert"
+              className="mt-4 rounded-xl px-4 py-3 text-sm"
+              style={{ background: "#FDECEC", border: "1px solid #F5C2C2", color: "#8A1C1C", lineHeight: 1.5 }}
+            >
+              <p className="font-semibold mb-1">Your request was not sent</p>
+              <p className="mb-3">{error}</p>
+              <WhatsAppLink
+                source="form_error"
+                href={`https://wa.me/66611965363?text=${encodeURIComponent(whatsAppFallbackText(failedLead))}`}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                style={{ background: "linear-gradient(160deg, #2EDF74, #25D366)" }}
+              >
+                Send my details on WhatsApp
+              </WhatsAppLink>
+            </div>
+          )}
           <p className="text-xs mt-3" style={{ color: "var(--ink-400)", lineHeight: 1.5 }}>
             By submitting, you agree to be contacted about your enquiry (PDPA). Your details stay with our small team — we never sell your data or send spam.
           </p>

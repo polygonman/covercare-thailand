@@ -11,11 +11,12 @@ function headers() {
   }
 }
 
-export async function createLeadRow(lead: Lead): Promise<void> {
+/** Returns true only when Notion actually created the row. */
+export async function createLeadRow(lead: Lead): Promise<boolean> {
   const dbId = process.env.NOTION_DATABASE_ID
   if (!dbId || !process.env.NOTION_TOKEN) {
-    console.log("[notion] Skipped — NOTION_TOKEN or NOTION_DATABASE_ID not set")
-    return
+    console.log("[notion] Skipped — NOTION_TOKEN or NOTION_DATABASE_ID not set at runtime")
+    return false
   }
 
   const body = {
@@ -41,6 +42,8 @@ export async function createLeadRow(lead: Lead): Promise<void> {
 
   if (!res.ok) {
     const err = await res.text()
-    console.error("[notion] Failed to create row:", err)
+    console.error("[notion] Failed to create row:", res.status, err)
+    return false
   }
+  return true
 }

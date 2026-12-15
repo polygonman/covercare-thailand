@@ -1,19 +1,20 @@
 "use client"
 
 import { useState } from "react"
+import { Download } from "lucide-react"
 import { Analytics } from "@/lib/analytics"
 
+/** The guide lives in /public, so it is served at the site root. */
+export const GUIDE_PDF_PATH = "/expat-guide.pdf"
+
 export default function GuideForm() {
-  const [submitted, setSubmitted] = useState(false)
+  const [unlocked, setUnlocked] = useState(false)
   const [submitting, setSubmitting] = useState(false)
-  const [error, setError] = useState("")
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setSubmitting(true)
-    setError("")
-    const form = e.currentTarget
-    const data = new FormData(form)
+    const data = new FormData(e.currentTarget)
 
     try {
       const res = await fetch("https://formspree.io/f/xzdodkda", {
@@ -21,34 +22,37 @@ export default function GuideForm() {
         body: data,
         headers: { Accept: "application/json" },
       })
-      if (!res.ok) throw new Error()
-      Analytics.guideDownloaded()
-      setSubmitted(true)
-    } catch {
-      setError("Something went wrong. Email me at covercareTH@gmail.com instead.")
+      if (!res.ok) console.error("[guide] Formspree rejected the request", res.status)
+    } catch (err) {
+      console.error("[guide] Could not reach Formspree", err)
     } finally {
+      // Give the visitor the guide either way — they did their part.
+      setUnlocked(true)
       setSubmitting(false)
     }
   }
 
-  if (submitted) {
+  if (unlocked) {
     return (
       <div className="text-center py-6">
-        <div className="text-4xl mb-3">📬</div>
-        <h3 className="font-bold text-gray-900 text-lg mb-2">Check your inbox!</h3>
-        <p className="text-gray-500 text-sm mb-4">
-          The guide is on its way. While you wait —
-        </p>
+        <div className="w-12 h-12 mx-auto mb-3 bg-teal-50 border border-teal-100 rounded-xl flex items-center justify-center">
+          <Download size={22} className="text-teal-700" />
+        </div>
+        <h3 className="font-bold text-gray-900 text-lg mb-2">Your guide is ready</h3>
+        <p className="text-gray-500 text-sm mb-5">Download it now and keep it for when you need it.</p>
         <a
-          href="/contact"
-          className="inline-block bg-sky-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-sky-600 transition-colors"
+          href={GUIDE_PDF_PATH}
+          download
+          onClick={() => Analytics.guideDownloaded()}
+          className="inline-flex items-center gap-2 bg-sky-600 text-white px-6 py-3 rounded-lg text-sm font-semibold hover:bg-sky-700 transition-colors"
         >
-          Book a free consultation →
+          <Download size={16} />
+          Download the guide (PDF)
         </a>
-        <p className="mt-4 text-xs text-gray-400">
-          Can&apos;t find the email? Check spam or{" "}
-          <a href="/public/expat-guide.pdf" download className="text-sky-600 underline">
-            download directly
+        <p className="mt-5 text-sm text-gray-500">
+          Questions after reading it?{" "}
+          <a href="/contact" className="text-sky-600 underline">
+            Book a free consultation
           </a>
           .
         </p>
@@ -78,16 +82,15 @@ export default function GuideForm() {
           className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
         />
       </div>
-      {error && <p className="text-red-500 text-xs">{error}</p>}
       <button
         type="submit"
         disabled={submitting}
-        className="w-full bg-sky-600 text-white py-3 rounded-lg font-semibold hover:bg-sky-600 transition-colors disabled:opacity-50"
+        className="w-full bg-sky-600 text-white py-3 rounded-lg font-semibold hover:bg-sky-700 transition-colors disabled:opacity-50"
       >
-        {submitting ? "Sending..." : "Send Me the Free Guide →"}
+        {submitting ? "One moment..." : "Get the Free Guide →"}
       </button>
       <p className="text-xs text-gray-400 text-center">
-        No spam. Just the guide and the occasional useful tip.
+        No spam. We never sell or share your details.
       </p>
     </form>
   )
