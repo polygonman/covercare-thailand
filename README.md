@@ -17,7 +17,7 @@
 | Fonts | Plus Jakarta Sans (headings) + Inter (body) via `next/font/google` |
 | Forms | React Hook Form + Zod |
 | Email | Resend |
-| CRM | Notion (lead capture via API) |
+| CRM | Google Sheet "ติดตามลูกค้า | ดอท", tab "ลีดจากเว็บ" (via Apps Script web app) |
 | Analytics | Google Analytics 4 + PostHog |
 | Testing | Vitest (unit) + Playwright (E2E) |
 | Deployment | Netlify (auto-deploy from `main`) |
@@ -45,8 +45,8 @@ npm run dev
 | Variable | Required | Description |
 |---|---|---|
 | `RESEND_API_KEY` | Yes (production) | Email API from [resend.com](https://resend.com) |
-| `NOTION_TOKEN` | Yes (production) | Notion integration token for CRM |
-| `NOTION_DATABASE_ID` | Yes (production) | Notion database ID for lead storage |
+| `SHEETS_WEBHOOK_URL` | Yes (production) | Web app URL of the Apps Script in the lead sheet (see `scripts/sheets-lead-webhook.gs`) |
+| `SHEETS_WEBHOOK_SECRET` | Yes (production) | Same secret text as `SECRET` in the Apps Script |
 | `NEXT_PUBLIC_GA_ID` | Optional | Google Analytics 4 measurement ID |
 | `NEXT_PUBLIC_POSTHOG_KEY` | Optional | PostHog project API key |
 | `NEXT_PUBLIC_POSTHOG_HOST` | Optional | PostHog instance host |
@@ -87,7 +87,7 @@ covercare-thailand/
 │   ├── layout.tsx            # Root layout, fonts, metadata
 │   ├── sitemap.ts            # Auto-generated sitemap
 │   ├── robots.ts             # Robots.txt
-│   └── api/contact/route.ts  # Form submission → Resend + Notion
+│   └── api/contact/route.ts  # Form submission → Formspree + Resend + Google Sheet
 ├── components/
 │   ├── Navbar.tsx            # Sticky navigation with mobile menu
 │   ├── Hero.tsx              # Above-fold hero with trust stats
@@ -112,7 +112,7 @@ covercare-thailand/
 │   ├── analytics.ts          # GA4 + PostHog event helpers
 │   ├── articles.ts           # Blog article data
 │   ├── email.ts              # Resend email helpers
-│   └── notion.ts             # Notion CRM integration
+│   └── sheets.ts             # Google Sheet lead row (Apps Script web app)
 ├── types/
 │   └── lead.ts               # Lead type, segment labels, scoring
 └── tests/
@@ -168,8 +168,8 @@ Auto-deploys on push to `main` via GitHub Actions → Netlify.
 
 Add these secrets in **GitHub → Settings → Secrets → Actions:**
 - `RESEND_API_KEY`
-- `NOTION_TOKEN`
-- `NOTION_DATABASE_ID`
+- `SHEETS_WEBHOOK_URL`
+- `SHEETS_WEBHOOK_SECRET`
 - `NETLIFY_AUTH_TOKEN`
 - `NETLIFY_SITE_ID`
 

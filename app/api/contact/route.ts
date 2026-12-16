@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { z } from "zod"
 import { scoreLead } from "@/types/lead"
 import type { Lead } from "@/types/lead"
+import { appendLeadToSheet } from "@/lib/sheets"
 
 const schema = z.object({
   name: z.string().min(2),
@@ -37,7 +38,7 @@ export async function POST(request: Request) {
   // A lead only counts as received if at least one channel that a human reads
   // actually accepted it. Before, every failure was swallowed and the visitor
   // always saw "Thank you!" — so a broken Formspree/email setup lost leads silently.
-  if (!results.formspree && !results.email && !results.notion) {
+  if (!results.formspree && !results.email && !results.sheet) {
     console.error("[contact] Lead NOT delivered to any channel", { results })
     return NextResponse.json({ error: "Delivery failed", delivered: results }, { status: 502 })
   }
@@ -45,17 +46,12 @@ export async function POST(request: Request) {
   return NextResponse.json({ success: true, score: lead.score, delivered: results })
 }
 
-type DeliveryResults = { formspree: boolean; notion: boolean; email: boolean }
+type DeliveryResults = { formspree: boolean; sheet: boolean; email: boolean }
 
 async function deliverLead(lead: Lead): Promise<DeliveryResults> {
-  const [formspree, notion, email] = await Promise.all([
+  const [formspree, sheet, email] = await Promise.all([
     sendToFormspree(lead),
-    import("@/lib/notion")
-      .then(({ createLeadRow }) => createLeadRow(lead))
-      .catch((err) => {
-        console.error("[notion] Error:", err)
-        return false
-      }),
+    appendLeadToSheet(lead),
     process.env.RESEND_API_KEY
       ? import("@/lib/email")
           .then(({ sendLeadNotification, sendLeadConfirmation }) =>
@@ -68,8 +64,8 @@ async function deliverLead(lead: Lead): Promise<DeliveryResults> {
           })
       : skipped("[email] Skipped — RESEND_API_KEY not set at runtime"),
   ])
-  console.log("[contact] Lead delivery", { formspree, notion, email })
-  return { formspree, notion, email }
+  console.log("[contact] Lead delivery", { formspree, sheet, email })
+  return { formspree, sheet, email }
 }
 
 // Formspree — always on, delivers to covercareTH@gmail.com
