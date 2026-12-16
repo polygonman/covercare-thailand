@@ -14,7 +14,8 @@ export interface PlanContent {
   coverageLabel: string
   network: string
   image: string
-  brochure: string
+  brochure: string // official Thai brochure
+  brochureEn?: string // unofficial English translation, if we have one
   accent: string // overlay gradient for the card/hero
   notice?: string // time-sensitive note shown on the card and detail page
 }
@@ -130,6 +131,7 @@ export const PLAN_CONTENT: PlanContent[] = [
     network: "All hospitals · Platinum",
     image: "/plan-images/first-class.jpg",
     brochure: "/brochures/first-class-ultra-all.pdf",
+    brochureEn: "/brochures/first-class-ultra-all-en.pdf",
     accent: "linear-gradient(120deg, rgba(120,86,20,0.78), rgba(10,22,46,0.92))",
   },
   {
@@ -166,8 +168,12 @@ export const PLAN_CONTENT: PlanContent[] = [
     network: "All hospitals · Beyond Platinum",
     image: "/plan-images/first-class.jpg",
     brochure: "/brochures/first-class-ultra-all.pdf",
+    brochureEn: "/brochures/first-class-ultra-all-en.pdf",
     accent: "linear-gradient(120deg, rgba(67,40,120,0.8), rgba(8,16,40,0.92))",
   },
 ]
 
 export const planBySlug = (slug: string) => PLAN_CONTENT.find((p) => p.slug === slug)
+
+export const BROCHURE_EN_NOTE =
+  "The English brochure is an unofficial translation for reference only. The official Thai brochure and the policy wording take precedence."

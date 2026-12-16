@@ -4,9 +4,9 @@ import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import FloatingCTA from "@/components/FloatingCTA"
 import WhatsAppLink from "@/components/WhatsAppLink"
-import { PLAN_CONTENT } from "@/lib/planContent"
+import { PLAN_CONTENT, BROCHURE_EN_NOTE } from "@/lib/planContent"
 import { annualPremium, mainContract, thb } from "@/lib/quickRates"
-import { ArrowRight, FileDown, MessageCircle, Check } from "lucide-react"
+import { ArrowRight, FileDown, MessageCircle, Check, Languages } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "The Best Allianz Health Plans for Foreigners in Thailand — Plans & Rates | CoverCare",
@@ -71,12 +71,17 @@ export default function PlansPage() {
                       </Link>
                       <div className="flex gap-2">
                         <a href={p.brochure} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-semibold transition-opacity hover:opacity-80" style={{ color: "var(--navy-700)", background: "var(--ink-100)" }}>
-                          <FileDown size={13} /> Brochure
+                          <FileDown size={13} /> {p.brochureEn ? "Brochure (Thai)" : "Brochure"}
                         </a>
                         <WhatsAppLink source="plans_card" href={wa(`Hi! I'm interested in ${p.name}. Could you send a real quote?`)} className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-semibold text-white transition-opacity hover:opacity-90" style={{ background: "linear-gradient(160deg,#2EDF74,#25D366)" }}>
                           <MessageCircle size={13} /> Quote
                         </WhatsAppLink>
                       </div>
+                      {p.brochureEn && (
+                        <a href={p.brochureEn} target="_blank" rel="noopener noreferrer" title={BROCHURE_EN_NOTE} className="flex items-center justify-center gap-1.5 text-xs font-semibold underline-offset-2 hover:underline" style={{ color: "var(--navy-700)" }}>
+                          <Languages size={13} /> English brochure (unofficial translation)
+                        </a>
+                      )}
                     </div>
                   </div>
                 </div>

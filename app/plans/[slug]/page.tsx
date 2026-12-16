@@ -6,8 +6,8 @@ import Footer from "@/components/Footer"
 import FloatingCTA from "@/components/FloatingCTA"
 import RateTable from "@/components/RateTable"
 import WhatsAppLink from "@/components/WhatsAppLink"
-import { PLAN_CONTENT, planBySlug } from "@/lib/planContent"
-import { Check, AlertCircle, Lightbulb, FileDown, MessageCircle, Phone, Mail, ArrowLeft } from "lucide-react"
+import { PLAN_CONTENT, planBySlug, BROCHURE_EN_NOTE } from "@/lib/planContent"
+import { Check, AlertCircle, Lightbulb, FileDown, MessageCircle, Phone, Mail, ArrowLeft, Languages } from "lucide-react"
 import LineLink from "@/components/LineLink"
 
 const wa = (t: string) => `https://wa.me/66611965363?text=${encodeURIComponent(t)}`
@@ -59,8 +59,14 @@ export default async function PlanDetail({ params }: { params: Promise<{ slug: s
               <MessageCircle size={16} strokeWidth={2.5} /> Get my real quote
             </WhatsAppLink>
             <a href={p.brochure} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-opacity hover:opacity-80" style={{ color: "var(--navy-700)", background: "var(--ink-100)" }}>
-              <FileDown size={15} /> Download brochure (PDF)
+              <FileDown size={15} /> {p.brochureEn ? "Brochure in Thai (official PDF)" : "Download brochure (PDF)"}
             </a>
+            {p.brochureEn && (
+              <a href={p.brochureEn} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-opacity hover:opacity-80" style={{ color: "var(--navy-700)", background: "var(--ink-100)" }}>
+                <Languages size={15} /> Brochure in English (unofficial translation)
+              </a>
+            )}
+            {p.brochureEn && <p className="basis-full text-xs" style={{ color: "var(--ink-500)" }}>{BROCHURE_EN_NOTE}</p>}
           </div>
         </section>
 
