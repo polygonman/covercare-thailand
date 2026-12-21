@@ -12,9 +12,12 @@ import {
   hospitalsByProvince,
 } from "@/lib/hospitals-data"
 import type { Hospital } from "@/lib/hospitals-data"
+import { guideFor } from "@/lib/province-guides"
+import type { ProvinceFaq } from "@/lib/province-guides"
 import {
   MapPin, Star, Phone, ExternalLink, Award,
-  Building2, ChevronRight, MessageCircle, ArrowLeft
+  Building2, ChevronRight, MessageCircle, ArrowLeft,
+  Info, Stethoscope, Navigation, HelpCircle, CheckCircle2
 } from "lucide-react"
 
 const BASE = "https://www.thaicovercare.com"
@@ -23,6 +26,63 @@ const BASE = "https://www.thaicovercare.com"
 export function generateStaticParams() {
   const provinces = [...new Set(hospitals.map((h) => h.province))]
   return provinces.map((p) => ({ province: provinceToSlug(p) }))
+}
+
+// ─── Province helpers ───────────────────────────────────────────────────────
+function centroid(hs: Hospital[]): { lat: number; lng: number } | null {
+  const pts = hs.filter((h) => h.lat && h.lng)
+  if (!pts.length) return null
+  return {
+    lat: pts.reduce((s, h) => s + (h.lat as number), 0) / pts.length,
+    lng: pts.reduce((s, h) => s + (h.lng as number), 0) / pts.length,
+  }
+}
+
+function distanceKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
+  const R = 6371
+  const dLat = ((b.lat - a.lat) * Math.PI) / 180
+  const dLng = ((b.lng - a.lng) * Math.PI) / 180
+  const x =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos((a.lat * Math.PI) / 180) * Math.cos((b.lat * Math.PI) / 180) * Math.sin(dLng / 2) ** 2
+  return 2 * R * Math.asin(Math.sqrt(x))
+}
+
+/** Nearby provinces with researched (Premier) hospitals, by straight-line distance. */
+function nearbyCentres(province: string, hs: Hospital[]) {
+  const here = centroid(hs)
+  if (!here) return []
+  return [...new Set(hospitals.map((h) => h.province))]
+    .filter((p) => p !== province)
+    .map((p) => {
+      const phs = hospitalsByProvince(p)
+      const c = centroid(phs)
+      return {
+        name: p,
+        slug: provinceToSlug(p),
+        premier: phs.filter((h) => h.tier === "Premier").length,
+        total: phs.length,
+        km: c ? distanceKm(here, c) : Infinity,
+      }
+    })
+    .filter((p) => p.premier > 0 && Number.isFinite(p.km))
+    .sort((a, b) => a.km - b.km)
+    .slice(0, 3)
+}
+
+function provinceFaqs(province: string, hs: Hospital[]): ProvinceFaq[] {
+  const guide = guideFor(province)
+  const generated: ProvinceFaq[] = [
+    {
+      q: `How do I check that a hospital in ${province} will bill my insurance directly?`,
+      a: `Our directory lists ${hs.length} hospital${hs.length !== 1 ? "s" : ""} in ${province}. Allianz Ayudhya updates its hospital network list several times a year, and some hospitals offer cashless service only under certain conditions. Before a planned admission, check with the hospital's insurance desk or message us and we will confirm it for you.`,
+    },
+    {
+      q: `Are outpatient visits in ${province} covered?`,
+      a: `It depends on your plan. Some health plans cover in-patient stays only, and doctor visits without an overnight stay need an outpatient (OPD) benefit. Check your policy schedule, or ask us to look at it with you.`,
+    },
+  ]
+  return [...(guide?.faqs ?? []), ...generated]
 }
 
 // ─── Metadata ──────────────────────────────────────────────────────────────────
@@ -39,7 +99,10 @@ export async function generateMetadata({
   const premier = hs.filter((h) => h.tier === "Premier")
 
   const title = `Health Insurance Hospitals in ${province} — Allianz Ayudhya Network`
-  const description = `Find all ${hs.length} Allianz Ayudhya Life in-network hospital${hs.length !== 1 ? "s" : ""} in ${province}${premier.length ? `, including ${premier.length} Premier-researched hospital${premier.length !== 1 ? "s" : ""}` : ""}. Direct billing — pay nothing upfront at any location.`
+  const guide = guideFor(province)
+  const description = guide
+    ? guide.meta
+    : `Find all ${hs.length} Allianz Ayudhya Life in-network hospital${hs.length !== 1 ? "s" : ""} in ${province}${premier.length ? `, including ${premier.length} Premier-researched hospital${premier.length !== 1 ? "s" : ""}` : ""}.`
 
   return {
     title,
@@ -96,6 +159,26 @@ function ProvinceJsonLd({ province, hs }: { province: string; hs: Hospital[] }) 
             "@type": "ListItem",
             position: i + 1,
             item,
+          })),
+        }),
+      }}
+    />
+  )
+}
+
+function FaqJsonLd({ faqs }: { faqs: ProvinceFaq[] }) {
+  if (!faqs.length) return null
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
           })),
         }),
       }}
@@ -285,9 +368,14 @@ export default async function ProvincePage({
     `Hi! I'm in ${province} and looking for health insurance. Can you help?`
   )
 
+  const guide = guideFor(province)
+  const nearby = nearbyCentres(province, hs)
+  const faqs = provinceFaqs(province, hs)
+
   return (
     <>
       <ProvinceJsonLd province={province} hs={hs} />
+      <FaqJsonLd faqs={faqs} />
       <Navbar />
       <main className="pt-16">
         {/* Hero */}
@@ -333,6 +421,39 @@ export default async function ProvincePage({
         </section>
 
         <div className="max-w-5xl mx-auto px-4 py-12">
+          {/* Province guide */}
+          {guide && (
+            <section className="mb-14 grid gap-6 md:grid-cols-5">
+              <div className="md:col-span-3">
+                <div className="flex items-center gap-3 mb-4">
+                  <Info className="w-5 h-5 text-sky-600" />
+                  <h2 className="text-2xl font-bold text-slate-900">
+                    Healthcare in {province} for foreigners
+                  </h2>
+                </div>
+                <p className="text-slate-600 leading-relaxed mb-4">{guide.intro}</p>
+                <div className="flex items-center gap-2 mb-2 mt-6">
+                  <Stethoscope className="w-4 h-4 text-sky-600" />
+                  <h3 className="font-semibold text-slate-900">What care is available locally</h3>
+                </div>
+                <p className="text-slate-600 leading-relaxed">{guide.care}</p>
+              </div>
+              <div className="md:col-span-2 bg-slate-50 rounded-2xl border border-slate-100 p-5 self-start">
+                <h3 className="font-semibold text-slate-900 mb-3">
+                  Practical tips for {province}
+                </h3>
+                <ul className="space-y-3">
+                  {guide.tips.map((t) => (
+                    <li key={t} className="flex gap-2 text-sm text-slate-600 leading-relaxed">
+                      <CheckCircle2 className="w-4 h-4 text-sky-600 flex-shrink-0 mt-0.5" />
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          )}
+
           {/* Premier hospitals */}
           {premier.length > 0 && (
             <section className="mb-14">
@@ -371,6 +492,55 @@ export default async function ProvincePage({
               </p>
               <div className="bg-white rounded-2xl border border-slate-100 shadow-sm px-5 py-2">
                 {standard.map((h) => <StandardRow key={h.id} h={h} />)}
+              </div>
+            </section>
+          )}
+
+          {/* Nearby centres */}
+          {nearby.length > 0 && (
+            <section className="mb-14">
+              <div className="flex items-center gap-3 mb-2">
+                <Navigation className="w-5 h-5 text-sky-600" />
+                <h2 className="text-2xl font-bold text-slate-900">
+                  Nearest provinces with more hospital choice
+                </h2>
+              </div>
+              <p className="text-slate-500 text-sm mb-5">
+                Provinces near {province} that have researched Premier hospitals. Distances are approximate straight-line distances between hospital areas, not driving distances.
+              </p>
+              <div className="grid gap-3 md:grid-cols-3">
+                {nearby.map((p) => (
+                  <Link
+                    key={p.slug}
+                    href={`/hospitals/${p.slug}`}
+                    className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition-all p-4"
+                  >
+                    <div className="font-semibold text-slate-900">{p.name}</div>
+                    <div className="text-sm text-slate-500">
+                      About {Math.max(10, Math.round(p.km / 10) * 10)} km · {p.total} hospital{p.total !== 1 ? "s" : ""}, {p.premier} Premier
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* FAQ */}
+          {faqs.length > 0 && (
+            <section className="mb-14">
+              <div className="flex items-center gap-3 mb-4">
+                <HelpCircle className="w-5 h-5 text-sky-600" />
+                <h2 className="text-2xl font-bold text-slate-900">
+                  Questions about hospitals in {province}
+                </h2>
+              </div>
+              <div className="bg-white rounded-2xl border border-slate-100 shadow-sm divide-y divide-slate-100">
+                {faqs.map((f) => (
+                  <div key={f.q} className="p-5">
+                    <h3 className="font-semibold text-slate-900 mb-2">{f.q}</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">{f.a}</p>
+                  </div>
+                ))}
               </div>
             </section>
           )}
