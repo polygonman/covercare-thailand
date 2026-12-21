@@ -48,12 +48,23 @@ function distanceKm(a: { lat: number; lng: number }, b: { lat: number; lng: numb
   return 2 * R * Math.asin(Math.sqrt(x))
 }
 
+// Provinces on opposite shores of the Gulf of Thailand look close in a straight
+// line but are far apart by road, so never suggest one for the other.
+const EAST_GULF = new Set(["Chonburi", "Rayong", "Trat", "Sa Kaeo"])
+const WEST_GULF = new Set([
+  "Prachuap Khiri Khan", "Phetchaburi", "Chumphon", "Surat Thani",
+  "Nakhon Si Thammarat", "Songkhla",
+])
+function acrossGulf(a: string, b: string) {
+  return (EAST_GULF.has(a) && WEST_GULF.has(b)) || (WEST_GULF.has(a) && EAST_GULF.has(b))
+}
+
 /** Nearby provinces with researched (Premier) hospitals, by straight-line distance. */
 function nearbyCentres(province: string, hs: Hospital[]) {
   const here = centroid(hs)
   if (!here) return []
   return [...new Set(hospitals.map((h) => h.province))]
-    .filter((p) => p !== province)
+    .filter((p) => p !== province && !acrossGulf(province, p))
     .map((p) => {
       const phs = hospitalsByProvince(p)
       const c = centroid(phs)
