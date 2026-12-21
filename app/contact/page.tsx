@@ -9,6 +9,7 @@ import HospitalRecommender from "@/components/HospitalRecommender"
 export const metadata: Metadata = {
   title: "Contact — CoverCare Thailand",
   description: "Book a free consultation with our team — English-speaking health insurance advisors for foreigners in Thailand. WhatsApp, LINE, or email.",
+  alternates: { canonical: "https://www.thaicovercare.com/contact" },
 }
 
 export default function ContactPage() {
