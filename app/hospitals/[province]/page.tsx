@@ -10,6 +10,7 @@ import {
   provinceToSlug,
   slugToProvince,
   hospitalsByProvince,
+  NETWORK_LIST_DATE_LABEL,
 } from "@/lib/hospitals-data"
 import type { Hospital } from "@/lib/hospitals-data"
 import { guideFor } from "@/lib/province-guides"
@@ -50,7 +51,7 @@ function distanceKm(a: { lat: number; lng: number }, b: { lat: number; lng: numb
 
 // Provinces on opposite shores of the Gulf of Thailand look close in a straight
 // line but are far apart by road, so never suggest one for the other.
-const EAST_GULF = new Set(["Chonburi", "Rayong", "Trat", "Sa Kaeo"])
+const EAST_GULF = new Set(["Chonburi", "Rayong", "Trat", "Sa Kaeo", "Chanthaburi", "Chachoengsao", "Prachin Buri"])
 const WEST_GULF = new Set([
   "Prachuap Khiri Khan", "Phetchaburi", "Chumphon", "Surat Thani",
   "Nakhon Si Thammarat", "Songkhla",
@@ -284,6 +285,10 @@ function PremierCard({ h }: { h: Hospital }) {
         </div>
       )}
 
+      {h.networkNote && (
+        <p className="text-xs text-amber-700 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 mb-3">{h.networkNote}</p>
+      )}
+
       {/* Summary */}
       {h.summary && (
         <p className="text-sm text-slate-600 mb-4 leading-relaxed line-clamp-3">{h.summary}</p>
@@ -323,6 +328,7 @@ function StandardRow({ h }: { h: Hospital }) {
       <div className="flex-1 min-w-0">
         <p className="font-medium text-slate-800 text-sm">{h.name}</p>
         {h.nameTh && <p className="text-xs text-slate-400">{h.nameTh}</p>}
+        {h.networkNote && <p className="text-xs text-amber-700 mt-0.5">{h.networkNote}</p>}
       </div>
       <div className="flex items-center gap-2 flex-shrink-0">
         {h.googleRating && (
@@ -406,8 +412,11 @@ export default async function ProvincePage({
               Hospitals in {province}
             </h1>
             <p className="text-sky-100 text-lg mb-8 max-w-2xl">
-              {hs.length} Allianz Ayudhya Life in-network hospital{hs.length !== 1 ? "s" : ""} in {province}.
-              Direct billing at all locations — you pay nothing upfront.
+              {hs.length} Allianz Ayudhya network hospital{hs.length !== 1 ? "s" : ""} in {province}.
+              Cashless (direct billing) is available at network hospitals, subject to your policy terms.
+            </p>
+            <p className="text-navy-300 text-sm -mt-5 mb-8">
+              Hospital list as of {NETWORK_LIST_DATE_LABEL}, from Allianz Ayudhya&apos;s official hospital network list.
             </p>
             {/* Stats */}
             <div className="flex flex-wrap gap-8">
@@ -499,7 +508,7 @@ export default async function ProvincePage({
                 </span>
               </div>
               <p className="text-slate-500 text-sm mb-4">
-                All in-network for Allianz Ayudhya direct billing. Sorted by Google rating.
+                All on Allianz Ayudhya&apos;s hospital network list ({NETWORK_LIST_DATE_LABEL}). Sorted by Google rating.
               </p>
               <div className="bg-white rounded-2xl border border-slate-100 shadow-sm px-5 py-2">
                 {standard.map((h) => <StandardRow key={h.id} h={h} />)}

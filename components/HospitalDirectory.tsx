@@ -144,6 +144,9 @@ function StandardRow({ h }: { h: Hospital }) {
         <span className="text-xs text-slate-400">
           {h.nameTh ? `${h.nameTh} · ` : ""}{h.province}
         </span>
+        {h.networkNote && (
+          <span className="block text-xs text-amber-700 mt-0.5">{h.networkNote}</span>
+        )}
       </div>
       <StarRating rating={h.googleRating} />
       {h.mapsUrl ? (

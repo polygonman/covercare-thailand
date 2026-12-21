@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const benefits = [
   { icon: Headset, title: "24/7 Concierge", desc: "A real person on call any time — medical questions, appointment booking, or an emergency at 3am. You're never navigating the Thai healthcare system alone." },
-  { icon: CreditCard, title: "Cashless Claims Across Thailand", desc: "Direct billing at 226+ hospitals nationwide. Show your card, get treated, walk out — we settle with the hospital so you pay nothing upfront." },
+  { icon: CreditCard, title: "Cashless Claims Across Thailand", desc: "Direct billing at 340+ hospitals nationwide. Show your card, get treated, walk out — we settle with the hospital so you pay nothing upfront." },
   { icon: FileText, title: "Document Handling", desc: "Forms, receipts, medical reports, translations — we prepare and submit every claim document on your behalf. No paperwork headaches in a second language." },
   { icon: Stethoscope, title: "Doctor & Hospital Consulting", desc: "Not sure where to go or who to see? We help you choose the right hospital and specialist for your condition while you're here, not just at sign-up." },
   { icon: Sparkles, title: "Premium Allianz Events & Perks", desc: "Invitations to Allianz Ayudhya member activities, wellness events and partner perks — benefits beyond the policy itself." },

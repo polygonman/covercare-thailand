@@ -5,15 +5,15 @@ import FloatingCTA from "@/components/FloatingCTA"
 import HospitalDirectory from "@/components/HospitalDirectory"
 import HospitalRecommender from "@/components/HospitalRecommender"
 import CoverageChecker from "@/components/CoverageChecker"
-import { hospitals, provinces } from "@/lib/hospitals-data"
+import { hospitals, provinces, NETWORK_LIST_DATE_LABEL } from "@/lib/hospitals-data"
 import { MapPin, Building2, Globe } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Allianz Ayudhya Hospital Network in Thailand — 226 Hospitals",
+  title: `Allianz Ayudhya Hospital Network in Thailand — ${hospitals.length} Hospitals`,
   description:
-    "Find any of the 226 hospitals in the Allianz Ayudhya Life network across Thailand. Covers Bangkok, Chiang Mai, Phuket, Pattaya, and 57 provinces. Direct billing at all locations.",
+    `Find any of the ${hospitals.length} hospitals on the Allianz Ayudhya hospital network list (${NETWORK_LIST_DATE_LABEL}) across ${provinces.length} provinces, including Bangkok, Chiang Mai, Phuket and Pattaya.`,
   openGraph: {
-    title: "Allianz Ayudhya Hospital Network — 226 Hospitals Across Thailand",
+    title: `Allianz Ayudhya Hospital Network — ${hospitals.length} Hospitals Across Thailand`,
     description:
       "Browse every in-network hospital for your health insurance. Premier and Standard tiers with ratings, specialties, and Google Maps links.",
     url: "https://www.thaicovercare.com/hospitals",
@@ -41,15 +41,15 @@ export default function HospitalsPage() {
           <div className="max-w-6xl mx-auto px-4 text-center">
             <div className="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-1.5 text-sm font-medium mb-6">
               <span className="w-2 h-2 rounded-full bg-sky-300 animate-pulse" />
-              Allianz Ayudhya Life Network — Updated January 2024
+              Allianz Ayudhya hospital network list — as of {NETWORK_LIST_DATE_LABEL}
             </div>
             <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">
               {hospitals.length}+ Hospitals Across Thailand
             </h1>
             <p className="text-lg text-navy-200 max-w-2xl mx-auto mb-10">
-              Every hospital in the Allianz Ayudhya Life insurance network — from Bangkok&apos;s
-              international hospitals to provincial clinics. Direct billing at all locations means
-              you pay nothing upfront.
+              Every hospital on Allianz Ayudhya&apos;s hospital network list — from Bangkok&apos;s
+              international hospitals to provincial and university hospitals. Cashless (direct
+              billing) is available at network hospitals, subject to your policy terms.
             </p>
 
             {/* Stats */}

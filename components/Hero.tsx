@@ -7,7 +7,7 @@ import WhatsAppLink from "./WhatsAppLink"
 
 const trustStats = [
   { icon: Award, label: "Allianz Ayudhya Authorised" },
-  { icon: Building2, label: "226+ Hospital Network" },
+  { icon: Building2, label: "340+ Hospital Network" },
   { icon: Clock, label: "Direct billing — pay nothing upfront" },
 ]
 
@@ -81,7 +81,7 @@ export default function Hero() {
 
         {/* Meta pills */}
         <div className="flex flex-wrap gap-3 mt-10 justify-center md:justify-start">
-          {["Live · reply in 8 min", "226+ hospitals covered", "5+ yr claims team"].map((label, i) => (
+          {["Live · reply in 8 min", "340+ hospitals covered", "5+ yr claims team"].map((label, i) => (
             <span
               key={i}
               className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full text-ink-700"
