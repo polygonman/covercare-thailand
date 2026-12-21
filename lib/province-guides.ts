@@ -1,6 +1,6 @@
 // Hand-written guide text for each province page (/hospitals/[province]).
-// Written Dec 2026. Hospital names used here were checked against the
-// Allianz Ayudhya "OneAllianz Hospital Network List" dated 1 Dec 2026.
+// Written Dec 2026. Hospital names used here were checked against
+// Allianz Ayudhya's life-insurance hospital search on 21 Dec 2026.
 // Keep claims general: no bed counts, prices or accreditation claims that
 // were not checked. Always tell readers to confirm cashless cover before admission.
 
@@ -71,7 +71,7 @@ export const provinceGuides: Record<string, ProvinceGuide> = {
     intro:
       "Chiang Mai is Thailand's main hub for retirees and digital nomads outside Bangkok, with foreigners spread across Nimmanhaemin, the Old City, Santitham, Hang Dong and San Kamphaeng. It also serves as the medical centre for much of northern Thailand, so local hospitals are used to patients who speak English and to transfers from smaller provinces.",
     care:
-      "Bangkok Hospital Chiang Mai, Chiang Mai Ram, Rajavej Chiang Mai, McCormick and Central Chiangmai Memorial are the private hospitals expats use most. Chiang Mai University runs Maharaj Nakorn Chiang Mai, the north's main teaching hospital, and Sriphat Medical Center, its private-style service. Most complex care, including cardiac and cancer treatment, is available in the city, so a transfer to Bangkok is needed less often than in other provinces.",
+      "Bangkok Hospital Chiang Mai, Chiang Mai Ram, Rajavej Chiang Mai and McCormick are the private hospitals expats use most. Chiang Mai University runs Maharaj Nakorn Chiang Mai, the north's main teaching hospital, and Sriphat Medical Center, its private-style service. Most complex care, including cardiac and cancer treatment, is available in the city, so a transfer to Bangkok is needed less often than in other provinces.",
     tips: [
       "The haze season, roughly February to April, brings heavy smoke. People with asthma or heart and lung conditions often need extra doctor visits, so check your outpatient cover before it starts.",
       "Many retirees here hold plans bought years ago. Check that your plan's age limits and renewal terms still suit you before you need a hospital.",
@@ -161,7 +161,7 @@ export const provinceGuides: Record<string, ProvinceGuide> = {
     intro:
       "Chiang Rai is a quieter alternative to Chiang Mai, popular with retirees and families who like the slower pace, cooler hills and lower costs. Most foreigners live in or near Chiang Rai city, with smaller groups around Mae Sai, Chiang Saen and the hill areas.",
     care:
-      "Bangkok Hospital Chiang Rai, Overbrook Hospital and Chiangrai Ram are the private hospitals most foreigners use, with Kasemrad Sriburin and the Mae Fah Luang University Medical Center as further options. Everyday and much inpatient care is available locally. For more specialised treatment, patients usually go to Chiang Mai, about three hours away by road, or fly to Bangkok.",
+      "Bangkok Hospital Chiang Rai and Overbrook Hospital are the private hospitals most foreigners use, with Kasemrad Sriburin and the Mae Fah Luang University Medical Center as further options. Everyday and much inpatient care is available locally. For more specialised treatment, patients usually go to Chiang Mai, about three hours away by road, or fly to Bangkok.",
     tips: [
       "Haze from February to April can be as bad as in Chiang Mai. Plan ahead if you have breathing problems.",
       "If you live near the Myanmar or Laos border, the drive to Chiang Rai city can be long. Know which hospital you would go to first.",
@@ -186,11 +186,11 @@ export const provinceGuides: Record<string, ProvinceGuide> = {
   },
 
   "Nakhon Pathom": {
-    meta: "Hospitals in Nakhon Pathom, Salaya and Kamphaeng Saen in the Allianz Ayudhya network, west of Bangkok.",
+    meta: "Hospitals in Nakhon Pathom city and Kamphaeng Saen in the Allianz Ayudhya network, west of Bangkok.",
     intro:
       "Nakhon Pathom lies west of Bangkok and is home to Mahidol University's Salaya campus and Kasetsart University's Kamphaeng Saen campus. Foreign residents are mainly university staff, students and families who prefer the space and lower costs just outside the capital.",
     care:
-      "Bangkok Sanam Chan Hospital and Bangkok Christian Nakhon Pathom are the main private options in the city, and Inter Kamphaeng Saen serves the western part of the province. Salaya Hospital is on the list for outpatient visits only. Most routine and inpatient care is available locally, with western Bangkok hospitals close by for complex treatment.",
+      "Bangkok Sanam Chan Hospital and Bangkok Christian Nakhon Pathom are the main private options in the city, and Inter Kamphaeng Saen serves the western part of the province. Most routine and inpatient care is available locally, with western Bangkok hospitals close by for complex treatment.",
     tips: [
       "If you live in Salaya, a hospital in western Bangkok may actually be closer than one in Nakhon Pathom city.",
     ],
@@ -201,7 +201,7 @@ export const provinceGuides: Record<string, ProvinceGuide> = {
     intro:
       "Nakhon Ratchasima, usually called Korat, is Thailand's largest province by area and the gateway to Isan. Foreigners live in Korat city and, increasingly, around Pak Chong and Khao Yai, where many Bangkok residents have weekend or retirement homes.",
     care:
-      "Bangkok Hospital Ratchasima is the main private hospital in the city, with P. Phatthya 1 and 2, Saint Mary's Hospital and Suranaree University of Technology Hospital as further options. Bangkok Hospital Pakchong serves the Khao Yai area. Most specialist care is available in Korat city, and Bangkok is a few hours' drive for anything else.",
+      "Bangkok Hospital Ratchasima is the main private hospital in the city, with P. Phatthya 1, Saint Mary's Hospital and Suranaree University of Technology Hospital as further options. Bangkok Hospital Pakchong serves the Khao Yai area, and Buayai Ruamphat serves the north of the province. Most specialist care is available in Korat city, and Bangkok is a few hours' drive for anything else.",
     tips: [
       "If you live in Pak Chong or Khao Yai, Bangkok Hospital Pakchong is much closer than Korat city for emergencies.",
     ],
@@ -234,7 +234,7 @@ export const provinceGuides: Record<string, ProvinceGuide> = {
     intro:
       "Rayong is an industrial and beach province on the Eastern Seaboard, home to Map Ta Phut and many factories, as well as the island of Koh Samet. Foreign residents are often engineers and managers in the petrochemical and automotive industries and their families, plus retirees along the coast.",
     care:
-      "Bangkok Hospital Rayong is the main private hospital for foreigners, with Mongkut Rayong, Sri Rayong, Chularat Rayong and Piyavate Rayong as further private options. Bangkok Hospital Pluak Daeng serves the industrial estates in the north of the province, and Rayong Hospital is the main government hospital. Most routine and inpatient care is available locally. Chonburi and Bangkok are within driving distance for complex cases.",
+      "Bangkok Hospital Rayong is the main private hospital for foreigners, with Mongkut Rayong, Sri Rayong and Chularat Rayong as further private options. Bangkok Hospital Pluak Daeng serves the industrial estates in the north of the province, and Rayong Hospital is the main government hospital. Most routine and inpatient care is available locally. Chonburi and Bangkok are within driving distance for complex cases.",
     tips: [
       "Many employers here provide group insurance. Check how your group plan and any personal plan work together, so you know which card to show first.",
     ],
@@ -267,7 +267,7 @@ export const provinceGuides: Record<string, ProvinceGuide> = {
     intro:
       "Nakhon Sawan, also called Pak Nam Pho, sits where the Ping and Nan rivers meet to form the Chao Phraya, and is the main city of upper central Thailand. Foreign residents are relatively few and are often retirees or people married to Thai partners.",
     care:
-      "PRINC Hospital Paknampo and Paknampo 2, Sri Sawan Hospital and Ruamphaet Nakhon Sawan provide private care in the city. For complex treatment, patients usually go to Bangkok or Phitsanulok.",
+      "PRINC Hospital Paknampo 1, Sri Sawan Hospital and Ruamphaet Nakhon Sawan provide private care in the city. For complex treatment, patients usually go to Bangkok or Phitsanulok.",
     tips: [
       "English is less widely spoken than in Bangkok. A Thai-speaking friend or our team can help you at your first visit.",
     ],
@@ -334,7 +334,7 @@ export const provinceGuides: Record<string, ProvinceGuide> = {
     intro:
       "Kanchanaburi, west of Bangkok along the River Kwai, is popular with visitors and a small community of retirees who like its rivers and national parks.",
     care:
-      "Thanakan Hospital and Synphaet Kanchanaburi are the private network hospitals in town, and Paholpolpayuhasena is the main government hospital. Somdet Phra Sangharaja 19 Hospital and the HRH Princess Maha Chakri Sirindhorn Medical Center are further public options in the province. Everyday and common inpatient care is local, and Bangkok is the usual choice for complex treatment.",
+      "Thanakan Hospital is the private network hospital in town, and Paholpolpayuhasena is the main government hospital. Somdet Phra Sangharaja 19 Hospital in Tha Muang is a further public option. Everyday and common inpatient care is local, and Bangkok is the usual choice for complex treatment.",
     tips: [
       "If you live or stay near the national parks, you may be several hours from town. Check whether your plan covers emergency transport.",
     ],
@@ -676,7 +676,7 @@ export const provinceGuides: Record<string, ProvinceGuide> = {
     intro:
       "Yala is in Thailand's far south near the Malaysian border. Foreign residents are few.",
     care:
-      "Siroros Hospital provides private care in Yala town, and Siroros Pattani is listed with it in the network list. For specialist treatment, patients usually go to Hat Yai.",
+      "Siroros Hospital provides private care in Yala town. For specialist treatment, patients usually go to Hat Yai.",
     tips: [
       "Hat Yai is the nearest larger option for specialist care, so it is worth knowing the route.",
     ],
@@ -687,7 +687,7 @@ export const provinceGuides: Record<string, ProvinceGuide> = {
     intro:
       "Yasothon is a small Isan province known for its rocket festival in May. Foreign residents are mostly retirees with Thai families.",
     care:
-      "Ruam Phaet Yasothon and Doctor Hann hospitals provide private care in town. Ubon Ratchathani is the usual choice for specialist treatment.",
+      "Ruam Phaet Yasothon Hospital provides private care in town. Ubon Ratchathani is the usual choice for specialist treatment.",
     tips: [
       "Ubon Ratchathani is the nearest larger option for specialist care.",
     ],
@@ -734,10 +734,21 @@ export const provinceGuides: Record<string, ProvinceGuide> = {
     intro:
       "Narathiwat is Thailand's southernmost coastal province, bordering Malaysia. Foreign residents are few.",
     care:
-      "Rajnara Hospital is the network option in the province, with cashless in-patient care under conditions, so confirm with the hospital before an admission. For specialist treatment, patients usually go to Hat Yai.",
+      "Rajnara Hospital is the network option in the province, and individual policies can use direct billing there for inpatient and outpatient care. For specialist treatment, patients usually go to Hat Yai.",
     tips: [
       "Hat Yai is the nearest larger medical centre, so it is worth knowing the route.",
       "Ask the hospital or our team to confirm cashless cover before a planned stay.",
+    ],
+  },
+
+  "Nakhon Nayok": {
+    meta: "Network medical centre in Nakhon Nayok, near Khao Yai's southern edge and about two hours from Bangkok.",
+    intro:
+      "Nakhon Nayok is a small province north-east of Bangkok, known for waterfalls, the Khun Dan Prakan Chon dam and the southern edge of Khao Yai. Foreign residents are few, and many people here also use hospitals in Bangkok or Pathum Thani.",
+    care:
+      "The HRH Princess Maha Chakri Sirindhorn Medical Center, run by Srinakharinwirot University in Ongkharak, is the network option in the province. Under individual policies, inpatient care there can be billed directly, while outpatient visits are paid first and claimed back. For specialist or private care, patients often go to Rangsit or Bangkok.",
+    tips: [
+      "If you live in the south of the province, the private hospitals around Rangsit in Pathum Thani may be closer than you think.",
     ],
   },
 
@@ -769,7 +780,7 @@ export const provinceGuides: Record<string, ProvinceGuide> = {
     intro:
       "Phatthalung is a quiet southern province around Thale Noi and the Songkhla lake, between Hat Yai, Trang and Nakhon Si Thammarat. Foreign residents are few.",
     care:
-      "Phatthalung Hospital, the main government hospital, and Piyarak Hospital are the network options. For specialist treatment, patients usually go to Hat Yai.",
+      "Phatthalung Hospital, the main government hospital, is the network option. Inpatient care there can be billed directly, while outpatient visits are paid first and claimed back. For specialist treatment, patients usually go to Hat Yai.",
     tips: [
       "Hat Yai is the nearest larger medical centre for specialist care.",
     ],
@@ -835,7 +846,7 @@ export const provinceGuides: Record<string, ProvinceGuide> = {
     intro:
       "Surin is in lower Isan near the Cambodian border, known for its elephant round-up festival in November. Foreign residents are mostly retirees with Thai families.",
     care:
-      "Ruamphaet (Dr. Anan) Hospital and Surin Ruamphaet Hospital provide private care in town. Outpatient cashless service at Surin Ruamphaet is temporarily unavailable, so check before a visit. For specialist treatment, patients usually go to Nakhon Ratchasima, Ubon Ratchathani or Khon Kaen.",
+      "Ruamphaet (Dr. Anan) Hospital and Surin Ruamphaet Hospital provide private care in town. Under individual policies, inpatient care at Ruamphaet (Dr. Anan) can be billed directly, while at Surin Ruamphaet you pay first and claim back. For specialist treatment, patients usually go to Nakhon Ratchasima, Ubon Ratchathani or Khon Kaen.",
     tips: [
       "Check which hospital offers cashless outpatient visits before you go, as this can change.",
     ],

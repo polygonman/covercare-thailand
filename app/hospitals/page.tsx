@@ -11,7 +11,7 @@ import { MapPin, Building2, Globe } from "lucide-react"
 export const metadata: Metadata = {
   title: `Allianz Ayudhya Hospital Network in Thailand — ${hospitals.length} Hospitals`,
   description:
-    `Find any of the ${hospitals.length} hospitals on the Allianz Ayudhya hospital network list (${NETWORK_LIST_DATE_LABEL}) across ${provinces.length} provinces, including Bangkok, Chiang Mai, Phuket and Pattaya.`,
+    `Find any of the ${hospitals.length} hospitals in the Allianz Ayudhya network across ${provinces.length} provinces, with direct billing or pay-first rules for each, checked ${NETWORK_LIST_DATE_LABEL}.`,
   openGraph: {
     title: `Allianz Ayudhya Hospital Network — ${hospitals.length} Hospitals Across Thailand`,
     description:
@@ -41,15 +41,15 @@ export default function HospitalsPage() {
           <div className="max-w-6xl mx-auto px-4 text-center">
             <div className="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-1.5 text-sm font-medium mb-6">
               <span className="w-2 h-2 rounded-full bg-sky-300 animate-pulse" />
-              Allianz Ayudhya hospital network list — as of {NETWORK_LIST_DATE_LABEL}
+              Checked on Allianz Ayudhya&apos;s hospital search — {NETWORK_LIST_DATE_LABEL}
             </div>
             <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">
               {hospitals.length} Hospitals Across Thailand
             </h1>
             <p className="text-lg text-navy-200 max-w-2xl mx-auto mb-10">
-              Every hospital on Allianz Ayudhya&apos;s hospital network list — from Bangkok&apos;s
-              international hospitals to provincial and university hospitals. Cashless (direct
-              billing) is available at network hospitals, subject to your policy terms.
+              Every hospital in Allianz Ayudhya&apos;s network for health insurance — from Bangkok&apos;s
+              international hospitals to provincial and university hospitals. Each one shows whether
+              an individual policy gets direct billing there, or pays first and claims back.
             </p>
 
             {/* Stats */}

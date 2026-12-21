@@ -13,6 +13,7 @@ import {
   NETWORK_LIST_DATE_LABEL,
 } from "@/lib/hospitals-data"
 import type { Hospital } from "@/lib/hospitals-data"
+import ClaimRights from "@/components/ClaimRights"
 import { guideFor } from "@/lib/province-guides"
 import type { ProvinceFaq } from "@/lib/province-guides"
 import {
@@ -106,7 +107,12 @@ function provinceFaqs(province: string, hs: Hospital[]): ProvinceFaq[] {
   const generated: ProvinceFaq[] = [
     {
       q: `How do I check that a hospital in ${province} will bill my insurance directly?`,
-      a: `Our directory lists ${hs.length} hospital${hs.length !== 1 ? "s" : ""} in ${province}. Allianz Ayudhya updates its hospital network list several times a year, and some hospitals offer cashless service only under certain conditions. Before a planned admission, check with the hospital's insurance desk or message us and we will confirm it for you.`,
+      a: (() => {
+        const ipd = hs.filter((h) => h.claims.individual?.ipd === "cashless").length
+        const opd = hs.filter((h) => h.claims.individual?.opd === "cashless").length
+        const n = (k: number) => `${k} hospital${k !== 1 ? "s" : ""}`
+        return `Our directory lists ${n(hs.length)} in ${province}. Allianz Ayudhya's hospital search on ${NETWORK_LIST_DATE_LABEL} shows that, for an individual health policy, ${n(ipd)} here bill inpatient care directly and ${n(opd)} bill outpatient visits directly. Where a hospital is marked "pay first, claim back", you pay the bill and send the claim afterwards. These rules can change, so before a planned admission check with the hospital's insurance desk or message us and we will confirm it for you.`
+      })(),
     },
     {
       q: `Are outpatient visits in ${province} covered?`,
@@ -304,6 +310,10 @@ function PremierCard({ h }: { h: Hospital }) {
         </div>
       )}
 
+      <div className="mb-3">
+        <ClaimRights h={h} />
+      </div>
+
       {h.networkNote && (
         <p className="text-xs text-amber-700 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 mb-3">{h.networkNote}</p>
       )}
@@ -347,7 +357,11 @@ function StandardRow({ h }: { h: Hospital }) {
       <div className="flex-1 min-w-0">
         <p className="font-medium text-slate-800 text-sm">{h.name}</p>
         {h.nameTh && <p className="text-xs text-slate-400">{h.nameTh}</p>}
-        {h.networkNote && <p className="text-xs text-amber-700 mt-0.5">{h.networkNote}</p>}
+        {h.addressTh && <p className="text-xs text-slate-400">{h.addressTh}</p>}
+        <div className="mt-1.5">
+          <ClaimRights h={h} />
+        </div>
+        {h.networkNote && <p className="text-xs text-amber-700 mt-1">{h.networkNote}</p>}
       </div>
       <div className="flex items-center gap-2 flex-shrink-0">
         {h.googleRating && (
@@ -432,10 +446,10 @@ export default async function ProvincePage({
             </h1>
             <p className="text-sky-100 text-lg mb-8 max-w-2xl">
               {hs.length} Allianz Ayudhya network hospital{hs.length !== 1 ? "s" : ""} in {province}.
-              Cashless (direct billing) is available at network hospitals, subject to your policy terms.
+              Each hospital shows what an individual health policy can use there: direct billing, or pay first and claim back.
             </p>
             <p className="text-navy-300 text-sm -mt-5 mb-8">
-              Hospital list as of {NETWORK_LIST_DATE_LABEL}, from Allianz Ayudhya&apos;s official hospital network list.
+              Hospitals and claim rights checked on Allianz Ayudhya&apos;s own hospital search on {NETWORK_LIST_DATE_LABEL}.
             </p>
             {/* Stats */}
             <div className="flex flex-wrap gap-8">
@@ -527,7 +541,7 @@ export default async function ProvincePage({
                 </span>
               </div>
               <p className="text-slate-500 text-sm mb-4">
-                All on Allianz Ayudhya&apos;s hospital network list ({NETWORK_LIST_DATE_LABEL}). Sorted by Google rating.
+                All in Allianz Ayudhya&apos;s hospital network, checked {NETWORK_LIST_DATE_LABEL}. Sorted by Google rating.
               </p>
               <div className="bg-white rounded-2xl border border-slate-100 shadow-sm px-5 py-2">
                 {standard.map((h) => <StandardRow key={h.id} h={h} />)}

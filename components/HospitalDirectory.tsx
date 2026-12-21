@@ -4,6 +4,7 @@ import { useState, useMemo } from "react"
 import dynamic from "next/dynamic"
 import { Search, MapPin, Star, Phone, ExternalLink, ChevronDown, Map as MapIcon, List } from "lucide-react"
 import type { Hospital } from "@/lib/hospitals-data"
+import ClaimRights from "@/components/ClaimRights"
 
 const HospitalMap = dynamic(() => import("./HospitalMap"), {
   ssr: false,
@@ -103,6 +104,13 @@ function PremierCard({ h }: { h: Hospital }) {
         </div>
       )}
 
+      <div className="mb-3">
+        <ClaimRights h={h} />
+      </div>
+      {h.networkNote && (
+        <p className="text-xs text-amber-700 mb-3">{h.networkNote}</p>
+      )}
+
       {/* Summary */}
       {h.summary && (
         <p className="text-sm text-slate-600 leading-relaxed line-clamp-2 mb-3">{h.summary}</p>
@@ -143,6 +151,9 @@ function StandardRow({ h }: { h: Hospital }) {
         <span className="text-sm font-medium text-slate-800 truncate block">{h.name}</span>
         <span className="text-xs text-slate-400">
           {h.nameTh ? `${h.nameTh} · ` : ""}{h.province}
+        </span>
+        <span className="block mt-1">
+          <ClaimRights h={h} />
         </span>
         {h.networkNote && (
           <span className="block text-xs text-amber-700 mt-0.5">{h.networkNote}</span>
