@@ -26,7 +26,7 @@ const standardCount = hospitals.filter((h) => h.tier === "Standard").length
 const provinceCount = provinces.length
 
 const stats = [
-  { icon: Building2, value: `${hospitals.length}+`, label: "In-network hospitals" },
+  { icon: Building2, value: `${hospitals.length}`, label: "Network hospitals" },
   { icon: MapPin, value: `${provinceCount}`, label: "Provinces covered" },
   { icon: Globe, value: `${premierCount}`, label: "Premier hospitals researched" },
 ]
@@ -44,7 +44,7 @@ export default function HospitalsPage() {
               Allianz Ayudhya hospital network list — as of {NETWORK_LIST_DATE_LABEL}
             </div>
             <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">
-              {hospitals.length}+ Hospitals Across Thailand
+              {hospitals.length} Hospitals Across Thailand
             </h1>
             <p className="text-lg text-navy-200 max-w-2xl mx-auto mb-10">
               Every hospital on Allianz Ayudhya&apos;s hospital network list — from Bangkok&apos;s
@@ -73,8 +73,8 @@ export default function HospitalsPage() {
             <p className="text-sm text-navy-800 text-center">
               <strong>Premier</strong> hospitals ({premierCount}) are fully researched with quality
               scores, specialties, and advisor recommendations. &nbsp;
-              <strong>Standard</strong> hospitals ({standardCount}) include coordinates, Google
-              ratings, and Maps links.
+              <strong>Standard</strong> hospitals ({standardCount}) include phone numbers and
+              Maps links, and most include Google ratings.
             </p>
           </div>
         </div>
