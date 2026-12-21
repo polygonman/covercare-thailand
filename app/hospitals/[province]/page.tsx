@@ -30,9 +30,28 @@ export function generateStaticParams() {
 }
 
 // ─── Province helpers ───────────────────────────────────────────────────────
+// Approximate provincial-capital coordinates for provinces whose hospitals have
+// no map coordinates yet (added from the Dec 2026 network list).
+const PROVINCE_CENTRE: Record<string, { lat: number; lng: number }> = {
+  Chachoengsao: { lat: 13.69, lng: 101.07 },
+  Chanthaburi: { lat: 12.61, lng: 102.1 },
+  Nan: { lat: 18.78, lng: 100.78 },
+  Narathiwat: { lat: 6.43, lng: 101.82 },
+  "Nong Bua Lam Phu": { lat: 17.2, lng: 102.44 },
+  "Phang Nga": { lat: 8.45, lng: 98.53 },
+  Phatthalung: { lat: 7.62, lng: 100.08 },
+  "Prachin Buri": { lat: 14.05, lng: 101.37 },
+  Ranong: { lat: 9.96, lng: 98.64 },
+  "Samut Songkhram": { lat: 13.41, lng: 100.0 },
+  Satun: { lat: 6.62, lng: 100.07 },
+  "Sing Buri": { lat: 14.89, lng: 100.4 },
+  Surin: { lat: 14.88, lng: 103.49 },
+  Uttaradit: { lat: 17.62, lng: 100.1 },
+}
+
 function centroid(hs: Hospital[]): { lat: number; lng: number } | null {
   const pts = hs.filter((h) => h.lat && h.lng)
-  if (!pts.length) return null
+  if (!pts.length) return hs.length ? PROVINCE_CENTRE[hs[0].province] ?? null : null
   return {
     lat: pts.reduce((s, h) => s + (h.lat as number), 0) / pts.length,
     lng: pts.reduce((s, h) => s + (h.lng as number), 0) / pts.length,
