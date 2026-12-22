@@ -734,7 +734,7 @@ export const provinceGuides: Record<string, ProvinceGuide> = {
     intro:
       "Narathiwat is Thailand's southernmost coastal province, bordering Malaysia. Foreign residents are few.",
     care:
-      "Rajnara Hospital is the network option in the province, and individual policies can use direct billing there for inpatient and outpatient care. For specialist treatment, patients usually go to Hat Yai.",
+      "Rajnara Hospital is the network option in the province. Individual policies can use direct billing there for outpatient visits, and for inpatient care under Allianz Ayudhya's conditions, so confirm with the hospital before an admission. For specialist treatment, patients usually go to Hat Yai.",
     tips: [
       "Hat Yai is the nearest larger medical centre, so it is worth knowing the route.",
       "Ask the hospital or our team to confirm cashless cover before a planned stay.",
@@ -846,7 +846,7 @@ export const provinceGuides: Record<string, ProvinceGuide> = {
     intro:
       "Surin is in lower Isan near the Cambodian border, known for its elephant round-up festival in November. Foreign residents are mostly retirees with Thai families.",
     care:
-      "Ruamphaet (Dr. Anan) Hospital and Surin Ruamphaet Hospital provide private care in town. Under individual policies, inpatient care at Ruamphaet (Dr. Anan) can be billed directly, while at Surin Ruamphaet you pay first and claim back. For specialist treatment, patients usually go to Nakhon Ratchasima, Ubon Ratchathani or Khon Kaen.",
+      "Ruamphaet (Dr. Anan) Hospital and Surin Ruamphaet Hospital provide private care in town. Under individual policies, inpatient care at Ruamphaet (Dr. Anan) can be billed directly, while at Surin Ruamphaet you pay first and claim back. Allianz Ayudhya's 1 December list also marks outpatient service at Surin Ruamphaet as paused, so check with us before a visit. For specialist treatment, patients usually go to Nakhon Ratchasima, Ubon Ratchathani or Khon Kaen.",
     tips: [
       "Check which hospital offers cashless outpatient visits before you go, as this can change.",
     ],
@@ -857,7 +857,7 @@ export const provinceGuides: Record<string, ProvinceGuide> = {
     intro:
       "Uttaradit is a lower northern province between Phitsanulok and Phrae, known for its langsat fruit and Sirikit Dam. Few foreigners live here.",
     care:
-      "Pitsanuvej Uttaradit Hospital provides private care in town. Phitsanulok is the usual choice for specialist treatment.",
+      "Pitsanuvej Uttaradit Hospital provides private care in town. Allianz Ayudhya's hospital search lists it for group policies only, while its 1 December list shows it as new for individual policies, so check with us before a visit. Phitsanulok is the usual choice for specialist treatment.",
     tips: [
       "Phitsanulok is the nearest larger option for specialist care.",
     ],

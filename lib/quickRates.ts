@@ -60,7 +60,7 @@ export const BENEFITS: Record<"mdc" | "fc", string[]> = {
     "Annual limit doubles on first critical illness (e.g. ฿15M → ฿30M)",
     "Room & board, ICU, surgery and specialist fees",
     "Cancer treatment and kidney dialysis covered",
-    "Direct billing — pay nothing upfront",
+    "Direct billing at network hospitals",
   ],
   fc: [
     "Ultra-high annual limit — ฿60M to ฿120M",

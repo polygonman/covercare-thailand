@@ -13,6 +13,7 @@ import {
 import { hospitals } from "@/lib/hospitals-data"
 import type { Hospital } from "@/lib/hospitals-data"
 import WhatsAppLink from "@/components/WhatsAppLink"
+import ClaimRights from "@/components/ClaimRights"
 
 // ─── helpers ─────────────────────────────────────────────────────────────────
 
@@ -38,10 +39,10 @@ function matchesQuery(h: Hospital, q: string): boolean {
 
 function ResultRow({ h }: { h: Hospital }) {
   return (
-    <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-50 last:border-0 hover:bg-slate-50/60 transition-colors group">
+    <div className="flex items-start gap-3 px-4 py-3 border-b border-slate-50 last:border-0 hover:bg-slate-50/60 transition-colors group">
       {/* tier dot */}
       <span
-        className={`flex-shrink-0 w-2 h-2 rounded-full ${
+        className={`flex-shrink-0 w-2 h-2 mt-1.5 rounded-full ${
           h.tier === "Premier" ? "bg-sky-500" : "bg-slate-300"
         }`}
       />
@@ -73,14 +74,16 @@ function ResultRow({ h }: { h: Hospital }) {
             </span>
           )}
         </div>
+        <div className="mt-1.5">
+          <ClaimRights h={h} compact />
+        </div>
+        {h.networkNote && (
+          <p className="text-xs text-amber-700 mt-1">{h.networkNote}</p>
+        )}
       </div>
 
-      {/* badges + map link */}
+      {/* map link */}
       <div className="flex-shrink-0 flex items-center gap-2">
-        <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-medium text-navy-700 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-100 leading-none">
-          <ShieldCheck className="w-3 h-3" />
-          Direct billing
-        </span>
         {h.mapsUrl && (
           <a
             href={h.mapsUrl}
@@ -162,7 +165,7 @@ export default function CoverageChecker() {
                   <ResultRow key={`${h.name}-${h.province}`} h={h} />
                 ))}
                 <div className="px-4 py-2 bg-slate-50 border-t border-slate-100 text-xs text-slate-400 text-center">
-                  All listed hospitals offer direct billing — you pay nothing upfront
+                  Shown for individual health policies. Direct billing depends on your policy, the treatment and the insurer’s approval, so confirm with the hospital’s insurance desk or with us before admission.
                 </div>
               </>
             ) : (

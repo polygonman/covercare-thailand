@@ -415,7 +415,7 @@ export default function HospitalRecommender() {
             {/* Fallback note */}
             {selectedProvince && !hospitals.some((h) => h.tier === "Premier" && h.province === selectedProvince) && (
               <p className="text-xs text-slate-400 text-center mt-4">
-                No Premier hospitals in {selectedProvince} — showing nearest high-quality options. Our team can arrange direct billing at any of these.
+                No Premier hospitals in {selectedProvince} — showing nearest high-quality options. Ask our team to check direct billing at these for your policy before a visit.
               </p>
             )}
           </div>

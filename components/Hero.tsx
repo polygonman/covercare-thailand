@@ -8,7 +8,7 @@ import WhatsAppLink from "./WhatsAppLink"
 const trustStats = [
   { icon: Award, label: "Allianz Ayudhya Authorised" },
   { icon: Building2, label: "340+ Hospital Network" },
-  { icon: Clock, label: "Direct billing — pay nothing upfront" },
+  { icon: Clock, label: "Direct billing at network hospitals" },
 ]
 
 export default function Hero() {

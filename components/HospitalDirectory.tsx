@@ -323,7 +323,7 @@ export default function HospitalDirectory({ hospitals, provinces }: Props) {
                     {premiers.length}
                   </span>
                   <span className="text-xs text-slate-400 ml-1">
-                    — Fully researched · direct billing confirmed · English-speaking staff
+                    — Fully researched · English-speaking staff
                   </span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

@@ -108,10 +108,17 @@ function provinceFaqs(province: string, hs: Hospital[]): ProvinceFaq[] {
     {
       q: `How do I check that a hospital in ${province} will bill my insurance directly?`,
       a: (() => {
-        const ipd = hs.filter((h) => h.claims.individual?.ipd === "cashless").length
-        const opd = hs.filter((h) => h.claims.individual?.opd === "cashless").length
+        const ind = (h: Hospital) => h.claims.individual
+        const ipd = hs.filter((h) => ind(h)?.ipd === "cashless" && !h.ipdConditional && !h.checkFirst).length
+        const opd = hs.filter((h) => ind(h)?.opd === "cashless" && !h.checkFirst).length
+        const cond = hs.filter((h) => (ind(h)?.ipd === "cashless" && h.ipdConditional) || h.checkFirst).length
+        const susp = hs.filter((h) => ind(h)?.ipd === "suspended" || ind(h)?.opd === "suspended").length
         const n = (k: number) => `${k} hospital${k !== 1 ? "s" : ""}`
-        return `Our directory lists ${n(hs.length)} in ${province}. Allianz Ayudhya's hospital search on ${NETWORK_LIST_DATE_LABEL} shows that, for an individual health policy, ${n(ipd)} here bill inpatient care directly and ${n(opd)} bill outpatient visits directly. Where a hospital is marked "pay first, claim back", you pay the bill and send the claim afterwards. These rules can change, so before a planned admission check with the hospital's insurance desk or message us and we will confirm it for you.`
+        const extra = [
+          cond > 0 ? `${n(cond)} offer${cond === 1 ? "s" : ""} direct billing only with conditions or need a check first` : "",
+          susp > 0 ? `${n(susp)} ha${susp === 1 ? "s" : "ve"} direct billing suspended for now` : "",
+        ].filter(Boolean)
+        return `Our directory lists ${n(hs.length)} in ${province}. Allianz Ayudhya's hospital search on ${NETWORK_LIST_DATE_LABEL} shows that, for an individual health policy, ${n(ipd)} here bill inpatient care directly and ${n(opd)} bill outpatient visits directly${extra.length ? `, while ${extra.join(" and ")}` : ""}. Where a hospital is marked "pay first, claim back", you pay the bill and send the claim afterwards. Direct billing also depends on your plan and the insurer's approval, and these rules can change, so before a planned admission check with the hospital's insurance desk or message us and we will confirm it for you.`
       })(),
     },
     {
@@ -446,10 +453,10 @@ export default async function ProvincePage({
             </h1>
             <p className="text-sky-100 text-lg mb-8 max-w-2xl">
               {hs.length} Allianz Ayudhya network hospital{hs.length !== 1 ? "s" : ""} in {province}.
-              Each hospital shows what an individual health policy can use there: direct billing, or pay first and claim back.
+              Each hospital shows what an individual health policy can use there: direct billing, direct billing with conditions, or pay first and claim back.
             </p>
             <p className="text-navy-300 text-sm -mt-5 mb-8">
-              Hospitals and claim rights checked on Allianz Ayudhya&apos;s own hospital search on {NETWORK_LIST_DATE_LABEL}.
+              Hospitals and claim rights checked on Allianz Ayudhya&apos;s own hospital search on {NETWORK_LIST_DATE_LABEL}, with conditions from its hospital list of 1 December 2026. Always confirm with the hospital before admission.
             </p>
             {/* Stats */}
             <div className="flex flex-wrap gap-8">
@@ -604,7 +611,7 @@ export default async function ProvincePage({
               Not sure which hospital is right for you?
             </h2>
             <p className="text-sky-100 mb-6 max-w-xl mx-auto">
-              Our team can recommend the best hospital for your specific situation in {province} — and set up direct billing so you pay nothing upfront.
+              Our team can recommend the best hospital for your specific situation in {province} — and check direct billing with the hospital before you are admitted.
             </p>
             <WhatsAppLink
               source="hospital_province_cta"

@@ -124,7 +124,7 @@ Every expat situation is different. I'll ask you the right questions and find th
 Your passport is your most important document at a Thai hospital — the insurance desk checks your coverage against it directly in their system. There's no physical Allianz card anymore; the My Allianz Online app works the same way if your passport isn't on hand.
 
 **In-network vs. out-of-network matters — for clinics too, not just hospitals:**
-- In-network (direct billing hospitals and clinics): You pay nothing upfront for covered treatment. They bill Allianz directly.
+- In-network (direct billing hospitals and clinics): The hospital bills Allianz directly for covered treatment once the claim is approved. You pay only what your plan doesn't cover. Some network hospitals only offer pay first and claim back, so check before you go.
 - Out-of-network: You pay first, then claim reimbursement. Still covered, but requires paperwork.
 
 I always help clients identify the closest in-network hospital to their home and workplace before they ever need it.

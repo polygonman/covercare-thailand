@@ -10,11 +10,11 @@ const faqs = [
   },
   {
     q: "Can I use my insurance at any hospital?",
-    a: "Yes, for emergency reimbursement. For direct billing (cashless treatment), our team will help you find the nearest in-network hospital — Allianz covers 340+ hospitals across Thailand.",
+    a: "Yes, for emergency reimbursement. For direct billing (cashless treatment), our team will help you find the nearest network hospital that offers it for your policy — Allianz Ayudhya's network has 340+ hospitals across Thailand, and the rules differ from hospital to hospital.",
   },
   {
     q: "How does the claims process work?",
-    a: "For most OPD and IPD treatments at in-network hospitals, we use fax claim / direct billing — Allianz pays the hospital directly and you pay nothing out of pocket. If reimbursement is needed, our team helps you gather documents and submit correctly. Most claims are settled within 3–7 days.",
+    a: "At hospitals that offer direct billing (fax claim) for your policy, Allianz pays the hospital directly once it approves the claim. You still pay anything your plan doesn't cover, such as a deductible or co-payment, and some hospitals only offer pay first and claim back. Before a planned admission, we check with the hospital's insurance desk for you. If reimbursement is needed, our team helps you gather documents and submit correctly. Most claims are settled within 3–7 days.",
   },
   {
     q: "Are pre-existing conditions covered?",
