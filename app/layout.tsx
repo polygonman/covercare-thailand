@@ -24,11 +24,11 @@ const BASE = "https://www.thaicovercare.com"
 export const metadata: Metadata = {
   metadataBase: new URL(BASE),
   title: {
-    default: "CoverCare Thailand — Expat Health Insurance Advisor",
+    default: "Expat Health Insurance in Thailand — English-Speaking Advisor | CoverCare Thailand",
     template: "%s | CoverCare Thailand",
   },
   description:
-    "English-speaking health insurance advisor in Thailand. Allianz Ayudhya plans for expats, digital nomads, and retirees. Hospital coordination, fast claims, personal service.",
+    "English-speaking health insurance advisor in Thailand. Allianz Ayudhya plans for expats, retirees, families and digital nomads, with an instant quote by age, help with claims and a real person on WhatsApp or LINE.",
   keywords: [
     "expat health insurance Thailand",
     "Allianz Ayudhya expat",

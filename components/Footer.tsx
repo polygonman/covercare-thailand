@@ -2,6 +2,7 @@ import Link from "next/link"
 import Image from "next/image"
 import WhatsAppLink from "@/components/WhatsAppLink"
 import LineLink from "@/components/LineLink"
+import { credentialLine } from "@/lib/credentials"
 
 export default function Footer() {
   return (
@@ -73,7 +74,7 @@ export default function Footer() {
           style={{ borderTop: "1px solid rgba(255,255,255,0.06)", color: "var(--ink-500)" }}
         >
           <p>© {new Date().getFullYear()} CoverCare Thailand. All rights reserved.</p>
-          <p style={{ color: "var(--navy-400)" }}>Allianz Ayudhya · Authorised advisor</p>
+          <p style={{ color: "var(--navy-400)" }}>Allianz Ayudhya · Authorised advisor{credentialLine() ? ` · ${credentialLine()}` : ""}</p>
         </div>
       </div>
     </footer>

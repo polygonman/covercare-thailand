@@ -9,7 +9,7 @@ import { annualPremium, mainContract, thb } from "@/lib/quickRates"
 import { ArrowRight, FileDown, MessageCircle, Check, Languages } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "The Best Allianz Health Plans for Foreigners in Thailand — Plans & Rates | CoverCare",
+  title: "Allianz Health Plans for Foreigners in Thailand — Plans & Rates",
   description:
     "Our four best Allianz Ayudhya health plans for expats: My Double Care ฿8M (budget), ฿15M (overall), and My First Class Ultra ฿80M & ฿100M. Real all-in annual rates, brochures and full details.",
   alternates: { canonical: "https://www.thaicovercare.com/plans" },

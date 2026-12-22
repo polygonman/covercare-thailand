@@ -11,10 +11,10 @@ export interface Article {
 export const articles: Article[] = [
   {
     slug: "best-expat-health-insurance-thailand-2025",
-    title: "Best Health Insurance Plans for Expats in Thailand 2025",
+    title: "Best Health Insurance for Expats in Thailand (2026): Retirees, Families & Over-60s",
     excerpt:
-      "A practical breakdown of Allianz Ayudhya options for foreigners — what's covered, what's not, and how to choose.",
-    date: "April 2025",
+      "Which health plan fits you in Thailand: retirees and over-60s, couples and families, employees, pre-existing conditions and long-stay visas. Costs by tier, what's covered, and what to avoid.",
+    date: "December 2026",
     readTime: "8 min",
     tag: "Plans",
     content: `
@@ -71,6 +71,18 @@ Best for: Executives, high-income earners, or anyone who wants to stop thinking 
 - Some plans in this tier also add dental, a vision allowance, and a maternity/childbirth allowance
 
 **Verdict:** Maximum peace of mind for people who don't want to think about limits again. If OPD is your main worry, First Class Ultra takes it off the table entirely with unlimited OPD coverage.
+
+## Which Plan Fits Your Situation
+
+**Retirees and over-60s:** Look at the sum insured first, because one major illness can cost more than a basic plan pays. Premiums step up with age, so ask for a projection of future renewals before you choose. Entry ages differ by plan, so check yours before you apply.
+
+**Long-stay and retirement visas:** The O-A retirement visa needs cover of at least 3,000,000 THB (or USD 100,000). See our [retirement visa guide](/blog/retirement-visa-health-insurance-thailand) for the details.
+
+**Couples and families:** Each person has their own policy and premium, based on age and gender. IPD+OPD is usually the better fit with children, because most family doctor visits are outpatient.
+
+**Employees:** If your employer already covers you, check its limits. Many group plans have low OPD and room limits, and the cover stops when you change jobs.
+
+**Pre-existing conditions:** Declare everything. A declared condition can often still be covered, sometimes with a higher premium or a sub-limit. An undeclared one can get a claim rejected.
 
 ## Key Things to Compare
 
@@ -350,10 +362,10 @@ When I set up your policy, I give every client a WhatsApp number and guide them 
   },
   {
     slug: "retirement-visa-health-insurance-thailand",
-    title: "Health Insurance for Retirees on a Thailand Retirement Visa",
+    title: "Health Insurance for the Thailand Retirement Visa (O-A): 2026 Rules",
     excerpt:
-      "What the 50,000 THB bank deposit requirement means for your insurance, and the best coverage options for seniors.",
-    date: "February 2025",
+      "The O-A visa now needs health insurance of at least 3,000,000 THB (or USD 100,000). What that means for retirees, and how to choose cover that actually protects you.",
+    date: "December 2026",
     readTime: "6 min",
     tag: "Retirees",
     content: `
@@ -363,13 +375,17 @@ Thailand's retirement visa — officially the Non-Immigrant OA visa — is one o
 
 ## The Insurance Requirement
 
-Since 2019, health insurance has been mandatory for Non-Immigrant OA visa holders.
+Health insurance has been mandatory for Non-Immigrant O-A visa applicants since 2019. The amounts changed on 1 October 2021.
 
-**Minimum required coverage:**
-- Outpatient (OPD): 40,000 THB per year
-- Inpatient (IPD): 400,000 THB per year
+**Minimum required coverage (applying for an O-A visa at a Thai embassy or consulate):**
+- A health insurance policy, Thai or foreign, that covers general illness
+- An insured sum of at least **3,000,000 THB or USD 100,000**
 
-**Allianz Ayudhya plans that meet this requirement:** Yes — I can issue you a letter of insurance confirmation for your visa application or extension.
+This is the requirement in the Thai Ministry of Foreign Affairs' O-A checklist (as of 18 March 2024). You may still see the older figures of 40,000 THB outpatient and 400,000 THB inpatient online. Those apply to the separate 10-year O-X visa, not the O-A.
+
+**Extending your stay inside Thailand?** Rules at local immigration offices can differ from the embassy checklist. Check with your immigration office, or ask us, before you renew.
+
+**Can an Allianz Ayudhya plan meet this?** Yes, if the plan's sum insured is high enough. Tell us which visa you're applying for and we'll pick a plan that meets it and help with the insurance certificate the embassy asks for.
 
 ## What I Recommend Beyond the Minimum
 
@@ -377,7 +393,7 @@ The minimum requirement is just that — a minimum. For retirees actually living
 
 Here's why:
 
-A single hospitalisation for a cardiac event, cancer diagnosis, or major surgery can cost 500,000–2,000,000 THB at a private hospital. A policy with 400,000 THB IPD limit might leave you significantly out of pocket.
+A single hospitalisation for a cardiac event, cancer diagnosis, or major surgery can cost 500,000–2,000,000 THB at a private hospital. Check the per-illness and room limits as well as the headline sum insured, because those are what decide how much you pay yourself.
 
 **My recommendation for retirees:**
 

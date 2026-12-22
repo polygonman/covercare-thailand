@@ -7,7 +7,7 @@ import WhatsAppLink from "@/components/WhatsAppLink"
 import { Handshake, TrendingUp, HeartHandshake, Workflow, Stamp, Calculator, Home, Briefcase, MessageCircle, Check } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Partner With Us — Earn by Referring Health Insurance | CoverCare Thailand",
+  title: "Partner With Us — Earn by Referring Health Insurance",
   description:
     "Visa agencies, bookkeepers, relocation and other expat-facing businesses: partner with CoverCare Thailand. Your clients need health insurance — refer them, we handle everything, and you earn ongoing income.",
   alternates: { canonical: "https://www.thaicovercare.com/partners" },

@@ -4,9 +4,10 @@ import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import FloatingCTA from "@/components/FloatingCTA"
 import { Shield, Heart, Globe, ClipboardCheck, Stethoscope, UserCircle2 } from "lucide-react"
+import { credentialLine } from "@/lib/credentials"
 
 export const metadata: Metadata = {
-  title: "Meet the team — CoverCare Thailand",
+  title: "Meet the Team — Your Health Insurance Advisors in Thailand",
   description:
     "A small specialist team — claims specialist, hospital nurse, and Allianz-authorised advisor — who've worked alongside foreigners in Thailand for years.",
   openGraph: {
@@ -121,7 +122,7 @@ export default function AboutPage() {
                 {
                   icon: Shield,
                   title: "Authorised Advisor",
-                  desc: "Fully licenced and authorised by Allianz Ayudhya Life Insurance to sell and service policies across Thailand.",
+                  desc: `Fully licenced and authorised by Allianz Ayudhya Life Insurance to sell and service policies across Thailand.${credentialLine() ? ` ${credentialLine()}. You can check a licence number with the Office of Insurance Commission (OIC).` : ""}`,
                 },
                 {
                   icon: Heart,

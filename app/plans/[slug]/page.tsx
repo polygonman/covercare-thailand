@@ -19,9 +19,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const p = planBySlug(slug)
-  if (!p) return { title: "Plan not found | CoverCare Thailand" }
+  if (!p) return { title: "Plan not found" }
   return {
-    title: `${p.name} — Benefits, Rates & Details | CoverCare Thailand`,
+    title: `${p.name} — Benefits, Rates & Details`,
     description: `${p.positioning} Real all-in annual rates by age, brochure and how to plan better.`,
     alternates: { canonical: `https://www.thaicovercare.com/plans/${p.slug}` },
   }

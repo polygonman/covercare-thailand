@@ -1,12 +1,18 @@
 "use client"
 
 import Link from "next/link"
-import { Award, Building2, Clock, ArrowRight, MessageCircle } from "lucide-react"
+import { Award, BadgeCheck, Building2, Clock, ArrowRight, MessageCircle, Trophy } from "lucide-react"
 import QuickRate from "@/components/QuickRate"
 import WhatsAppLink from "./WhatsAppLink"
+import LineLink from "./LineLink"
+import { credentials } from "@/lib/credentials"
 
 const trustStats = [
   { icon: Award, label: "Allianz Ayudhya Authorised" },
+  ...(credentials.lifeAgentLicence
+    ? [{ icon: BadgeCheck, label: `OIC licence no. ${credentials.lifeAgentLicence}` }]
+    : []),
+  ...(credentials.mdrt ? [{ icon: Trophy, label: `MDRT member ${credentials.mdrt}` }] : []),
   { icon: Building2, label: "340+ Hospital Network" },
   { icon: Clock, label: "Direct billing at network hospitals" },
 ]
@@ -63,6 +69,20 @@ export default function Hero() {
               >
                 <MessageCircle size={15} /> WhatsApp Now
               </WhatsAppLink>
+              <LineLink
+                source="hero"
+                href="https://line.me/ti/p/~@covercareTH"
+                className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-all duration-150 text-navy-800"
+                style={{
+                  background: "var(--glass-bg)",
+                  backdropFilter: "var(--blur-md)",
+                  WebkitBackdropFilter: "var(--blur-md)",
+                  border: "1px solid var(--glass-border)",
+                  boxShadow: "var(--glass-shadow)",
+                }}
+              >
+                <MessageCircle size={15} style={{ color: "#06C755" }} /> LINE
+              </LineLink>
             </div>
 
             <div className="flex flex-wrap gap-5">

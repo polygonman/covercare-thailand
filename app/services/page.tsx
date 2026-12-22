@@ -7,7 +7,7 @@ import WhatsAppLink from "@/components/WhatsAppLink"
 import { Headset, CreditCard, FileText, Stethoscope, Sparkles, Users, MessageCircle, Globe, Clock, ShieldCheck, Building2 } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "What You Get as Our Client — Concierge, Cashless Claims & More | CoverCare Thailand",
+  title: "What You Get as Our Client — Concierge, Cashless Claims & More",
   description:
     "Being our client means a 24/7 concierge, cashless direct-billing claims across Thailand, full document handling, doctor & hospital guidance, Allianz member events, and a team who has worked in the industry for years.",
   alternates: { canonical: "https://www.thaicovercare.com/services" },
