@@ -12,7 +12,7 @@ const trustStats = [
   ...(credentials.lifeAgentLicence
     ? [{ icon: BadgeCheck, label: `OIC licence no. ${credentials.lifeAgentLicence}` }]
     : []),
-  ...(credentials.mdrt ? [{ icon: Trophy, label: `MDRT member ${credentials.mdrt}` }] : []),
+  ...(credentials.mdrt ? [{ icon: Trophy, label: "MDRT member" }] : []),
   { icon: Building2, label: "340+ Hospital Network" },
   { icon: Clock, label: "Direct billing at network hospitals" },
 ]
