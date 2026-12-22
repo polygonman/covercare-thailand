@@ -63,7 +63,7 @@ export default async function PlanDetail({ params }: { params: Promise<{ slug: s
             </a>
             {p.brochureEn && (
               <a href={p.brochureEn} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-opacity hover:opacity-80" style={{ color: "var(--navy-700)", background: "var(--ink-100)" }}>
-                <Languages size={15} /> Brochure in English (unofficial translation)
+                <Languages size={15} /> Brochure in English (Allianz Ayudhya PDF)
               </a>
             )}
             {p.brochureEn && <p className="basis-full text-xs" style={{ color: "var(--ink-500)" }}>{BROCHURE_EN_NOTE}</p>}

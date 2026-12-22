@@ -15,7 +15,7 @@ export interface PlanContent {
   network: string
   image: string
   brochure: string // official Thai brochure
-  brochureEn?: string // unofficial English translation, if we have one
+  brochureEn?: string // Allianz Ayudhya English brochure, if there is one
   accent: string // overlay gradient for the card/hero
   notice?: string // time-sensitive note shown on the card and detail page
 }
@@ -176,4 +176,4 @@ export const PLAN_CONTENT: PlanContent[] = [
 export const planBySlug = (slug: string) => PLAN_CONTENT.find((p) => p.slug === slug)
 
 export const BROCHURE_EN_NOTE =
-  "The English brochure is an unofficial translation for reference only. The official Thai brochure and the policy wording take precedence."
+  "English brochure from Allianz Ayudhya. As the brochure itself says, the Thai version and the policy wording prevail if the two differ."

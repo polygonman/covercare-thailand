@@ -79,7 +79,7 @@ export default function PlansPage() {
                       </div>
                       {p.brochureEn && (
                         <a href={p.brochureEn} target="_blank" rel="noopener noreferrer" title={BROCHURE_EN_NOTE} className="flex items-center justify-center gap-1.5 text-xs font-semibold underline-offset-2 hover:underline" style={{ color: "var(--navy-700)" }}>
-                          <Languages size={13} /> English brochure (unofficial translation)
+                          <Languages size={13} /> English brochure (Allianz Ayudhya)
                         </a>
                       )}
                     </div>
