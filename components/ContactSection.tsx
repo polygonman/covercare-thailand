@@ -48,7 +48,7 @@ const glassTile: React.CSSProperties = {
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="py-20 relative overflow-hidden">
+    <section id="contact" data-hide-floating-cta className="py-20 relative overflow-hidden">
       <div
         className="absolute pointer-events-none"
         aria-hidden="true"

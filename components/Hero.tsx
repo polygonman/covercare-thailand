@@ -4,6 +4,7 @@ import Link from "next/link"
 import { Award, Building2, Clock, ArrowRight, MessageCircle } from "lucide-react"
 import QuickRate from "@/components/QuickRate"
 import WhatsAppLink from "./WhatsAppLink"
+import LineLink from "./LineLink"
 
 const trustStats = [
   { icon: Award, label: "Allianz Ayudhya Authorised" },
@@ -41,7 +42,7 @@ export default function Hero() {
               Plan picked, claims paid, no hold music.
             </p>
 
-            <div className="flex flex-wrap gap-3 mb-10">
+            <div className="flex flex-wrap gap-3 mb-3">
               <Link
                 href="/plans"
                 className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-all duration-150 hover:opacity-90"
@@ -64,6 +65,16 @@ export default function Hero() {
                 <MessageCircle size={15} /> WhatsApp Now
               </WhatsAppLink>
             </div>
+            <p className="mb-8 text-sm text-ink-600">
+              Prefer LINE?{" "}
+              <LineLink
+                source="hero"
+                href="https://line.me/ti/p/~@covercareTH"
+                className="font-semibold text-navy-700 underline underline-offset-2 hover:text-navy-900"
+              >
+                Message us at @covercareTH
+              </LineLink>
+            </p>
 
             <div className="flex flex-wrap gap-5">
               {trustStats.map(({ icon: Icon, label }) => (
@@ -79,24 +90,6 @@ export default function Hero() {
           <QuickRate compact />
         </div>
 
-        {/* Meta pills */}
-        <div className="flex flex-wrap gap-3 mt-10 justify-center md:justify-start">
-          {["Live · reply in 8 min", "340+ hospitals covered", "5+ yr claims team"].map((label, i) => (
-            <span
-              key={i}
-              className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full text-ink-700"
-              style={{
-                background: "var(--glass-bg)",
-                backdropFilter: "var(--blur-md)",
-                WebkitBackdropFilter: "var(--blur-md)",
-                border: "1px solid var(--glass-border)",
-              }}
-            >
-              {i === 0 && <span className="dot-live" />}
-              {label}
-            </span>
-          ))}
-        </div>
       </div>
     </section>
   )

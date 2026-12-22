@@ -4,7 +4,7 @@ const segments = [
   {
     icon: Building2,
     title: "Corporate Expats",
-    desc: "Relocation packages, work permit holders, and company-sponsored plans. I find the right coverage and our team handles claims and hospital support.",
+    desc: "Relocation packages, work permit holders, and company-sponsored plans. We find the right coverage and handle claims and hospital support.",
     tags: ["Work Permit", "Relocation", "Company Plans"],
   },
   {
@@ -32,12 +32,12 @@ export default function WhoWeHelp() {
     <section id="segments" className="py-20 relative">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="text-center mb-14">
-          <span className="eyebrow">/ Who I help</span>
+          <span className="eyebrow">/ Who we help</span>
           <h2 className="text-3xl md:text-4xl font-black mt-3 mb-4" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>
             Whether you just landed<br className="hidden sm:block" /> or call Thailand home.
           </h2>
           <p className="text-lg max-w-xl mx-auto" style={{ color: "var(--ink-600)" }}>
-            I find the right Allianz plan for your situation — whatever your visa or length of stay.
+            We find the right Allianz plan for your situation — whatever your visa or length of stay.
           </p>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">

@@ -52,6 +52,7 @@ export default function QuickRate({ compact = false }: { compact?: boolean }) {
 
   return (
     <div
+      data-hide-floating-cta
       className="rounded-[28px] p-6 flex flex-col gap-4"
       style={{
         background: "var(--glass-bg-strong)",

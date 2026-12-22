@@ -1,13 +1,13 @@
 const steps = [
   {
     n: "01", est: "2 min",
-    title: "Tell Me Your Situation",
-    desc: "Fill in the quick form or WhatsApp me directly. I'll ask a few questions to understand your needs, visa type, and budget.",
+    title: "Tell Us Your Situation",
+    desc: "Fill in the quick form or message us on WhatsApp or LINE. We'll ask a few questions to understand your needs, visa type, and budget.",
   },
   {
     n: "02", est: "5 min",
     title: "Get Your Personalised Plan",
-    desc: "I compare relevant Allianz Ayudhya options and present the best fit with a clear breakdown — no insurance jargon.",
+    desc: "We compare relevant Allianz Ayudhya options and present the best fit with a clear breakdown — no insurance jargon.",
   },
   {
     n: "03", est: "3 min",

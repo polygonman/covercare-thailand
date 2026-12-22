@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 const glassTile: React.CSSProperties = {
   background: "var(--glass-bg)",
   backdropFilter: "var(--blur-md)",
@@ -41,10 +43,10 @@ export default function Services() {
           <div className="rounded-3xl p-7 flex flex-col gap-4 row-span-2" style={darkTile}>
             <span className="eyebrow" style={{ color: "var(--navy-300)" }}>01 / Online journey</span>
             <h3 className="text-2xl font-black leading-tight" style={{ color: "#fff", letterSpacing: "-0.025em" }}>
-              From foreigner to fully covered, in 10 minutes.
+              Apply online in about 10 minutes.
             </h3>
             <p className="text-sm leading-relaxed" style={{ color: "var(--navy-300)" }}>
-              Digital signature, card payment, policy active the moment payment clears.
+              Digital signature and card payment. Your cover starts once Allianz Ayudhya approves your application.
             </p>
             <div
               className="rounded-2xl p-4 mt-auto flex flex-col gap-3"
@@ -57,12 +59,13 @@ export default function Services() {
               <div className="h-1.5 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.1)" }}>
                 <div className="h-full rounded-full" style={{ width: "60%", background: "var(--sky-500)" }} />
               </div>
-              <div
-                className="self-start flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold"
+              <Link
+                href="/plans"
+                className="self-start flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold hover:opacity-90"
                 style={{ background: "var(--sky-500)", color: "#fff" }}
               >
-                Continue →
-              </div>
+                See plans &amp; rates →
+              </Link>
             </div>
           </div>
 
@@ -142,7 +145,7 @@ export default function Services() {
         {/* Mobile / tablet card grid */}
         <div className="lg:hidden grid sm:grid-cols-2 gap-5">
           {[
-            { n: "01", title: "Online in 10 min", desc: "Digital signature, card payment, policy active immediately." },
+            { n: "01", title: "Apply online in 10 min", desc: "Digital signature and card payment. Cover starts once Allianz Ayudhya approves you." },
             { n: "02", title: "8 min reply time", desc: "Our team on WhatsApp. Not a call centre." },
             { n: "03", title: "340+ hospitals", desc: "Direct billing to Bumrungrad, BNH, Samitivej, and more." },
             { n: "04", title: "3–7 day claims", desc: "Our nurse and claims specialist handle every visit." },

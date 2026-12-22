@@ -4,7 +4,7 @@ const testimonials = [
     role: "Software · Bangkok",
     initials: "JR",
     avatarStyle: { background: "var(--sky-100)", color: "var(--sky-700)" },
-    quote: "Signed up in fifteen minutes. When I went to Bumrungrad the claim was settled before I&apos;d left the lobby.",
+    quote: "Signed up in fifteen minutes. When I went to Bumrungrad the claim was settled before I'd left the lobby.",
   },
   {
     name: "Amelia K.",

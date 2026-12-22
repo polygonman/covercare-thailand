@@ -66,7 +66,7 @@ export default function Navbar() {
             href="/contact"
             className="text-sm font-medium text-navy-700 px-4 py-2 rounded-full border border-[rgba(0,30,77,0.12)] hover:bg-navy-50 transition-colors duration-150"
           >
-            Sign in
+            Contact
           </Link>
           <Link
             href="/#contact"
