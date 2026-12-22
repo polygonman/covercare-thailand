@@ -14,7 +14,7 @@ const faqs = [
   },
   {
     q: "How does the claims process work?",
-    a: "At hospitals that offer direct billing (fax claim) for your policy, Allianz pays the hospital directly once it approves the claim. You still pay anything your plan doesn't cover, such as a deductible or co-payment, and some hospitals only offer pay first and claim back. Before a planned admission, we check with the hospital's insurance desk for you. If reimbursement is needed, our team helps you gather documents and submit correctly. Most claims are settled within 3–7 days.",
+    a: "At hospitals that offer direct billing (fax claim) for your policy, Allianz pays the hospital directly once it approves the claim. You still pay anything your plan doesn't cover, such as a deductible or co-payment, and some hospitals only offer pay first and claim back. Before a planned admission, we check with the hospital's insurance desk for you. If reimbursement is needed, our team helps you gather documents and submit correctly. Most claims are settled within 3–7 days. If Allianz asks to recheck your medical history, which happens when it suspects a condition that may have started before the policy, the review can take around 90 days.",
   },
   {
     q: "Are pre-existing conditions covered?",
