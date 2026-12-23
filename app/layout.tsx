@@ -8,16 +8,10 @@ import PostHogProvider from "@/components/PostHogProvider"
 import PageViewTracker from "@/components/PageViewTracker"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  weight: ["400", "500", "600", "700", "800"],
-})
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-  weight: ["400", "500", "600"],
-})
+// Load these as variable fonts (no `weight` list), like Inter. CI builds have failed
+// intermittently on the fixed-weight versions while resolving Google's font URLs.
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" })
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
 
 const BASE = "https://www.thaicovercare.com"
 
