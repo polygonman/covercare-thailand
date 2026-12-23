@@ -56,8 +56,8 @@ export const BROCHURES: Record<string, string> = {
 
 export const BENEFITS: Record<"mdc" | "fc", string[]> = {
   mdc: [
-    "As-charged in-patient care at any hospital in Thailand",
-    "Annual limit doubles on first critical illness (e.g. ฿15M → ฿30M)",
+    "In-patient care at any hospital in Thailand (room & board limit per day by plan)",
+    "Annual limit doubles for 4 policy years after a first critical illness (e.g. ฿15M → ฿30M)",
     "Room & board, ICU, surgery and specialist fees",
     "Cancer treatment and kidney dialysis covered",
     "Direct billing at network hospitals",
