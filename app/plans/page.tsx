@@ -4,7 +4,8 @@ import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import FloatingCTA from "@/components/FloatingCTA"
 import WhatsAppLink from "@/components/WhatsAppLink"
-import { PLAN_CONTENT, BROCHURE_EN_NOTE } from "@/lib/planContent"
+import { PLAN_CONTENT, brochureEnNote } from "@/lib/planContent"
+import LastChanceNotice from "@/components/LastChanceNotice"
 import { annualPremium, mainContract, thb } from "@/lib/quickRates"
 import { ArrowRight, FileDown, MessageCircle, Check, Languages } from "lucide-react"
 
@@ -58,7 +59,7 @@ export default function PlansPage() {
                   {/* Body */}
                   <div className="p-6 flex flex-col gap-4 flex-1" style={{ background: "var(--glass-bg)" }}>
                     {p.notice && (
-                      <div className="rounded-xl px-4 py-3 text-sm" role="note" style={{ background: "#FFF6E5", border: "1px solid #F5D58A", color: "#7A4F00", lineHeight: 1.5 }}>{p.notice}</div>
+                      <LastChanceNotice title={p.notice.title} body={p.notice.body} planName={p.name} source="plans_card_last_chance" compact />
                     )}
                     <p className="text-sm leading-relaxed" style={{ color: "var(--ink-600)" }}>{p.positioning}</p>
                     <div>
@@ -78,8 +79,8 @@ export default function PlansPage() {
                         </WhatsAppLink>
                       </div>
                       {p.brochureEn && (
-                        <a href={p.brochureEn} target="_blank" rel="noopener noreferrer" title={BROCHURE_EN_NOTE} className="flex items-center justify-center gap-1.5 text-xs font-semibold underline-offset-2 hover:underline" style={{ color: "var(--navy-700)" }}>
-                          <Languages size={13} /> English brochure (Allianz Ayudhya)
+                        <a href={p.brochureEn} target="_blank" rel="noopener noreferrer" title={brochureEnNote(p)} className="flex items-center justify-center gap-1.5 text-xs font-semibold underline-offset-2 hover:underline" style={{ color: "var(--navy-700)" }}>
+                          <Languages size={13} /> {p.brochureEnSource === "translation" ? "English brochure (translation)" : "English brochure (Allianz Ayudhya)"}
                         </a>
                       )}
                     </div>

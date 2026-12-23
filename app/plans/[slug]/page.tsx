@@ -6,7 +6,8 @@ import Footer from "@/components/Footer"
 import FloatingCTA from "@/components/FloatingCTA"
 import RateTable from "@/components/RateTable"
 import WhatsAppLink from "@/components/WhatsAppLink"
-import { PLAN_CONTENT, planBySlug, BROCHURE_EN_NOTE } from "@/lib/planContent"
+import { PLAN_CONTENT, planBySlug, brochureEnNote } from "@/lib/planContent"
+import LastChanceNotice from "@/components/LastChanceNotice"
 import { Check, AlertCircle, Lightbulb, FileDown, MessageCircle, Phone, Mail, ArrowLeft, Languages } from "lucide-react"
 import LineLink from "@/components/LineLink"
 
@@ -52,6 +53,14 @@ export default async function PlanDetail({ params }: { params: Promise<{ slug: s
           </div>
         </section>
 
+        {p.notice && (
+          <section className="pt-6">
+            <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
+              <LastChanceNotice title={p.notice.title} body={p.notice.body} planName={p.name} source="plan_detail_last_chance" />
+            </div>
+          </section>
+        )}
+
         {/* Quick actions */}
         <section className="py-6">
           <div className="max-w-[1100px] mx-auto px-4 sm:px-6 flex flex-wrap gap-3">
@@ -63,20 +72,13 @@ export default async function PlanDetail({ params }: { params: Promise<{ slug: s
             </a>
             {p.brochureEn && (
               <a href={p.brochureEn} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-opacity hover:opacity-80" style={{ color: "var(--navy-700)", background: "var(--ink-100)" }}>
-                <Languages size={15} /> Brochure in English (Allianz Ayudhya PDF)
+                <Languages size={15} /> {p.brochureEnSource === "translation" ? "Brochure in English (translation, PDF)" : "Brochure in English (Allianz Ayudhya PDF)"}
               </a>
             )}
-            {p.brochureEn && <p className="basis-full text-xs" style={{ color: "var(--ink-500)" }}>{BROCHURE_EN_NOTE}</p>}
+            {p.brochureEn && <p className="basis-full text-xs" style={{ color: "var(--ink-500)" }}>{brochureEnNote(p)}</p>}
           </div>
         </section>
 
-        {p.notice && (
-          <section className="pb-4">
-            <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
-              <div className="rounded-xl px-4 py-3 text-sm" role="note" style={{ background: "#FFF6E5", border: "1px solid #F5D58A", color: "#7A4F00", lineHeight: 1.5 }}>{p.notice}</div>
-            </div>
-          </section>
-        )}
 
         {/* Best for */}
         <section className="pb-4">

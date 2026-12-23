@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { MessageCircle, ArrowRight, ShieldCheck, Check } from "lucide-react"
+import { MessageCircle, ArrowRight, ShieldCheck, Check, AlarmClock } from "lucide-react"
 import { PLANS, annualPremium, opdPremium, mainContract, thb, RIDERS, OPD_MDC_CAPS, type Gender } from "@/lib/quickRates"
 
 const WA = "66611965363"
@@ -76,6 +76,13 @@ export default function QuickRate({ compact = false }: { compact?: boolean }) {
         <button onClick={() => switchProduct("mdc")} className="flex-1 text-xs px-3 py-2 rounded-full font-semibold border-0 cursor-pointer" style={pill(product === "mdc")}>My Double Care</button>
         <button onClick={() => switchProduct("fc")} className="flex-1 text-xs px-3 py-2 rounded-full font-semibold border-0 cursor-pointer" style={pill(product === "fc")}>First Class Ultra</button>
       </div>
+
+      {product === "mdc" && (
+        <Link href="/plans/my-double-care-15m" className="flex items-start gap-2 rounded-xl px-3 py-2 text-xs font-semibold no-underline" role="note" style={{ background: "#FFF1E6", border: "1px solid #F59E0B", color: "#9A3412", lineHeight: 1.45 }}>
+          <AlarmClock size={14} strokeWidth={2.5} className="shrink-0 mt-px" aria-hidden />
+          <span>Last chance: Double Care is closing soon to new applicants. Apply now to keep its current terms.</span>
+        </Link>
+      )}
 
       {/* Tier pills */}
       <div className="flex flex-col gap-2">

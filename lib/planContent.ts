@@ -15,9 +15,17 @@ export interface PlanContent {
   network: string
   image: string
   brochure: string // official Thai brochure
-  brochureEn?: string // Allianz Ayudhya English brochure, if there is one
+  brochureEn?: string // English brochure, if there is one
+  brochureEnSource?: "allianz" | "translation" // who made the English edition (default "allianz")
   accent: string // overlay gradient for the card/hero
-  notice?: string // time-sensitive note shown on the card and detail page
+  notice?: { title: string; body: string } // time-sensitive "last chance" note shown on the card and detail page
+}
+
+// Tonkla, Dec 2026: Double Care is in its final stretch before it closes to new applicants.
+// No closing date is published in the agency documents we hold, so none is stated here.
+export const DOUBLE_CARE_NOTICE = {
+  title: "Last chance: My Double Care is closing soon",
+  body: "Double Care will soon close to new applicants. From next year, new health plans in Thailand are expected to include co-payment, so applying now lets you keep Double Care's current terms. Message us today and we'll check your eligibility before it closes.",
 }
 
 export const PLAN_CONTENT: PlanContent[] = [
@@ -56,8 +64,9 @@ export const PLAN_CONTENT: PlanContent[] = [
     image: "/plan-images/double-care.jpg",
     brochure: "/brochures/my-double-care.pdf",
     accent: "linear-gradient(120deg, rgba(2,132,122,0.82), rgba(8,47,73,0.88))",
-    notice:
-      "Closing soon to new applicants. From next year, new health plans in Thailand are expected to include co-payment — apply while Double Care is still open to keep its current terms.",
+    brochureEn: "/brochures/my-double-care-en.pdf",
+    brochureEnSource: "translation",
+    notice: DOUBLE_CARE_NOTICE,
   },
   {
     slug: "my-double-care-15m",
@@ -94,8 +103,9 @@ export const PLAN_CONTENT: PlanContent[] = [
     image: "/plan-images/double-care.jpg",
     brochure: "/brochures/my-double-care.pdf",
     accent: "linear-gradient(120deg, rgba(0,66,128,0.82), rgba(8,30,66,0.9))",
-    notice:
-      "Closing soon to new applicants. From next year, new health plans in Thailand are expected to include co-payment — apply while Double Care is still open to keep its current terms.",
+    brochureEn: "/brochures/my-double-care-en.pdf",
+    brochureEnSource: "translation",
+    notice: DOUBLE_CARE_NOTICE,
   },
   {
     slug: "first-class-ultra-80m",
@@ -177,3 +187,9 @@ export const planBySlug = (slug: string) => PLAN_CONTENT.find((p) => p.slug === 
 
 export const BROCHURE_EN_NOTE =
   "English brochure from Allianz Ayudhya. As the brochure itself says, the Thai version and the policy wording prevail if the two differ."
+
+export const BROCHURE_EN_TRANSLATION_NOTE =
+  "Unofficial English translation of the Allianz Ayudhya Thai brochure (March 2025 edition), for reference only. The Thai version and the policy wording prevail if the two differ."
+
+export const brochureEnNote = (p: PlanContent) =>
+  p.brochureEnSource === "translation" ? BROCHURE_EN_TRANSLATION_NOTE : BROCHURE_EN_NOTE
