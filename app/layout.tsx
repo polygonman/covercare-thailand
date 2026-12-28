@@ -5,6 +5,7 @@ import { Suspense } from "react"
 import "./globals.css"
 import JsonLd from "@/components/JsonLd"
 import PostHogProvider from "@/components/PostHogProvider"
+import { GA_ID } from "@/lib/analyticsConfig"
 import PageViewTracker from "@/components/PageViewTracker"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const gaId = process.env.NEXT_PUBLIC_GA_ID
+  const gaId = GA_ID
 
   return (
     <html lang="en" className={`${inter.variable} ${jakarta.variable} ${geistMono.variable}`}>
