@@ -102,14 +102,29 @@ function nearbyCentres(province: string, hs: Hospital[]) {
     .slice(0, 3)
 }
 
+const individual = (h: Hospital) => h.claims.individual
+
+/** Hospitals that bill inpatient care directly for an individual policy, with no conditions or open checks. */
+function ipdDirectCount(hs: Hospital[]) {
+  return hs.filter((h) => individual(h)?.ipd === "cashless" && !h.ipdConditional && !h.checkFirst).length
+}
+
+/** Fills the {placeholders} in a province's search wording from the hospital data. */
+function fillCounts(text: string, hs: Hospital[]) {
+  return text
+    .replaceAll("{total}", String(hs.length))
+    .replaceAll("{ipdDirect}", String(ipdDirectCount(hs)))
+    .replaceAll("{date}", NETWORK_LIST_DATE_LABEL)
+}
+
 function provinceFaqs(province: string, hs: Hospital[]): ProvinceFaq[] {
   const guide = guideFor(province)
   const generated: ProvinceFaq[] = [
     {
       q: `How do I check that a hospital in ${province} will bill my insurance directly?`,
       a: (() => {
-        const ind = (h: Hospital) => h.claims.individual
-        const ipd = hs.filter((h) => ind(h)?.ipd === "cashless" && !h.ipdConditional && !h.checkFirst).length
+        const ind = individual
+        const ipd = ipdDirectCount(hs)
         const opd = hs.filter((h) => ind(h)?.opd === "cashless" && !h.checkFirst).length
         const cond = hs.filter((h) => (ind(h)?.ipd === "cashless" && h.ipdConditional) || h.checkFirst).length
         const susp = hs.filter((h) => ind(h)?.ipd === "suspended" || ind(h)?.opd === "suspended").length
@@ -142,14 +157,17 @@ export async function generateMetadata({
   const hs = hospitalsByProvince(province)
   const premier = hs.filter((h) => h.tier === "Premier")
 
-  const title = `Health Insurance Hospitals in ${province} — Allianz Ayudhya Network`
   const guide = guideFor(province)
-  const description = guide
+  const search = guide?.search
+  const title = search?.title ?? `Health Insurance Hospitals in ${province} — Allianz Ayudhya Network`
+  const description = search
+    ? fillCounts(search.description, hs)
+    : guide
     ? guide.meta
     : `Find all ${hs.length} Allianz Ayudhya Life in-network hospital${hs.length !== 1 ? "s" : ""} in ${province}${premier.length ? `, including ${premier.length} Premier-researched hospital${premier.length !== 1 ? "s" : ""}` : ""}.`
 
   return {
-    title,
+    title: search ? { absolute: title } : title,
     description,
     openGraph: {
       title,
@@ -449,11 +467,17 @@ export default async function ProvincePage({
               <span className="text-navy-300 text-sm font-medium uppercase tracking-wider">Thailand</span>
             </div>
             <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              Hospitals in {province}
+              {guide?.search?.heading ?? `Hospitals in ${province}`}
             </h1>
             <p className="text-sky-100 text-lg mb-8 max-w-2xl">
-              {hs.length} Allianz Ayudhya network hospital{hs.length !== 1 ? "s" : ""} in {province}.
-              Each hospital shows what an individual health policy can use there: direct billing, direct billing with conditions, or pay first and claim back.
+              {guide?.search ? (
+                fillCounts(guide.search.lead, hs)
+              ) : (
+                <>
+                  {hs.length} Allianz Ayudhya network hospital{hs.length !== 1 ? "s" : ""} in {province}.
+                  Each hospital shows what an individual health policy can use there: direct billing, direct billing with conditions, or pay first and claim back.
+                </>
+              )}
             </p>
             <p className="text-navy-300 text-sm -mt-5 mb-8">
               Hospitals and claim rights checked on Allianz Ayudhya&apos;s own hospital search on {NETWORK_LIST_DATE_LABEL}, with conditions from its hospital list of 1 December 2026. Always confirm with the hospital before admission.

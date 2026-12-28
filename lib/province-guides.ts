@@ -10,6 +10,19 @@ export interface ProvinceFaq {
 }
 
 export interface ProvinceGuide {
+  /**
+   * Optional search wording for provinces with enough Google data to target real queries.
+   * Without it the page uses the shared title, heading and first paragraph.
+   * {total}, {ipdDirect} and {date} are filled from hospitals-data.ts so the numbers stay in step.
+   */
+  search?: {
+    /** Full <title>, shown without the "| CoverCare Thailand" suffix. Keep to about 60 characters. */
+    title: string
+    /** Meta description. Keep to about 155 characters once filled. */
+    description: string
+    heading: string
+    lead: string
+  }
   /** One line for the meta description and hero (max ~150 chars). */
   meta: string
   /** Who lives here and what the healthcare picture looks like. */
@@ -24,6 +37,16 @@ export interface ProvinceGuide {
 
 export const provinceGuides: Record<string, ProvinceGuide> = {
   Bangkok: {
+    // Search Console, 22-27 Dec 2026: "private hospital bangkok", "bangkok hospital health insurance",
+    // "allianz hospital list". Some listed hospitals are government-run, so never call all of them private.
+    search: {
+      title: "Private Hospitals in Bangkok: Allianz Ayudhya Insurance List",
+      description:
+        "Which private hospitals in Bangkok bill Allianz Ayudhya health insurance directly, and where do you pay first? {total} hospitals, checked {date}.",
+      heading: "Private hospitals in Bangkok for Allianz Ayudhya health insurance",
+      lead:
+        "{total} hospitals in Bangkok are in the Allianz Ayudhya network. Most are private, from Bumrungrad, Bangkok Hospital and Samitivej to mid-range names such as Saint Louis and Bangkok Christian. With an individual health policy, {ipdDirect} can bill inpatient stays directly. The list below shows which ones, where conditions apply, and where you pay first and claim back.",
+    },
     meta: "Bangkok has Thailand's deepest choice of private hospitals for expats. Compare in-network hospitals by area, specialty and English support.",
     intro:
       "Bangkok is where most expats in Thailand live and where the country's largest private hospitals are concentrated. Sukhumvit, Silom/Sathorn, Ari and the riverside condos all have a well-known international hospital within a short taxi ride, so the real question is less 'is there a hospital nearby' and more 'which hospital fits my budget and the care I need'.",
