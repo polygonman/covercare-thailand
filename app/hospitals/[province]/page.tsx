@@ -466,7 +466,7 @@ export default async function ProvincePage({
               <MapPin className="w-5 h-5 text-sky-300" />
               <span className="text-navy-300 text-sm font-medium uppercase tracking-wider">Thailand</span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
+            <h1 className="text-4xl md:text-5xl font-bold mb-4" style={{ color: "#fff" }}>
               {guide?.search?.heading ?? `Hospitals in ${province}`}
             </h1>
             <p className="text-sky-100 text-lg mb-8 max-w-2xl">
@@ -631,7 +631,7 @@ export default async function ProvincePage({
 
           {/* CTA */}
           <section className="bg-gradient-to-br from-navy-700 to-navy-800 rounded-2xl p-8 text-white text-center mb-12">
-            <h2 className="text-2xl font-bold mb-3">
+            <h2 className="text-2xl font-bold mb-3" style={{ color: "#fff" }}>
               Not sure which hospital is right for you?
             </h2>
             <p className="text-sky-100 mb-6 max-w-xl mx-auto">

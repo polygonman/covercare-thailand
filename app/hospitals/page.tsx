@@ -43,7 +43,7 @@ export default function HospitalsPage() {
               <span className="w-2 h-2 rounded-full bg-sky-300 animate-pulse" />
               Checked on Allianz Ayudhya&apos;s hospital search — {NETWORK_LIST_DATE_LABEL}
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight" style={{ color: "#fff" }}>
               {hospitals.length} Hospitals Across Thailand
             </h1>
             <p className="text-lg text-navy-200 max-w-2xl mx-auto mb-10">
