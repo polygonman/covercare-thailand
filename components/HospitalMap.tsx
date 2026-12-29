@@ -91,6 +91,9 @@ export default function HospitalMap({ hospitals, selectedProvince }: Props) {
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         maxZoom: 19,
+        // Leaflet waits for the drag to end on phones before it asks for new tiles,
+        // which leaves the uncovered part of the map blank while the finger is down
+        updateWhenIdle: false,
       }).addTo(map)
 
       const markersLayer = L.layerGroup().addTo(map)
@@ -151,7 +154,8 @@ export default function HospitalMap({ hospitals, selectedProvince }: Props) {
   return (
     <div
       ref={containerRef}
-      style={{ height: "100%", width: "100%" }}
+      // Sea colour of the map tiles, so tiles still loading don't show as a grey block
+      style={{ height: "100%", width: "100%", background: "#aad3df" }}
       aria-label="Map showing Allianz Ayudhya hospital network locations across Thailand"
     />
   )

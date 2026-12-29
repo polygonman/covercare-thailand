@@ -292,7 +292,8 @@ export default function HospitalDirectory({ hospitals, provinces }: Props) {
 
       {/* Map view */}
       {view === "map" && (
-        <div className="h-[70vh] min-h-[400px] border-b border-slate-100">
+        // isolate: Leaflet's own z-indexes (up to 1000) must stay below the filter bar, menu and chat button
+        <div className="isolate h-[70vh] min-h-[400px] border-b border-slate-100">
           <HospitalMap hospitals={filtered} selectedProvince={province || undefined} />
         </div>
       )}
