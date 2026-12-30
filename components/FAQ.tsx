@@ -2,6 +2,10 @@
 
 import { useState } from "react"
 import { ChevronDown } from "lucide-react"
+import { annualPremium, mainContract, thb } from "@/lib/quickRates"
+
+// All-in yearly price for a healthy 35-year-old man, from the rate engine.
+const allIn = (id: string) => (annualPremium(id, 35, "m") ?? 0) + (mainContract(35, "m")?.premium ?? 0)
 
 const faqs = [
   {
@@ -26,7 +30,7 @@ const faqs = [
   },
   {
     q: "How much does expat health insurance cost in Thailand?",
-    a: "It depends on the plan, your age and your health. On Allianz Ayudhya's current rates, a healthy 35-year-old man pays about ฿28,300 a year all-in for Double Care ฿8M and about ฿110,900 for First Class Ultra ฿100M, and prices rise with age. The calculator at the top of this page gives your own figure.",
+    a: `It depends on the plan, your age and your health. On Allianz Ayudhya's current rates, a healthy 35-year-old man pays about ${thb(allIn("mdc8"))} a year all-in for Double Care ฿8M and about ${thb(allIn("fc100"))} for First Class Ultra ฿100M, and prices rise with age. The calculator at the top of this page gives your own figure.`,
   },
 ]
 
