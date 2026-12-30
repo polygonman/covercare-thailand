@@ -41,7 +41,7 @@ export default function QaSheet() {
           if ([...e.childNodes].some((c) => c.nodeType === 3 && c.textContent?.trim()) && parseFloat(getComputedStyle(e).fontSize) < 12) small.add(e.textContent!.trim().slice(0, 24))
         })
         setInfo(
-          `visible words ${words(main.innerText)} | all words in HTML ${words([...main.querySelectorAll("*")].flatMap((e) => ["SCRIPT", "STYLE", "OPTION"].includes(e.tagName) ? [] : [...e.childNodes].filter((c) => c.nodeType === 3).map((c) => c.textContent)).join(" "))} | main ${main.offsetHeight}px = ${(main.offsetHeight / 844).toFixed(1)} screens | page ${h}px | scrollWidth ${d.documentElement.scrollWidth}/${cfg.w} | past edge: ${over.join("; ") || "none"} | under 12px: ${[...small].slice(0, 6).join("; ") || "none"} || ` +
+          `visible words ${words(main.innerText) - [...main.querySelectorAll("option")].length} | all words in HTML ${words([...main.querySelectorAll("*")].flatMap((e) => ["SCRIPT", "STYLE", "OPTION"].includes(e.tagName) ? [] : [...e.childNodes].filter((c) => c.nodeType === 3).map((c) => c.textContent)).join(" "))} | main ${main.offsetHeight}px = ${(main.offsetHeight / 844).toFixed(1)} screens | page ${h}px | scrollWidth ${d.documentElement.scrollWidth}/${cfg.w} | past edge: ${over.join("; ") || "none"} | under 12px: ${[...small].slice(0, 6).join("; ") || "none"} || ` +
             [...main.querySelectorAll("section")].filter((s) => !s.parentElement?.closest("section")).map((s) => `${(s.querySelector("h1,h2,h3")?.textContent ?? s.id ?? "?").trim().slice(0, 26)}: ${words(s.innerText)}w ${s.offsetHeight}px`).join(" / "),
         )
       }, 900)
@@ -51,11 +51,12 @@ export default function QaSheet() {
   return (
     <div style={{ background: "#444", minHeight: "100vh", padding: 4 }}>
       <p id="qa" style={{ color: "#fff", fontSize: 11, lineHeight: 1.3, margin: 0, minHeight: 28 }}>{info || "measuring"}</p>
-      <div style={{ display: "flex", gap: 6 }}>
+      <div aria-hidden="true" style={{ display: "flex", gap: 6 }}>
         {Array.from({ length: cfg.n }, (_, i) => (
           <div key={i} style={{ width: cfg.w * cfg.s, height: cfg.h, overflow: "hidden", background: "#fff" }}>
             <iframe
               title={`part ${i + 1}`}
+              tabIndex={-1}
               src={cfg.p}
               onLoad={(e) => loaded(i, e.currentTarget)}
               style={{ width: cfg.w, height: heights[i] ?? 844, border: 0, transformOrigin: "0 0", transform: `translateY(${-(cfg.y + (i * cfg.h) / cfg.s) * cfg.s}px) scale(${cfg.s})` }}
