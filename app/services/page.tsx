@@ -95,7 +95,7 @@ export default function ServicesPage() {
               <div className="flex-1">
                 <span className="eyebrow" style={{ color: "var(--sky-600)" }}>/ For companies</span>
                 <h2 className="text-2xl md:text-3xl font-black mt-2 mb-2" style={{ color: "var(--navy-950)", letterSpacing: "-0.02em" }}>Company insurance planning &amp; consulting</h2>
-                <p className="text-base" style={{ color: "var(--ink-600)" }}>Running a business in Thailand? Ask about health and life cover for you and your staff. I'll tell you honestly what Allianz Ayudhya can offer for a business your size.</p>
+                <p className="text-base" style={{ color: "var(--ink-600)" }}>Running a business in Thailand? Ask about health and life cover for you and your staff. I&apos;ll tell you honestly what Allianz Ayudhya can offer for a business your size.</p>
               </div>
               <WhatsAppLink source="services_company" href={`https://wa.me/66611965363?text=${encodeURIComponent("Hi! I'd like to discuss company insurance planning for my business.")}`} className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white whitespace-nowrap flex-shrink-0 transition-opacity hover:opacity-90" style={{ background: "linear-gradient(160deg,#2EDF74,#25D366)" }}>
                 <MessageCircle size={16} strokeWidth={2.5} /> Talk to me directly
