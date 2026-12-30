@@ -34,7 +34,7 @@ export default function PlanQuoteStarter({
   }
 
   return (
-    <div className="rounded-[8px] p-5 sm:p-6 bg-white flex flex-col gap-4" style={{ border: "1px solid var(--ink-200)" }}>
+    <div className="rounded-3xl p-5 sm:p-6 bg-white flex flex-col gap-4" style={{ border: "1px solid var(--ink-200)" }}>
       <div className="flex flex-wrap gap-4">
         <label className="flex flex-col gap-1.5 text-sm font-semibold text-navy-800">
           Age
@@ -69,7 +69,7 @@ export default function PlanQuoteStarter({
       </div>
 
       <p aria-live="polite" className="text-navy-900">
-        <span className="text-3xl font-semibold" style={{ letterSpacing: "-0.02em" }}>{total == null ? "–" : thb(total)}</span>
+        <span className="text-3xl font-black" style={{ letterSpacing: "-0.02em" }}>{total == null ? "–" : thb(total)}</span>
         <span className="text-sm text-ink-600"> a year, estimate</span>
       </p>
 
