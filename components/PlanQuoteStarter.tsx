@@ -79,7 +79,7 @@ export default function PlanQuoteStarter({
         className="flex items-center justify-center gap-2 min-h-12 px-6 py-3 rounded-full text-base font-semibold text-white"
         style={{ background: "#15803D" }}
       >
-        <MessageCircle size={18} strokeWidth={2.5} aria-hidden /> Send this to us on WhatsApp
+        <MessageCircle size={18} strokeWidth={2.5} aria-hidden /> Send on WhatsApp
       </WhatsAppLink>
 
       <p className="text-xs text-ink-600" style={{ lineHeight: 1.5 }}>
