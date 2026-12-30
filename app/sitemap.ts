@@ -20,6 +20,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/blog`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/guide`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/hospitals`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/plans`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/visa-insurance`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+    ...["my-double-care-8m", "my-double-care-15m", "first-class-ultra-80m", "first-class-ultra-100m"].map((slug) => ({ url: `${BASE}/plans/${slug}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.8 })),
   ]
 
   const articleRoutes: MetadataRoute.Sitemap = articles.map((slug) => ({

@@ -10,6 +10,7 @@ import { PLAN_CONTENT, planBySlug, brochureEnNote, PLAN_IMAGE_SHADE } from "@/li
 import LastChanceNotice from "@/components/LastChanceNotice"
 import { Check, AlertCircle, Lightbulb, FileDown, MessageCircle, Phone, Mail, ArrowLeft, Languages } from "lucide-react"
 import LineLink from "@/components/LineLink"
+import { PlanAtAGlance, PlanCompare, PlanHospitalAndClaims, BeforeYouApply } from "@/components/PlanSections"
 
 const wa = (t: string) => `https://wa.me/66611965363?text=${encodeURIComponent(t)}`
 
@@ -82,15 +83,7 @@ export default async function PlanDetail({ params }: { params: Promise<{ slug: s
         </section>
 
 
-        {/* Best for */}
-        <section className="pb-4">
-          <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
-            <div className="rounded-2xl p-6" style={{ background: "var(--sky-50)", border: "1px solid var(--sky-100)" }}>
-              <span className="eyebrow" style={{ color: "var(--sky-700)" }}>Who it&apos;s best for</span>
-              <p className="text-base mt-2" style={{ color: "var(--navy-800)" }}>{p.bestFor}</p>
-            </div>
-          </div>
-        </section>
+        <PlanAtAGlance p={p} />
 
         {/* Benefits / considerations / plan better */}
         <section className="py-8">
@@ -100,6 +93,10 @@ export default async function PlanDetail({ params }: { params: Promise<{ slug: s
             <Col icon={<Lightbulb size={18} />} color="var(--navy-700)" bg="var(--navy-50, rgba(0,30,77,0.04))" title="How to plan better" items={p.planBetter} />
           </div>
         </section>
+
+        <PlanCompare slug={p.slug} />
+        <PlanHospitalAndClaims />
+        <BeforeYouApply p={p} />
 
         {/* Rate table */}
         <section className="py-8">

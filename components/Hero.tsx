@@ -27,9 +27,10 @@ export default function Hero() {
       </div>
 
       <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6">
-        <div className="grid md:grid-cols-2 gap-14 items-center">
+        {/* On phones the price tool comes right after the headline, so a real price shows on the first screen. */}
+        <div className="grid md:grid-cols-2 gap-x-14 gap-y-8 md:gap-y-0 items-center">
           {/* Left: copy */}
-          <div>
+          <div className="md:col-start-1 md:row-start-1 md:self-end">
             <div
               className="inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-full mb-6 uppercase tracking-widest"
               style={{ background: "var(--navy-100)", color: "var(--navy-700)", border: "1px solid var(--navy-200)" }}
@@ -42,10 +43,17 @@ export default function Hero() {
               <span className="gradient-text">foreigners in Thailand.</span>
             </h1>
 
-            <p className="text-lg leading-relaxed mb-8 max-w-lg" style={{ color: "var(--ink-600)" }}>
+            <p className="text-lg leading-relaxed md:mb-8 max-w-lg" style={{ color: "var(--ink-600)" }}>
               A licensed Allianz Ayudhya advisor who speaks English. We help you pick the right plan with real prices, then stay with you for hospital visits and claims.
             </p>
+          </div>
 
+          {/* Right: real quick rate */}
+          <div className="md:col-start-2 md:row-start-1 md:row-span-2">
+            <QuickRate compact />
+          </div>
+
+          <div className="md:col-start-1 md:row-start-2 md:self-start">
             <div className="flex flex-wrap gap-3 mb-10">
               <Link
                 href="/plans"
@@ -93,9 +101,6 @@ export default function Hero() {
               ))}
             </div>
           </div>
-
-          {/* Right: real quick rate */}
-          <QuickRate compact />
         </div>
 
         {/* Meta pills */}

@@ -34,6 +34,7 @@ export default function Footer() {
             <div className="flex flex-col gap-2.5 text-sm">
               <Link href="/blog" className="hover:text-white transition-colors" style={{ color: "var(--navy-300)" }}>Blog & Guides</Link>
               <Link href="/guide" className="hover:text-white transition-colors" style={{ color: "var(--navy-300)" }}>Free PDF Guide</Link>
+              <Link href="/visa-insurance" className="hover:text-white transition-colors" style={{ color: "var(--navy-300)" }}>Visa insurance check</Link>
               <Link href="/about" className="hover:text-white transition-colors" style={{ color: "var(--navy-300)" }}>About our team</Link>
               <Link href="/contact" className="hover:text-white transition-colors" style={{ color: "var(--navy-300)" }}>Contact</Link>
             </div>

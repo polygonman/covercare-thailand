@@ -18,7 +18,7 @@ const benefits = [
   { icon: CreditCard, title: "Cashless Claims Across Thailand", desc: "Direct billing at network hospitals across Thailand. Where your policy allows it, the hospital bills Allianz directly and we check the approval with them, so you only pay what your plan doesn't cover." },
   { icon: FileText, title: "Help With Claim Documents", desc: "Forms, receipts, medical reports: we help you prepare the documents and send the claim, so you're not doing paperwork in a second language." },
   { icon: Stethoscope, title: "Doctor & Hospital Consulting", desc: "Not sure where to go or who to see? We help you choose a hospital for your condition while you're here, not just at sign-up." },
-  { icon: Sparkles, title: "Real Prices Up Front", desc: "Every plan page shows all-in yearly prices worked out from Allianz Ayudhya's current rates, so you know the cost before you talk to anyone." },
+  { icon: Sparkles, title: "Allianz Ayudhya Member Perks", desc: "As an Allianz Ayudhya customer you also get the company's own member privileges and activities, its 24-hour customer care centre and the My Allianz app for claims and policy details." },
   { icon: Users, title: "Someone Who Knows You", desc: "You deal with the same licensed advisor from your first question to your claims, not a new call-centre agent each time." },
 ]
 
