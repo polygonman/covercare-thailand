@@ -40,9 +40,8 @@ export default function FAQ() {
   return (
     <section id="faq" className="py-20 relative">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
-        <header className="text-center mb-14">
-          <span className="eyebrow">/ FAQ</span>
-          <h2 className="text-3xl md:text-4xl font-black mt-3 mb-4" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>
+        <header className="mb-10">
+          <h2 className="text-3xl md:text-[2.75rem] mb-3" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>
             Everything before you commit.
           </h2>
           <p className="text-lg" style={{ color: "var(--ink-600)" }}>
@@ -50,21 +49,14 @@ export default function FAQ() {
           </p>
         </header>
 
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col" style={{ borderBottom: "1px solid var(--rule-warm)" }}>
           {faqs.map(({ q, a }, i) => (
             <div
               key={i}
-              className="rounded-[22px] overflow-hidden transition-all duration-200"
-              style={{
-                background: "var(--glass-bg)",
-                backdropFilter: "var(--blur-md)",
-                WebkitBackdropFilter: "var(--blur-md)",
-                border: `1px solid ${open === i ? "var(--sky-200)" : "var(--glass-border)"}`,
-                boxShadow: open === i ? "var(--glass-shadow-lg)" : "var(--glass-shadow)",
-              }}
+              style={{ borderTop: "1px solid var(--rule-warm)" }}
             >
               <button
-                className="w-full text-left px-6 py-5 flex items-center justify-between font-semibold text-navy-900 cursor-pointer"
+                className="w-full text-left py-5 flex items-center justify-between font-medium text-navy-900 cursor-pointer"
                 onClick={() => setOpen(open === i ? null : i)}
                 aria-expanded={open === i}
                 style={{ background: "transparent", border: "none" }}
@@ -72,27 +64,23 @@ export default function FAQ() {
                 <span className="flex items-start gap-3 pr-4">
                   <span
                     className="text-xs font-medium flex-shrink-0 mt-0.5 pt-0.5"
-                    style={{ fontFamily: "var(--font-geist-mono)", color: "var(--sky-500)", minWidth: 24 }}
+                    style={{ fontFamily: "var(--font-geist-mono)", color: "var(--ink-500)", minWidth: 24 }}
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-sm leading-snug">{q}</span>
+                  <span className="text-[15px] leading-snug">{q}</span>
                 </span>
                 <ChevronDown
                   size={18}
                   className={`flex-shrink-0 transition-transform duration-200 ${open === i ? "rotate-180" : ""}`}
-                  style={{ color: "var(--sky-500)" }}
+                  style={{ color: "var(--ink-500)" }}
+                  aria-hidden
                 />
               </button>
               {open === i && (
                 <div
-                  className="px-6 pb-5 text-sm leading-relaxed"
-                  style={{
-                    color: "var(--ink-600)",
-                    borderTop: "1px solid var(--glass-border)",
-                    paddingTop: 16,
-                    marginLeft: 24,
-                  }}
+                  className="pb-6 pr-8 text-[15px] leading-relaxed"
+                  style={{ color: "var(--ink-700)", marginLeft: 36 }}
                 >
                   {a}
                 </div>

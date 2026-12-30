@@ -30,9 +30,9 @@ export default function BlogPage() {
     <>
       <Navbar />
       <main className="pt-20">
-        <section className="py-16 bg-gradient-to-br from-sky-50 to-white">
+        <section className="py-16 bg-paper-2">
           <div className="max-w-4xl mx-auto px-4 text-center">
-            <h1 className="text-4xl font-bold text-gray-900 mb-4">Resources</h1>
+            <h1 className="text-4xl font-semibold text-gray-900 mb-4">Resources</h1>
             <p className="text-xl text-gray-600">
               Practical guides to health insurance in Thailand — written for expats, not insurance experts.
             </p>
@@ -45,7 +45,7 @@ export default function BlogPage() {
               {articles.map(({ slug, title, excerpt, date, readTime, tag }) => (
                 <article
                   key={slug}
-                  className="border border-gray-200 rounded-xl p-6 hover:border-sky-300 hover:shadow-sm transition-all"
+                  className="border border-gray-200 rounded-xl p-6 hover:border-sky-300 hover:shadow-sm transition"
                 >
                   <div className="flex items-center gap-3 mb-3">
                     <span className={`text-xs font-semibold px-2 py-1 rounded-full ${TAG_COLORS[tag]}`}>
@@ -53,7 +53,7 @@ export default function BlogPage() {
                     </span>
                     <span className="text-xs text-gray-400">{date} · {readTime} read</span>
                   </div>
-                  <h2 className="text-xl font-bold text-gray-900 mb-2">
+                  <h2 className="text-xl font-semibold text-gray-900 mb-2">
                     <Link href={`/blog/${slug}`} className="hover:text-sky-600 transition-colors">
                       {title}
                     </Link>
@@ -67,7 +67,7 @@ export default function BlogPage() {
             </div>
 
             <div className="mt-12 bg-sky-50 rounded-2xl p-8 text-center">
-              <h3 className="text-xl font-bold text-gray-900 mb-2">Have a specific question?</h3>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">Have a specific question?</h3>
               <p className="text-gray-600 mb-4">
                 Don&apos;t rely on generic articles — get personalised advice for your situation.
               </p>

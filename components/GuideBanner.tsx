@@ -1,52 +1,33 @@
 import Link from "next/link"
-import { BookOpen, ArrowRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 
+// The guide is a document, so it is shown as one: a cotton cover sheet on the desk.
 export default function GuideBanner() {
   return (
-    <section
-      className="py-14 relative overflow-hidden"
-      style={{ background: "linear-gradient(135deg, var(--navy-800), var(--navy-950))" }}
-    >
-      {/* Subtle orb */}
-      <div
-        className="absolute pointer-events-none"
-        aria-hidden="true"
-        style={{
-          width: 400, height: 400, top: -100, right: -80, borderRadius: "999px",
-          background: "radial-gradient(circle, rgba(0,164,228,0.25), transparent 70%)",
-          filter: "blur(60px)",
-        }}
-      />
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
-        <div className="flex items-start gap-5">
-          <div
-            className="hidden md:flex w-12 h-12 rounded-xl items-center justify-center flex-shrink-0"
-            style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.12)", color: "var(--sky-300)" }}
-          >
-            <BookOpen size={22} />
-          </div>
-          <div>
-            <p className="text-xs font-semibold mb-1.5 uppercase tracking-wider" style={{ color: "var(--sky-300)" }}>
-              Free Resource
-            </p>
-            <h2 className="text-2xl font-black mb-2" style={{ color: "#fff", letterSpacing: "-0.02em" }}>
-              The Expat&apos;s Complete Guide to Health Insurance in Thailand
-            </h2>
-            <p className="text-sm leading-relaxed max-w-lg" style={{ color: "var(--navy-200)" }}>
-              Plain-English PDF covering plans, hospitals, claims, and visas — written by a licensed Allianz Ayudhya advisor.
-            </p>
-          </div>
-        </div>
-        <div className="shrink-0">
-          <Link
-            href="/guide"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-all duration-150 hover:opacity-90 whitespace-nowrap"
-            style={{ background: "var(--sky-500)", color: "#fff", boxShadow: "var(--glow-sky-soft)" }}
-          >
-            <BookOpen size={15} />
-            Download Free Guide
-            <ArrowRight size={14} strokeWidth={2.5} />
+    <section className="desk py-16 md:py-20">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 grid md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] gap-10 items-center">
+        <div>
+          <p className="text-sm font-medium mb-2" style={{ color: "var(--ink-500)" }}>Free Resource</p>
+          <h2 className="text-2xl md:text-[2.25rem] mb-3 max-w-xl" style={{ color: "var(--navy-950)" }}>
+            The Expat&apos;s Complete Guide to Health Insurance in Thailand
+          </h2>
+          <p className="text-[15px] leading-relaxed max-w-lg mb-6" style={{ color: "var(--ink-600)" }}>
+            Plain-English PDF covering plans, hospitals, claims, and visas — written by a licensed Allianz Ayudhya advisor.
+          </p>
+          <Link href="/guide" className="btn-ink text-sm">
+            Download Free Guide <ArrowRight size={15} strokeWidth={2} aria-hidden />
           </Link>
+        </div>
+        <div className="hidden md:block" aria-hidden="true">
+          <div className="stock rounded-[4px] aspect-[1/1.3] max-w-[260px] ml-auto p-6 flex flex-col rotate-[2deg]">
+            <span className="text-[11px]" style={{ color: "var(--ink-500)" }}>CoverCare Thailand</span>
+            <span className="mt-6 text-lg font-semibold leading-tight" style={{ color: "var(--navy-950)", letterSpacing: "-0.03em" }}>
+              The Expat&apos;s Complete Guide to Health Insurance in Thailand
+            </span>
+            <span className="mt-auto pt-4 text-[11px]" style={{ color: "var(--ink-500)", borderTop: "1px solid var(--rule-warm)" }}>
+              Plans, hospitals, claims, visas
+            </span>
+          </div>
         </div>
       </div>
     </section>

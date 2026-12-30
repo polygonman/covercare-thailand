@@ -34,13 +34,13 @@ export default function AboutPage() {
     <>
       <Navbar />
       <main className="pt-20">
-        <section className="py-16 bg-gradient-to-br from-sky-50 to-white">
+        <section className="py-16 bg-paper-2">
           <div className="max-w-5xl mx-auto px-4">
             <div className="text-center mb-12">
-              <span className="inline-flex items-center gap-1.5 bg-sky-50 border border-sky-100 text-navy-700 text-xs font-semibold px-3 py-1 rounded-full mb-4 uppercase tracking-widest">
+              <span className="inline-flex items-center gap-1.5 bg-sky-50 border border-sky-100 text-navy-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">
                 Meet the team
               </span>
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              <h1 className="text-4xl md:text-5xl font-semibold text-gray-900 mb-4">
                 The team behind <span className="text-navy-700">every claim.</span>
               </h1>
               <p className="text-xl text-gray-600 max-w-2xl mx-auto">
@@ -50,17 +50,17 @@ export default function AboutPage() {
 
             {/* Advisor card */}
             <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 md:p-8 mb-12 max-w-3xl mx-auto grid md:grid-cols-[auto_1fr] gap-6 items-start">
-              <div className="w-28 h-28 md:w-36 md:h-36 rounded-3xl overflow-hidden flex items-center justify-center" style={{ background: "linear-gradient(135deg, var(--navy-700), var(--navy-950))" }}>
+              <div className="w-28 h-28 md:w-36 md:h-36 rounded-3xl overflow-hidden flex items-center justify-center" style={{ background: "var(--color-board)" }}>
                 {ADVISOR_PHOTO ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={ADVISOR_PHOTO} alt="Tonkla, Allianz Ayudhya advisor" className="w-full h-full object-cover" />
                 ) : (
-                  <span className="text-white font-black text-5xl" style={{ fontFamily: "var(--font-jakarta)" }}>T</span>
+                  <span className="text-white font-semibold text-5xl" style={{ fontFamily: "var(--font-display)" }}>T</span>
                 )}
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-sky-600">Founder · Allianz Ayudhya advisor</p>
-                <h2 className="text-3xl font-bold text-gray-900 mt-1 mb-3">Tonkla</h2>
+                <p className="text-xs font-semibold text-sky-600">Founder · Allianz Ayudhya advisor</p>
+                <h2 className="text-3xl font-semibold text-gray-900 mt-1 mb-3">Tonkla</h2>
                 <p className="text-gray-600 leading-relaxed mb-5">
                   Spent years working inside startup teams alongside expats, nomads, and tech employees in Thailand. Saw firsthand what foreigners actually need when the hospital bill arrives — and built CoverCare for them.
                 </p>
@@ -74,7 +74,7 @@ export default function AboutPage() {
                 </ul>
                 <p className="text-xs text-gray-500 mb-5">You can check an agent licence number with the Office of Insurance Commission (OIC).</p>
                 <div className="flex flex-wrap gap-2">
-                  <WhatsAppLink source="about_card" href={`https://wa.me/66611965363?text=${encodeURIComponent("Hi Tonkla! I have a question about health insurance in Thailand.")}`} className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white" style={{ background: "linear-gradient(160deg,#2EDF74,#25D366)" }}>
+                  <WhatsAppLink source="about_card" href={`https://wa.me/66611965363?text=${encodeURIComponent("Hi Tonkla! I have a question about health insurance in Thailand.")}`} className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white" style={{ background: "var(--whatsapp)" }}>
                     <MessageCircle size={15} /> WhatsApp
                   </WhatsAppLink>
                   <LineLink source="about_card" href="https://line.me/ti/p/~@covercareTH" className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white" style={{ background: "#06C755" }}>
@@ -86,7 +86,7 @@ export default function AboutPage() {
 
             {/* Origin story */}
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 mb-12 max-w-3xl mx-auto">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Why we built CoverCare</h2>
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">Why we built CoverCare</h2>
               <p className="text-gray-600 leading-relaxed mb-4">
                 CoverCare Thailand started when we noticed how many foreigners — nomads, retirees, long-stay
                 residents — were underinsured or confused about their options in Thailand. Some were
@@ -99,7 +99,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 text-center">Why work with us</h2>
+            <h2 className="text-2xl md:text-3xl font-semibold text-gray-900 mb-6 text-center">Why work with us</h2>
             <div className="grid md:grid-cols-3 gap-6 mb-12">
               {[
                 { icon: Shield, title: "Licensed Advisor", desc: "Licensed to sell and service Allianz Ayudhya Life Insurance policies across Thailand. Every licence number is shown above." },
@@ -110,7 +110,7 @@ export default function AboutPage() {
                   <div className="bg-sky-50 w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-4">
                     <Icon size={22} className="text-sky-600" />
                   </div>
-                  <h3 className="font-bold text-gray-900 mb-2">{title}</h3>
+                  <h3 className="font-semibold text-gray-900 mb-2">{title}</h3>
                   <p className="text-sm text-gray-500">{desc}</p>
                 </div>
               ))}

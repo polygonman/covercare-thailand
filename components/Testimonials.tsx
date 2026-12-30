@@ -40,7 +40,7 @@ export default function Testimonials() {
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <header className="text-center mb-14">
           <span className="eyebrow">/ Clients</span>
-          <h2 className="text-3xl md:text-4xl font-black mt-3 mb-4" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>
+          <h2 className="text-3xl md:text-4xl font-semibold mt-3 mb-4" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>
             Real expats. <span className="gradient-text">Real fast.</span>
           </h2>
           <p className="text-lg" style={{ color: "var(--ink-600)" }}>Real experiences from foreigners across Thailand.</p>
@@ -50,7 +50,7 @@ export default function Testimonials() {
           {testimonials.map(({ name, role, initials, avatarStyle, quote }) => (
             <div
               key={name}
-              className="rounded-3xl p-7 flex flex-col gap-5 transition-all duration-200 hover:-translate-y-1"
+              className="rounded-3xl p-7 flex flex-col gap-5 transition duration-200 hover:-translate-y-1"
               style={{
                 background: "var(--glass-bg)",
                 backdropFilter: "var(--blur-md)",
@@ -66,7 +66,7 @@ export default function Testimonials() {
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div
-                    className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0"
+                    className="w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm flex-shrink-0"
                     style={avatarStyle}
                   >
                     {initials}

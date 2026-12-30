@@ -140,11 +140,11 @@ function ResultCard({
   const rankColors = ["bg-amber-400", "bg-slate-300", "bg-orange-300"]
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition-all p-5">
+    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition p-5">
       {/* Rank + badges */}
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white ${rankColors[rank] ?? "bg-slate-400"}`}>
+          <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold text-white ${rankColors[rank] ?? "bg-slate-400"}`}>
             {rank + 1}
           </span>
           <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-navy-700 border border-sky-100">
@@ -158,7 +158,7 @@ function ResultCard({
         </div>
         {h.overallScore && (
           <div className="flex-shrink-0">
-            <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-sm font-bold ${
+            <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-sm font-semibold ${
               h.overallScore >= 9 ? "bg-navy-700 text-white" :
               h.overallScore >= 8 ? "bg-navy-600 text-white" :
               "bg-sky-100 text-navy-800"
@@ -170,7 +170,7 @@ function ResultCard({
       </div>
 
       {/* Name + location */}
-      <h3 className="font-bold text-slate-900 text-lg leading-snug mb-1">{h.name}</h3>
+      <h3 className="font-semibold text-slate-900 text-lg leading-snug mb-1">{h.name}</h3>
       <div className="flex items-center gap-1.5 text-sm text-slate-500 mb-3">
         <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
         <span>{h.city ?? h.province}</span>
@@ -327,7 +327,7 @@ export default function HospitalRecommender() {
             <HeartPulse className="w-4 h-4" />
             Find Your Best Hospital
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">
+          <h2 className="text-3xl md:text-4xl font-semibold text-slate-900 mb-3">
             Which hospital is right for you?
           </h2>
           <p className="text-slate-500 max-w-xl mx-auto">
@@ -338,7 +338,7 @@ export default function HospitalRecommender() {
         {/* Step 1 — Province */}
         <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 mb-4">
           <div className="flex items-center gap-2 mb-4">
-            <div className="w-7 h-7 rounded-full bg-navy-700 text-white flex items-center justify-center text-sm font-bold">1</div>
+            <div className="w-7 h-7 rounded-full bg-navy-700 text-white flex items-center justify-center text-sm font-semibold">1</div>
             <span className="font-semibold text-slate-800">Where are you in Thailand?</span>
           </div>
           <div className="relative">
@@ -360,7 +360,7 @@ export default function HospitalRecommender() {
         {/* Step 2 — Need */}
         <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 mb-6">
           <div className="flex items-center gap-2 mb-4">
-            <div className="w-7 h-7 rounded-full bg-navy-700 text-white flex items-center justify-center text-sm font-bold">2</div>
+            <div className="w-7 h-7 rounded-full bg-navy-700 text-white flex items-center justify-center text-sm font-semibold">2</div>
             <span className="font-semibold text-slate-800">What do you need?</span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -368,7 +368,7 @@ export default function HospitalRecommender() {
               <button
                 key={id}
                 onClick={() => setSelectedNeed(id)}
-                className={`flex flex-col items-center gap-2 p-3 rounded-xl border text-xs font-medium transition-all ${
+                className={`flex flex-col items-center gap-2 p-3 rounded-xl border text-xs font-medium transition ${
                   selectedNeed === id
                     ? "border-sky-600 bg-sky-50 text-navy-700 shadow-sm"
                     : "border-slate-200 text-slate-600 hover:border-sky-200 hover:bg-sky-50/50"
@@ -385,7 +385,7 @@ export default function HospitalRecommender() {
         {showResults && (
           <div>
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-bold text-slate-900">
+              <h3 className="font-semibold text-slate-900">
                 {results.length > 0
                   ? `Top ${results.length} recommended hospital${results.length > 1 ? "s" : ""}`
                   : "No matches found"}

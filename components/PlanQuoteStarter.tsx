@@ -69,7 +69,7 @@ export default function PlanQuoteStarter({
       </div>
 
       <p aria-live="polite" className="text-navy-900">
-        <span className="text-3xl font-black" style={{ letterSpacing: "-0.02em" }}>{total == null ? "–" : thb(total)}</span>
+        <span className="text-3xl font-semibold" style={{ letterSpacing: "-0.02em" }}>{total == null ? "–" : thb(total)}</span>
         <span className="text-sm text-ink-600"> a year, estimate</span>
       </p>
 

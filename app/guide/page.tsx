@@ -26,14 +26,14 @@ export default function GuidePage() {
     <>
       <Navbar />
       <main className="pt-20">
-        <section className="py-16 bg-gradient-to-br from-sky-50 to-white">
+        <section className="py-16 bg-paper-2">
           <div className="max-w-5xl mx-auto px-4">
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div>
                 <span className="inline-block bg-amber-100 text-amber-700 text-sm font-medium px-3 py-1 rounded-full mb-4">
                   Free Download
                 </span>
-                <h1 className="text-4xl font-bold text-gray-900 mb-4 leading-tight">
+                <h1 className="text-4xl font-semibold text-gray-900 mb-4 leading-tight">
                   The Expat&apos;s Complete Guide to Health Insurance in Thailand
                 </h1>
                 <p className="text-lg text-gray-600 mb-6">
@@ -51,7 +51,7 @@ export default function GuidePage() {
               </div>
 
               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-                <h2 className="text-xl font-bold text-gray-900 mb-1">Get the free guide</h2>
+                <h2 className="text-xl font-semibold text-gray-900 mb-1">Get the free guide</h2>
                 <p className="text-gray-500 text-sm mb-6">
                   Enter your name and email to download it instantly.
                 </p>

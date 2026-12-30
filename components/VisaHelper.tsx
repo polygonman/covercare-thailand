@@ -74,7 +74,7 @@ export default function VisaHelper() {
       </div>
 
       <div className="rounded-3xl p-6 md:p-8" style={{ background: "#fff", border: "1px solid var(--ink-200)" }}>
-        <h2 className="text-2xl font-black mb-4" style={{ color: "var(--navy-950)", letterSpacing: "-0.02em" }}>{v.name}</h2>
+        <h2 className="text-2xl font-semibold mb-4" style={{ color: "var(--navy-950)", letterSpacing: "-0.02em" }}>{v.name}</h2>
         <p className="eyebrow mb-2" style={{ color: "var(--sky-700)" }}>What the visa asks for</p>
         <ul className="space-y-2 mb-3 text-sm" style={{ color: "var(--ink-700)" }}>
           {v.rule.map((r) => <li key={r}>• {r}</li>)}
@@ -95,7 +95,7 @@ export default function VisaHelper() {
         {v.note && <p className="text-xs mb-4" style={{ color: "var(--ink-600)" }}>{v.note}</p>}
 
         <div className="flex flex-wrap gap-3 pt-2">
-          <WhatsAppLink source="visa_helper" href={wa(`Hi! I'm applying for a ${v.name.split(" (")[0]} visa. Which plan meets the insurance rule?`)} className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white" style={{ background: "linear-gradient(160deg,#2EDF74,#25D366)" }}>
+          <WhatsAppLink source="visa_helper" href={wa(`Hi! I'm applying for a ${v.name.split(" (")[0]} visa. Which plan meets the insurance rule?`)} className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white" style={{ background: "var(--whatsapp)" }}>
             <MessageCircle size={15} /> Check my visa with us
           </WhatsAppLink>
           <Link href="/plans" className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold" style={{ background: "var(--ink-100)", color: "var(--navy-800)" }}>See plans &amp; prices</Link>

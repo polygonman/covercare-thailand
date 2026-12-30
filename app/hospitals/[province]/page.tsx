@@ -272,7 +272,7 @@ function PremierCard({ h }: { h: Hospital }) {
   )
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition-all p-5">
+    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition p-5">
       {/* Badges */}
       <div className="flex items-center gap-2 flex-wrap mb-3">
         <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-navy-700 border border-sky-100">
@@ -289,7 +289,7 @@ function PremierCard({ h }: { h: Hospital }) {
           </span>
         )}
         {h.overallScore && (
-          <span className={`ml-auto inline-flex items-center px-2.5 py-1 rounded-full text-sm font-bold ${
+          <span className={`ml-auto inline-flex items-center px-2.5 py-1 rounded-full text-sm font-semibold ${
             h.overallScore >= 9 ? "bg-navy-700 text-white" :
             h.overallScore >= 8 ? "bg-navy-600 text-white" :
             "bg-sky-100 text-navy-800"
@@ -299,7 +299,7 @@ function PremierCard({ h }: { h: Hospital }) {
         )}
       </div>
 
-      <h3 className="font-bold text-slate-900 text-lg leading-snug mb-0.5">{h.name}</h3>
+      <h3 className="font-semibold text-slate-900 text-lg leading-snug mb-0.5">{h.name}</h3>
       {h.nameTh && <p className="text-sm text-slate-400 mb-2">{h.nameTh}</p>}
 
       <div className="flex items-center gap-3 text-sm text-slate-500 mb-3">
@@ -454,7 +454,7 @@ export default async function ProvincePage({
       <Navbar />
       <main className="pt-16">
         {/* Hero */}
-        <section className="bg-gradient-to-br from-navy-800 to-navy-950 text-white py-14">
+        <section className="bg-navy-900 text-white py-14">
           <div className="max-w-5xl mx-auto px-4">
             <Link
               href="/hospitals"
@@ -464,9 +464,9 @@ export default async function ProvincePage({
             </Link>
             <div className="flex items-center gap-2 mb-3">
               <MapPin className="w-5 h-5 text-sky-300" />
-              <span className="text-navy-300 text-sm font-medium uppercase tracking-wider">Thailand</span>
+              <span className="text-navy-300 text-sm font-medium">Thailand</span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4" style={{ color: "#fff" }}>
+            <h1 className="text-4xl md:text-5xl font-semibold mb-4" style={{ color: "#fff" }}>
               {guide?.search?.heading ?? `Hospitals in ${province}`}
             </h1>
             <p className="text-sky-100 text-lg mb-8 max-w-2xl">
@@ -485,18 +485,18 @@ export default async function ProvincePage({
             {/* Stats */}
             <div className="flex flex-wrap gap-8">
               <div>
-                <div className="text-3xl font-bold">{hs.length}</div>
+                <div className="text-3xl font-semibold">{hs.length}</div>
                 <div className="text-navy-300 text-sm">Total in-network</div>
               </div>
               {premier.length > 0 && (
                 <div>
-                  <div className="text-3xl font-bold">{premier.length}</div>
+                  <div className="text-3xl font-semibold">{premier.length}</div>
                   <div className="text-navy-300 text-sm">Premier researched</div>
                 </div>
               )}
               {premier.some(h => h.accreditation.includes("JCI")) && (
                 <div>
-                  <div className="text-3xl font-bold">{premier.filter(h => h.accreditation.includes("JCI")).length}</div>
+                  <div className="text-3xl font-semibold">{premier.filter(h => h.accreditation.includes("JCI")).length}</div>
                   <div className="text-navy-300 text-sm">JCI accredited</div>
                 </div>
               )}
@@ -511,7 +511,7 @@ export default async function ProvincePage({
               <div className="md:col-span-3">
                 <div className="flex items-center gap-3 mb-4">
                   <Info className="w-5 h-5 text-sky-600" />
-                  <h2 className="text-2xl font-bold text-slate-900">
+                  <h2 className="text-2xl font-semibold text-slate-900">
                     Healthcare in {province} for foreigners
                   </h2>
                 </div>
@@ -543,7 +543,7 @@ export default async function ProvincePage({
             <section className="mb-14">
               <div className="flex items-center gap-3 mb-6">
                 <Building2 className="w-5 h-5 text-sky-600" />
-                <h2 className="text-2xl font-bold text-slate-900">
+                <h2 className="text-2xl font-semibold text-slate-900">
                   Premier Hospitals
                 </h2>
                 <span className="px-2.5 py-0.5 bg-sky-50 text-navy-700 text-sm font-semibold rounded-full">
@@ -564,7 +564,7 @@ export default async function ProvincePage({
             <section className="mb-14">
               <div className="flex items-center gap-3 mb-4">
                 <Building2 className="w-5 h-5 text-slate-400" />
-                <h2 className="text-2xl font-bold text-slate-900">
+                <h2 className="text-2xl font-semibold text-slate-900">
                   Standard Hospitals
                 </h2>
                 <span className="px-2.5 py-0.5 bg-slate-100 text-slate-600 text-sm font-semibold rounded-full">
@@ -585,7 +585,7 @@ export default async function ProvincePage({
             <section className="mb-14">
               <div className="flex items-center gap-3 mb-2">
                 <Navigation className="w-5 h-5 text-sky-600" />
-                <h2 className="text-2xl font-bold text-slate-900">
+                <h2 className="text-2xl font-semibold text-slate-900">
                   Nearest provinces with more hospital choice
                 </h2>
               </div>
@@ -597,7 +597,7 @@ export default async function ProvincePage({
                   <Link
                     key={p.slug}
                     href={`/hospitals/${p.slug}`}
-                    className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition-all p-4"
+                    className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition p-4"
                   >
                     <div className="font-semibold text-slate-900">{p.name}</div>
                     <div className="text-sm text-slate-500">
@@ -614,7 +614,7 @@ export default async function ProvincePage({
             <section className="mb-14">
               <div className="flex items-center gap-3 mb-4">
                 <HelpCircle className="w-5 h-5 text-sky-600" />
-                <h2 className="text-2xl font-bold text-slate-900">
+                <h2 className="text-2xl font-semibold text-slate-900">
                   Questions about hospitals in {province}
                 </h2>
               </div>
@@ -630,8 +630,8 @@ export default async function ProvincePage({
           )}
 
           {/* CTA */}
-          <section className="bg-gradient-to-br from-navy-700 to-navy-800 rounded-2xl p-8 text-white text-center mb-12">
-            <h2 className="text-2xl font-bold mb-3" style={{ color: "#fff" }}>
+          <section className="bg-navy-900 rounded-2xl p-8 text-white text-center mb-12">
+            <h2 className="text-2xl font-semibold mb-3" style={{ color: "#fff" }}>
               Not sure which hospital is right for you?
             </h2>
             <p className="text-sky-100 mb-6 max-w-xl mx-auto">
@@ -650,7 +650,7 @@ export default async function ProvincePage({
           {/* Related provinces */}
           {relatedProvinces.length > 0 && (
             <section>
-              <h2 className="text-xl font-bold text-slate-900 mb-4">Other provinces</h2>
+              <h2 className="text-xl font-semibold text-slate-900 mb-4">Other provinces</h2>
               <div className="flex flex-wrap gap-2">
                 {relatedProvinces.map((p) => (
                   <Link

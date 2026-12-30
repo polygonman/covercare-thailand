@@ -37,13 +37,13 @@ export default function HospitalsPage() {
       <Navbar />
       <main className="pt-16">
         {/* Hero */}
-        <section className="bg-gradient-to-br from-navy-800 to-navy-950 text-white py-16">
+        <section className="bg-navy-900 text-white py-16">
           <div className="max-w-6xl mx-auto px-4 text-center">
             <div className="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-1.5 text-sm font-medium mb-6">
               <span className="w-2 h-2 rounded-full bg-sky-300 animate-pulse" />
               Checked on Allianz Ayudhya&apos;s hospital search — {NETWORK_LIST_DATE_LABEL}
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight" style={{ color: "#fff" }}>
+            <h1 className="text-4xl md:text-5xl font-semibold mb-4 leading-tight" style={{ color: "#fff" }}>
               {hospitals.length} Hospitals Across Thailand
             </h1>
             <p className="text-lg text-navy-200 max-w-2xl mx-auto mb-10">
@@ -58,7 +58,7 @@ export default function HospitalsPage() {
                 <div key={label} className="flex flex-col items-center">
                   <div className="flex items-center gap-2 mb-1">
                     <Icon className="w-5 h-5 text-sky-300" />
-                    <span className="text-3xl font-bold">{value}</span>
+                    <span className="text-3xl font-semibold">{value}</span>
                   </div>
                   <span className="text-sm text-navy-300">{label}</span>
                 </div>

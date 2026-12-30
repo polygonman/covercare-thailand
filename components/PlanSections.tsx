@@ -15,7 +15,7 @@ const wrap = "max-w-[1100px] mx-auto px-4 sm:px-6"
 const card: React.CSSProperties = { background: "#fff", border: "1px solid var(--ink-200)" }
 
 function H2({ children, id }: { children: React.ReactNode; id?: string }) {
-  return <h2 id={id} className="font-black mb-2" style={{ color: "var(--navy-950)", fontSize: "clamp(1.5rem,3.5vw,2.1rem)", letterSpacing: "-0.03em", lineHeight: 1.1 }}>{children}</h2>
+  return <h2 id={id} className="font-semibold mb-2" style={{ color: "var(--navy-950)", fontSize: "clamp(1.5rem,3.5vw,2.1rem)", letterSpacing: "-0.03em", lineHeight: 1.1 }}>{children}</h2>
 }
 
 export function PlanAtAGlance({ p }: { p: PlanContent }) {
@@ -29,7 +29,7 @@ export function PlanAtAGlance({ p }: { p: PlanContent }) {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
             {stats.map((s) => (
               <div key={s.small} className="rounded-2xl p-4 md:p-5" style={{ background: "var(--sky-50)", border: "1px solid var(--sky-100)" }}>
-                <p className="font-black" style={{ color: "var(--navy-900)", fontSize: "clamp(1.6rem,4.5vw,2.4rem)", letterSpacing: "-0.03em", lineHeight: 1 }}>{s.big}</p>
+                <p className="font-semibold" style={{ color: "var(--navy-900)", fontSize: "clamp(1.6rem,4.5vw,2.4rem)", letterSpacing: "-0.03em", lineHeight: 1 }}>{s.big}</p>
                 <p className="text-sm mt-2" style={{ color: "var(--ink-700)" }}>{s.small}</p>
               </div>
             ))}
@@ -45,10 +45,10 @@ export function PlanAtAGlance({ p }: { p: PlanContent }) {
             <PlanQuoteStarter planId={p.engineId} source="plan_detail_top" />
           </div>
           <div className="rounded-3xl p-6" style={card}>
-            <p className="font-bold mb-3" style={{ color: "var(--navy-950)" }}>Want the exact figure?</p>
+            <p className="font-semibold mb-3" style={{ color: "var(--navy-950)" }}>Want the exact figure?</p>
             <p className="text-sm mb-4" style={{ color: "var(--ink-700)" }}>Send us your age and any health conditions. We&apos;ll come back with the real premium and anything the company may exclude.</p>
             <div className="flex flex-wrap gap-2">
-              <WhatsAppLink source="plan_detail_price" href={wa(`Hi! I'd like an exact price for ${p.name}.`)} className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white" style={{ background: "linear-gradient(160deg,#2EDF74,#25D366)" }}><MessageCircle size={15} /> WhatsApp</WhatsAppLink>
+              <WhatsAppLink source="plan_detail_price" href={wa(`Hi! I'd like an exact price for ${p.name}.`)} className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white" style={{ background: "var(--whatsapp)" }}><MessageCircle size={15} /> WhatsApp</WhatsAppLink>
               <LineLink source="plan_detail_price" href="https://line.me/ti/p/~@covercareTH" className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white" style={{ background: "#06C755" }}>LINE</LineLink>
             </div>
           </div>
@@ -62,11 +62,11 @@ export function PlanAtAGlance({ p }: { p: PlanContent }) {
             <p className="text-base mb-5" style={{ color: "var(--ink-700)" }}>{p.bestFor}</p>
             <div className="grid md:grid-cols-2 gap-4">
               <div className="rounded-3xl p-6" style={card}>
-                <p className="font-bold mb-3 flex items-center gap-2" style={{ color: "var(--navy-950)" }}><Check size={18} style={{ color: "#16a34a" }} /> A good fit if</p>
+                <p className="font-semibold mb-3 flex items-center gap-2" style={{ color: "var(--navy-950)" }}><Check size={18} style={{ color: "#16a34a" }} /> A good fit if</p>
                 <ul className="space-y-2 text-sm" style={{ color: "var(--ink-700)" }}>{fit.yes.map((t) => <li key={t}>{t}</li>)}</ul>
               </div>
               <div className="rounded-3xl p-6" style={card}>
-                <p className="font-bold mb-3 flex items-center gap-2" style={{ color: "var(--navy-950)" }}><X size={18} style={{ color: "#dc2626" }} /> Look at another plan if</p>
+                <p className="font-semibold mb-3 flex items-center gap-2" style={{ color: "var(--navy-950)" }}><X size={18} style={{ color: "#dc2626" }} /> Look at another plan if</p>
                 <ul className="space-y-2 text-sm" style={{ color: "var(--ink-700)" }}>{fit.no.map((t) => <li key={t}>{t}</li>)}</ul>
               </div>
             </div>
@@ -90,7 +90,7 @@ export function PlanCompare({ slug }: { slug: string }) {
               <tr>
                 <th className="text-left px-4 py-3" />
                 {COMPARE.cols.map((c, i) => (
-                  <th key={c.slug} className="text-left px-4 py-3 font-bold" style={{ color: i === col ? "#fff" : "var(--navy-950)", background: i === col ? "var(--navy-800)" : undefined }}>
+                  <th key={c.slug} className="text-left px-4 py-3 font-semibold" style={{ color: i === col ? "#fff" : "var(--navy-950)", background: i === col ? "var(--navy-800)" : undefined }}>
                     {i === col ? c.name : <Link href={`/plans/${c.slug}`} className="hover:underline">{c.name}</Link>}
                   </th>
                 ))}
@@ -139,10 +139,10 @@ export function PlanHospitalAndClaims() {
               return (
                 <div key={s.title} className="rounded-3xl p-6" style={card}>
                   <div className="flex items-center gap-3 mb-3">
-                    <span className="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm" style={{ background: "var(--navy-800)", color: "#fff" }}>{i + 1}</span>
+                    <span className="w-9 h-9 rounded-full flex items-center justify-center font-semibold text-sm" style={{ background: "var(--navy-800)", color: "#fff" }}>{i + 1}</span>
                     <Icon size={18} style={{ color: "var(--sky-700)" }} />
                   </div>
-                  <p className="font-bold mb-1" style={{ color: "var(--navy-950)" }}>{s.title}</p>
+                  <p className="font-semibold mb-1" style={{ color: "var(--navy-950)" }}>{s.title}</p>
                   <p className="text-sm" style={{ color: "var(--ink-700)" }}>{s.body}</p>
                 </div>
               )
@@ -178,7 +178,7 @@ export function BeforeYouApply({ p }: { p: PlanContent }) {
         <div className="mt-8 rounded-3xl p-6 flex flex-col md:flex-row md:items-center gap-4 justify-between" style={{ background: "var(--navy-900)" }}>
           <div className="flex items-center gap-3">
             <ShieldCheck size={22} style={{ color: "#fff" }} />
-            <p className="font-bold" style={{ color: "#fff" }}>Not sure you qualify? Ask us before you apply.</p>
+            <p className="font-semibold" style={{ color: "#fff" }}>Not sure you qualify? Ask us before you apply.</p>
           </div>
           <WhatsAppLink source="plan_detail_eligibility" href={wa(`Hi! Could you check if I can apply for ${p.name}?`)} className="self-start md:self-auto flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold" style={{ background: "#fff", color: "var(--navy-900)" }}><MessageCircle size={16} /> Check if I can apply</WhatsAppLink>
         </div>

@@ -9,7 +9,7 @@ export default function FloatingCTA() {
       source="floating_cta"
       href={`https://wa.me/66611965363?text=${encodeURIComponent("Hi! I found your website and I'm interested in health insurance in Thailand.")}`}
       aria-label="Chat with our team"
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-3 rounded-full transition-all duration-200 hover:scale-105 cursor-pointer"
+      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-3 rounded-full transition duration-200 hover:scale-105 cursor-pointer"
       style={{
         background: "var(--glass-bg-strong)",
         backdropFilter: "var(--blur-md)",

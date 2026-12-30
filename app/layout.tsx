@@ -59,7 +59,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <html lang="en" className={`${inter.variable} ${jakarta.variable} ${geistMono.variable}`}>
-      <body className={`${inter.className} min-h-screen flex flex-col`}>
+      <head>
+        {/* General Sans (Indian Type Foundry, free for commercial use) from Fontshare; Inter stays as the fallback. */}
+        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
+        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />
+      </head>
+      <body className="font-sans min-h-screen flex flex-col">
         <PostHogProvider>
           <JsonLd />
           <Suspense fallback={null}>

@@ -1,9 +1,16 @@
+/* Hallmark · shape: kept order, recomposed home hero and plan tops · genre: modern-minimal · theme: Coral (deal 2/3, seed health-insurance-foreigners-thailand-f01f·b402df15·2026-12-30·r0) · redesign: full (home, plans) / restyle (rest of site)
+ * hero: Desk (/), Stage (/plans/*) · nav: edge-aligned, wordmark and one action · footer: board, wordmark over the links · imagery: the product (the quote sheet) · signature: your price for your age, set on a cotton quote sheet
+ * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0
+ * brand: the Allianz-navy board and the coral accent are kept from the old tokens; navy replaces Coral's warm-black board (brand beats theme) */
+/* Hallmark · pre-emit critique: P2 H2 E2 S2 R1 V2 · weakest: R (range), the lower pages keep their old layouts at restyle depth */
+/* Hallmark · waive 54 (eyebrows) on pages kept at restyle depth: the labels stay as quiet sentence-case text, not tracked capitals */
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@import "./tokens.css";
 
 @theme inline {
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-jakarta);
+  --font-sans: "General Sans", var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: "General Sans", var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
 
   --color-background: var(--background);
@@ -16,21 +23,21 @@
   --color-navy-700: #003781;
   --color-navy-600: #1F4FA1;
   --color-navy-500: #3367BE;
-  --color-navy-400: #6B8FD7;
-  --color-navy-300: #9DB6E6;
-  --color-navy-200: #CDD9F0;
-  --color-navy-100: #E3EDF7;
-  --color-navy-50:  #F0F5FB;
+  --color-navy-400: #8A93A6;
+  --color-navy-300: #BCC1CB;
+  --color-navy-200: #DCDAD5;
+  --color-navy-100: #ECEAE6;
+  --color-navy-50:  #F5F3F0;
 
-  /* ── Sky scale (overrides Tailwind default) ── */
-  --color-sky-700: #0078B8;
-  --color-sky-600: #008AD0;
-  --color-sky-500: #00A4E4;
-  --color-sky-400: #33BAEC;
-  --color-sky-300: #66CFF3;
-  --color-sky-200: #99DEF7;
-  --color-sky-100: #CCEAFA;
-  --color-sky-50:  #E6F4FD;
+  /* ── Sky scale: now the brand navy family (Hallmark redesign) ── */
+  --color-sky-700: #0B2F66;
+  --color-sky-600: #103B7A;
+  --color-sky-500: #003781;
+  --color-sky-400: #3D5F95;
+  --color-sky-300: #C9D3E3;
+  --color-sky-200: #DCDAD5;
+  --color-sky-100: #ECEAE6;
+  --color-sky-50:  #F5F3F0;
 
   /* ── Coral (accent) ── */
   --color-coral-600: #E55934;
@@ -38,18 +45,18 @@
   --color-coral-400: #FF8A6E;
   --color-coral-100: #FFE5DD;
 
-  /* ── Ink (cool grey, navy undertone) ── */
-  --color-ink-950: #000814;
-  --color-ink-900: #06122B;
-  --color-ink-800: #14213D;
-  --color-ink-700: #24324E;
-  --color-ink-600: #4A5878;
-  --color-ink-500: #6B7894;
-  --color-ink-400: #93A0B8;
-  --color-ink-300: #BFC8DA;
-  --color-ink-200: #DDE3EE;
-  --color-ink-100: #ECEFF6;
-  --color-ink-50:  #F6F8FB;
+  /* ── Ink: warm greys from the Coral theme ── */
+  --color-ink-950: #1A1714;
+  --color-ink-900: #221E1A;
+  --color-ink-800: #2E2A25;
+  --color-ink-700: #3B3631;
+  --color-ink-600: #5A544D;
+  --color-ink-500: #6E675F;
+  --color-ink-400: #948C83;
+  --color-ink-300: #BDB6AE;
+  --color-ink-200: #DCD7D0;
+  --color-ink-100: #ECE8E3;
+  --color-ink-50:  #F5F3F0;
 
   /* ── Legacy teal (hospital pages, kept for compat) ── */
   --color-teal: var(--teal);
@@ -60,12 +67,14 @@
   --color-accent: #0369A1;
   --color-accent-light: #EFF6FF;
   --color-success: #059669;
+  --color-paper: var(--paper); --color-paper-2: var(--paper-2); --color-paper-3: var(--paper-3);
+  --color-cotton: var(--cotton); --color-board: var(--board);
 }
 
 :root {
   /* Legacy teal */
-  --background: #ffffff;
-  --foreground: #0f172a;
+  --background: var(--paper);
+  --foreground: var(--navy-900);
   --teal: #0f766e;
   --teal-dark: #0d6b63;
   --teal-light: #f0fdfa;
@@ -79,21 +88,21 @@
   --navy-700: #003781;
   --navy-600: #1F4FA1;
   --navy-500: #3367BE;
-  --navy-400: #6B8FD7;
-  --navy-300: #9DB6E6;
-  --navy-200: #CDD9F0;
-  --navy-100: #E3EDF7;
-  --navy-50:  #F0F5FB;
+  --navy-400: #8A93A6;
+  --navy-300: #BCC1CB;
+  --navy-200: #DCDAD5;
+  --navy-100: #ECEAE6;
+  --navy-50:  #F5F3F0;
 
   /* ── Sky ── */
-  --sky-700: #0078B8;
-  --sky-600: #008AD0;
-  --sky-500: #00A4E4;
-  --sky-400: #33BAEC;
-  --sky-300: #66CFF3;
-  --sky-200: #99DEF7;
-  --sky-100: #CCEAFA;
-  --sky-50:  #E6F4FD;
+  --sky-700: #0B2F66;
+  --sky-600: #103B7A;
+  --sky-500: #003781;
+  --sky-400: #3D5F95;
+  --sky-300: #C9D3E3;
+  --sky-200: #DCDAD5;
+  --sky-100: #ECEAE6;
+  --sky-50:  #F5F3F0;
 
   /* ── Coral ── */
   --coral-600: #E55934;
@@ -102,96 +111,160 @@
   --coral-100: #FFE5DD;
 
   /* ── Ink ── */
-  --ink-950: #000814;
-  --ink-900: #06122B;
-  --ink-800: #14213D;
-  --ink-700: #24324E;
-  --ink-600: #4A5878;
-  --ink-500: #6B7894;
-  --ink-400: #93A0B8;
-  --ink-300: #BFC8DA;
-  --ink-200: #DDE3EE;
-  --ink-100: #ECEFF6;
-  --ink-50:  #F6F8FB;
+  --ink-950: #1A1714;
+  --ink-900: #221E1A;
+  --ink-800: #2E2A25;
+  --ink-700: #3B3631;
+  --ink-600: #5A544D;
+  --ink-500: #6E675F;
+  --ink-400: #948C83;
+  --ink-300: #BDB6AE;
+  --ink-200: #DCD7D0;
+  --ink-100: #ECE8E3;
+  --ink-50:  #F5F3F0;
 
   /* ── Glassmorphism ── */
-  --glass-bg:           rgba(255, 255, 255, 0.58);
-  --glass-bg-strong:    rgba(255, 255, 255, 0.75);
-  --glass-bg-tinted:    rgba(227, 237, 247, 0.55);
-  --glass-border:       rgba(255, 255, 255, 0.70);
-  --glass-border-tint:  rgba(0, 164, 228, 0.18);
-  --glass-shadow:       0 24px 48px -16px rgba(0, 55, 129, 0.18), 0 8px 16px -8px rgba(0, 55, 129, 0.12), inset 0 1px 0 rgba(255,255,255,0.8);
-  --glass-shadow-lg:    0 40px 80px -24px rgba(0, 55, 129, 0.28), 0 12px 24px -8px rgba(0, 55, 129, 0.16), inset 0 1px 0 rgba(255,255,255,0.9);
-  --blur-md:  blur(20px);
-  --blur-lg:  blur(28px);
+  --glass-bg:           var(--cotton);
+  --glass-bg-strong:    var(--cotton);
+  --glass-bg-tinted:    var(--paper-2);
+  --glass-border:       var(--rule-warm);
+  --glass-border-tint:  var(--rule-warm);
+  --glass-shadow:       var(--edge-stock), var(--cast-stock);
+  --glass-shadow-lg:    var(--edge-stock), var(--cast-stock-lift);
+  --blur-md:  none;
+  --blur-lg:  none;
 
   /* ── Page gradient ── */
-  --bg-page-gradient:
-    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(204, 234, 250, 0.6), transparent 70%),
-    linear-gradient(180deg, #E3EDF7 0%, #F0F5FB 30%, #FFFFFF 100%);
+  --bg-page-gradient: var(--paper);
 
   /* ── Shadows ── */
-  --shadow-sm: 0 2px 6px rgba(0, 30, 77, 0.06), 0 1px 2px rgba(0, 30, 77, 0.04);
-  --shadow-md: 0 12px 32px -8px rgba(0, 30, 77, 0.12), 0 2px 4px rgba(0, 30, 77, 0.04);
-  --shadow-lg: 0 24px 56px -16px rgba(0, 30, 77, 0.22), 0 4px 8px rgba(0, 30, 77, 0.06);
+  --shadow-sm: var(--edge-stock);
+  --shadow-md: var(--edge-stock), var(--cast-stock);
+  --shadow-lg: var(--edge-stock), var(--cast-stock-lift);
 
   /* ── Glow ── */
-  --glow-sky:      0 0 0 6px rgba(0, 164, 228, 0.18), 0 8px 24px -4px rgba(0, 164, 228, 0.45);
-  --glow-sky-soft: 0 6px 24px -6px rgba(0, 164, 228, 0.45);
-  --glow-navy:     0 12px 32px -8px rgba(0, 55, 129, 0.4);
+  --glow-sky: 0 0 0 3px color-mix(in oklab, var(--navy-700) 22%, transparent);
+  --glow-sky-soft: var(--cast-stock);
+  --glow-navy: var(--cast-stock);
 
   /* ── Hairlines ── */
-  --hairline:        rgba(0, 30, 77, 0.10);
-  --hairline-strong: rgba(0, 30, 77, 0.18);
+  --hairline:        var(--rule-warm);
+  --hairline-strong: var(--color-rule-2);
 
   /* ── Brand ── */
   --whatsapp: #25D366;
   --line:     #06C755;
   --success:  #00B07A;
   --success-soft: #D5F2E5;
+
+  /* ── Coral material (Hallmark) mapped onto the brand ── */
+  --paper: var(--color-paper);
+  --paper-2: var(--color-paper-2);
+  --paper-3: var(--color-paper-3);
+  --cotton: var(--color-cotton);
+  --rule-warm: var(--color-rule);
+  --board: var(--navy-900);
 }
 
 /* ────────────────── Base ────────────────── */
 
+html, body { overflow-x: clip; }
+
 body {
-  background: var(--bg-page-gradient);
-  background-attachment: fixed;
-  color: var(--navy-900);
+  background: var(--paper);
+  color: var(--ink-800);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-jakarta, var(--font-inter, system-ui, sans-serif));
+  font-family: var(--font-display);
   color: var(--navy-950);
-  font-weight: 800;
+  font-weight: 600;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.08;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
 }
+
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--ink-900); }
+p { text-wrap: pretty; }
+a { text-underline-offset: 0.16em; text-decoration-thickness: 1px; }
+.fig { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
 /* ────────────────── Glass card ────────────────── */
 
-.glass {
-  background: var(--glass-bg);
-  backdrop-filter: var(--blur-md);
-  -webkit-backdrop-filter: var(--blur-md);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
+/* Old "glass" cards are now cotton stock lit from the left (Coral material). */
+.glass,
+.glass-lg,
+.stock {
+  background-color: var(--cotton);
+  background-image: linear-gradient(100deg, var(--cotton), transparent 45%), var(--tex-cotton);
+  border: 1px solid var(--rule-warm);
+  box-shadow: var(--edge-stock), var(--cast-stock);
 }
 
-.glass-lg {
-  background: var(--glass-bg-strong);
-  backdrop-filter: var(--blur-lg);
-  -webkit-backdrop-filter: var(--blur-lg);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow-lg);
+.glass-lg { box-shadow: var(--edge-stock), var(--cast-stock-lift); }
+
+/* The desk: the hero ground, felt under one daylight from the left. */
+.desk {
+  background-color: var(--color-desk);
+  background-image: radial-gradient(90% 120% at 0% 30%, var(--cotton), transparent 62%), var(--tex-desk);
+}
+
+/* Controls are pressed cards, never pills. */
+a.rounded-full, button.rounded-full { border-radius: var(--radius-stock); }
+.btn-card {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 48px; padding: 0 24px;
+  border-radius: var(--radius-stock);
+  background-color: var(--cotton); background-image: var(--tex-cotton);
+  color: var(--navy-900); font-weight: 500;
+  text-shadow: 0.5px 0.75px 0 var(--cotton);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.btn-ink {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 48px; padding: 0 24px;
+  border-radius: var(--radius-stock);
+  background: var(--board); color: #fff; font-weight: 500;
+  text-shadow: 0 -0.75px 0 var(--navy-950);
+  box-shadow: var(--cast-stock);
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.btn-card:hover, .btn-ink:hover { transform: translateY(-1px); box-shadow: var(--edge-stock), var(--cast-stock-lift); }
+.btn-card:active, .btn-ink:active { transform: translateY(1px); }
+
+/* The settled state, pressed into the stock in coral. */
+.pressed {
+  font-family: var(--font-display); font-weight: 600;
+  color: var(--color-paid);
+  display: inline-block; transform: rotate(-3deg);
+  border: 2px solid currentColor; border-radius: 6px; padding: 2px 10px;
+  opacity: 0.9;
 }
 
 /* ────────────────── Orbs (abstract backdrop) ────────────────── */
 
 .orbs {
+  display: none;
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -229,30 +302,19 @@ html {
 /* ────────────────── Typography helpers ────────────────── */
 
 .gradient-text {
-  background: linear-gradient(120deg, var(--navy-700) 0%, var(--sky-500) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  color: var(--navy-700);
 }
 
 .eyebrow {
-  font-family: var(--font-geist-mono, ui-monospace, monospace);
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
   font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-500);
 }
 
 .dot-live {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: var(--success);
-  box-shadow: 0 0 0 4px rgba(0, 176, 122, 0.18);
-  flex-shrink: 0;
+  display: none;
 }
 
 /* ────────────────── Hero calculator slider ────────────────── */

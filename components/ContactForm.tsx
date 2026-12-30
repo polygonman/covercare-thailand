@@ -127,7 +127,7 @@ export default function ContactForm() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h3 className="text-2xl font-black text-navy-900 mb-2" style={{ letterSpacing: "-0.02em" }}>
+        <h3 className="text-2xl font-semibold text-navy-900 mb-2" style={{ letterSpacing: "-0.02em" }}>
           Thank you!
         </h3>
         <p className="mb-6 text-sm" style={{ color: "var(--ink-600)", maxWidth: 320, margin: "8px auto 24px" }}>
@@ -137,7 +137,7 @@ export default function ContactForm() {
           source="form_success"
           href={`https://wa.me/66611965363?text=${encodeURIComponent("Hi! I just submitted the form on your website!")}`}
           className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90"
-          style={{ background: "linear-gradient(160deg, #2EDF74, #25D366)" }}
+          style={{ background: "var(--whatsapp)" }}
         >
           Open WhatsApp
         </WhatsAppLink>
@@ -172,7 +172,7 @@ export default function ContactForm() {
         </div>
         <div className="h-1 rounded-full overflow-hidden" style={{ background: "var(--ink-100)" }}>
           <div
-            className="h-full rounded-full transition-all duration-300"
+            className="h-full rounded-full transition duration-300"
             style={{ width: `${((step + 1) / STEPS.length) * 100}%`, background: "var(--sky-500)" }}
           />
         </div>
@@ -181,14 +181,14 @@ export default function ContactForm() {
       {/* Step 0: Segment */}
       {step === 0 && (
         <div>
-          <h3 className="text-lg font-bold text-navy-900 mb-4">Who are you?</h3>
+          <h3 className="text-lg font-semibold text-navy-900 mb-4">Who are you?</h3>
           <div className="grid grid-cols-2 gap-2">
             {(Object.entries(SEGMENT_LABELS) as [Segment, string][]).map(([value, label], i, arr) => (
               <button
                 key={value}
                 type="button"
                 onClick={() => setValue("segment", value, { shouldValidate: true })}
-                className="p-4 rounded-2xl text-left text-sm font-medium transition-all duration-150 cursor-pointer border-2"
+                className="p-4 rounded-2xl text-left text-sm font-medium transition duration-150 cursor-pointer border-2"
                 style={{
                   borderColor: selectedSegment === value ? "var(--sky-500)" : "var(--ink-200)",
                   background: selectedSegment === value ? "var(--sky-50)" : "rgba(255,255,255,0.5)",
@@ -206,7 +206,7 @@ export default function ContactForm() {
           <button
             type="button"
             onClick={nextStep}
-            className="mt-6 w-full py-3 rounded-full text-sm font-semibold text-white transition-all duration-150 hover:opacity-90"
+            className="mt-6 w-full py-3 rounded-full text-sm font-semibold text-white transition duration-150 hover:opacity-90"
             style={{ background: "var(--sky-500)", boxShadow: "var(--glow-sky-soft)" }}
           >
             Continue →
@@ -217,7 +217,7 @@ export default function ContactForm() {
       {/* Step 1: Needs */}
       {step === 1 && (
         <div>
-          <h3 className="text-lg font-bold text-navy-900 mb-1">What do you need?</h3>
+          <h3 className="text-lg font-semibold text-navy-900 mb-1">What do you need?</h3>
           <p className="text-sm mb-4" style={{ color: "var(--ink-500)" }}>Select all that apply</p>
           <div className="flex flex-col gap-2">
             {NEEDS_OPTIONS.map((option) => {
@@ -225,7 +225,7 @@ export default function ContactForm() {
               return (
                 <label
                   key={option}
-                  className="flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-all duration-150 border-2"
+                  className="flex items-center gap-3 p-3 rounded-xl cursor-pointer transition duration-150 border-2"
                   style={{
                     borderColor: checked ? "var(--sky-500)" : "var(--ink-200)",
                     background: checked ? "var(--sky-50)" : "rgba(255,255,255,0.5)",
@@ -276,7 +276,7 @@ export default function ContactForm() {
       {/* Step 2: Contact */}
       {step === 2 && (
         <div>
-          <h3 className="text-lg font-bold text-navy-900 mb-4">How can I reach you?</h3>
+          <h3 className="text-lg font-semibold text-navy-900 mb-4">How can I reach you?</h3>
           <div className="flex flex-col gap-4">
             <div>
               <label className="block text-sm font-medium mb-1 text-navy-700">Full Name</label>
@@ -338,7 +338,7 @@ export default function ContactForm() {
                 source="form_error"
                 href={`https://wa.me/66611965363?text=${encodeURIComponent(whatsAppFallbackText(failedLead))}`}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90"
-                style={{ background: "linear-gradient(160deg, #2EDF74, #25D366)" }}
+                style={{ background: "var(--whatsapp)" }}
               >
                 Send my details on WhatsApp
               </WhatsAppLink>

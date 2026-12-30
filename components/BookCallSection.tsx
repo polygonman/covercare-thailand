@@ -19,7 +19,7 @@ export default function BookCallSection() {
           <div className="w-12 h-12 mx-auto mb-4 bg-teal-50 border border-teal-100 rounded-xl flex items-center justify-center">
             <Calendar size={22} className="text-teal-700" />
           </div>
-          <h2 className="text-2xl font-bold text-slate-900 mb-2">Book a free 30-minute call</h2>
+          <h2 className="text-2xl font-semibold text-slate-900 mb-2">Book a free 30-minute call</h2>
           <p className="text-slate-500 text-sm mb-6 max-w-md mx-auto">
             Send us the day and time that suits you on WhatsApp or LINE. We&apos;ll confirm the
             slot by chat — video call or in person in Bangkok, no form needed.
@@ -29,7 +29,7 @@ export default function BookCallSection() {
               source="book_call"
               href={BOOK_CALL_WHATSAPP_HREF}
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90"
-              style={{ background: "linear-gradient(160deg, #2EDF74, #25D366)" }}
+              style={{ background: "var(--whatsapp)" }}
             >
               <MessageCircle size={16} />
               Book on WhatsApp

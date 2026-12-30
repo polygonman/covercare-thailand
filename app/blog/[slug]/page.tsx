@@ -54,7 +54,7 @@ export default async function ArticlePage({ params }: Props) {
       <Navbar />
       <main className="pt-20">
         <article>
-          <header className="py-12 bg-gradient-to-br from-sky-50 to-white">
+          <header className="py-12 bg-paper-2">
             <div className="max-w-3xl mx-auto px-4">
               <div className="flex items-center gap-3 mb-4">
                 <Link href="/blog" className="text-sm text-gray-500 hover:text-sky-600 transition-colors">
@@ -65,7 +65,7 @@ export default async function ArticlePage({ params }: Props) {
                 </span>
                 <span className="text-xs text-gray-400">{article.date} · {article.readTime} read</span>
               </div>
-              <h1 className="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">
+              <h1 className="text-3xl md:text-4xl font-semibold text-gray-900 leading-tight">
                 {article.title}
               </h1>
             </div>
@@ -74,7 +74,7 @@ export default async function ArticlePage({ params }: Props) {
           <div className="py-10 bg-white">
             <div className="max-w-3xl mx-auto px-4">
               <div
-                className="prose prose-gray prose-headings:font-bold prose-headings:text-gray-900 prose-a:text-sky-600 prose-a:no-underline hover:prose-a:underline prose-table:text-sm max-w-none"
+                className="prose prose-gray prose-headings:font-semibold prose-headings:text-gray-900 prose-a:text-sky-600 prose-a:no-underline hover:prose-a:underline prose-table:text-sm max-w-none"
                 dangerouslySetInnerHTML={{ __html: html }}
               />
             </div>
@@ -83,7 +83,7 @@ export default async function ArticlePage({ params }: Props) {
 
         <section className="py-12 bg-sky-50">
           <div className="max-w-3xl mx-auto px-4 text-center">
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Ready to get covered?</h2>
+            <h2 className="text-2xl font-semibold text-gray-900 mb-2">Ready to get covered?</h2>
             <p className="text-gray-600 mb-6">
               Every situation is different. Get personalised advice — free, no obligation.
             </p>

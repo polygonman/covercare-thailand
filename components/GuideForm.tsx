@@ -38,7 +38,7 @@ export default function GuideForm() {
         <div className="w-12 h-12 mx-auto mb-3 bg-teal-50 border border-teal-100 rounded-xl flex items-center justify-center">
           <Download size={22} className="text-teal-700" />
         </div>
-        <h3 className="font-bold text-gray-900 text-lg mb-2">Your guide is ready</h3>
+        <h3 className="font-semibold text-gray-900 text-lg mb-2">Your guide is ready</h3>
         <p className="text-gray-500 text-sm mb-5">Download it now and keep it for when you need it.</p>
         <a
           href={GUIDE_PDF_PATH}

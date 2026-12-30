@@ -17,9 +17,9 @@ export default function ContactPage() {
     <>
       <Navbar />
       <main className="pt-20">
-        <section className="py-8 bg-gradient-to-br from-sky-50 to-white">
+        <section className="py-8 bg-paper-2">
           <div className="max-w-4xl mx-auto px-4 text-center">
-            <h1 className="text-4xl font-bold text-gray-900 mb-3">Get in Touch</h1>
+            <h1 className="text-4xl font-semibold text-gray-900 mb-3">Get in Touch</h1>
             <p className="text-gray-600">
               No pressure, no jargon — just an honest conversation about your health insurance options in Thailand.
             </p>

@@ -6,7 +6,7 @@ import { Mail, MessageCircle, Phone, Calendar, ArrowRight } from "lucide-react"
 const channels = [
   {
     href: `https://wa.me/66611965363?text=${encodeURIComponent("Hi! I'd like to discuss health insurance options.")}`,
-    iconStyle: { background: "linear-gradient(160deg, #2EDF74, #25D366)" },
+    iconStyle: { background: "var(--whatsapp)" },
     icon: MessageCircle,
     label: "WhatsApp our team",
     value: "+66 61 196 5363",
@@ -49,23 +49,13 @@ const glassTile: React.CSSProperties = {
 export default function ContactSection() {
   return (
     <section id="contact" className="py-20 relative overflow-hidden">
-      <div
-        className="absolute pointer-events-none"
-        aria-hidden="true"
-        style={{
-          width: 450, height: 450, top: "20%", right: -80, borderRadius: "999px",
-          background: "radial-gradient(circle, rgba(0,164,228,0.18), transparent 70%)",
-          filter: "blur(80px)", opacity: 0.7,
-        }}
-      />
 
       <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="grid md:grid-cols-2 gap-14 items-start">
           {/* Left: channels */}
           <div>
-            <span className="eyebrow">/ Talk to us</span>
             <h2
-              className="text-3xl md:text-4xl font-black mt-3 mb-4 leading-tight"
+              className="text-3xl md:text-4xl font-semibold mt-3 mb-4 leading-tight"
               style={{ color: "var(--navy-900)", letterSpacing: "-0.04em" }}
             >
               Talk to a <span className="gradient-text">real human.</span>
@@ -77,7 +67,7 @@ export default function ContactSection() {
             <div className="flex flex-col gap-3">
               {channels.map(({ href, iconStyle, icon: Icon, label, value, external }) => {
                 const tileClass =
-                  "flex items-center gap-4 p-4 rounded-2xl transition-all duration-200 hover:-translate-y-0.5 group cursor-pointer"
+                  "flex items-center gap-4 p-4 rounded-2xl transition duration-200 hover:-translate-y-0.5 group cursor-pointer"
                 const inner = (
                   <>
                     <span

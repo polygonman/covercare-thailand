@@ -127,7 +127,7 @@ export default function CoverageChecker() {
             <ShieldCheck className="w-3.5 h-3.5" />
             Coverage checker
           </span>
-          <h2 className="text-2xl font-bold text-slate-900 mb-1">
+          <h2 className="text-2xl font-semibold text-slate-900 mb-1">
             Is my hospital covered?
           </h2>
           <p className="text-sm text-slate-500">

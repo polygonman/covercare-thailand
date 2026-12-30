@@ -6,7 +6,7 @@ import { credentialLine } from "@/lib/credentials"
 
 export default function Footer() {
   return (
-    <footer style={{ background: "linear-gradient(180deg, var(--navy-900), var(--navy-950))", color: "var(--ink-300)" }}>
+    <footer style={{ background: "var(--color-board)", color: "var(--ink-300)" }}>
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14">
         <div className="grid md:grid-cols-4 gap-10 mb-10">
           {/* Brand */}
@@ -19,7 +19,7 @@ export default function Footer() {
 
           {/* Product */}
           <div>
-            <p className="text-xs font-semibold mb-4 uppercase tracking-wider" style={{ color: "var(--navy-200)" }}>Product</p>
+            <p className="text-xs font-semibold mb-4" style={{ color: "var(--navy-200)" }}>Product</p>
             <div className="flex flex-col gap-2.5 text-sm">
               <Link href="/services" className="hover:text-white transition-colors" style={{ color: "var(--navy-300)" }}>Services</Link>
               <Link href="/hospitals" className="hover:text-white transition-colors" style={{ color: "var(--navy-300)" }}>Hospital Network</Link>
@@ -30,7 +30,7 @@ export default function Footer() {
 
           {/* Resources */}
           <div>
-            <p className="text-xs font-semibold mb-4 uppercase tracking-wider" style={{ color: "var(--navy-200)" }}>Resources</p>
+            <p className="text-xs font-semibold mb-4" style={{ color: "var(--navy-200)" }}>Resources</p>
             <div className="flex flex-col gap-2.5 text-sm">
               <Link href="/blog" className="hover:text-white transition-colors" style={{ color: "var(--navy-300)" }}>Blog & Guides</Link>
               <Link href="/guide" className="hover:text-white transition-colors" style={{ color: "var(--navy-300)" }}>Free PDF Guide</Link>
@@ -42,7 +42,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="text-xs font-semibold mb-4 uppercase tracking-wider" style={{ color: "var(--navy-200)" }}>Contact</p>
+            <p className="text-xs font-semibold mb-4" style={{ color: "var(--navy-200)" }}>Contact</p>
             <div className="flex flex-col gap-2.5 text-sm">
               <WhatsAppLink
                 source="footer"

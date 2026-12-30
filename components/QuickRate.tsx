@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { MessageCircle, ArrowRight, ShieldCheck, Check, CalendarClock } from "lucide-react"
+import { MessageCircle, ArrowRight, Check, CalendarClock } from "lucide-react"
 import { PLANS, annualPremium, opdPremium, mainContract, thb, RIDERS, OPD_MDC_CAPS, type Gender } from "@/lib/quickRates"
 
 const WA = "66611965363"
@@ -45,51 +45,44 @@ export default function QuickRate({ compact = false }: { compact?: boolean }) {
   ].filter(Boolean)
   const wa = `https://wa.me/${WA}?text=` + encodeURIComponent(lines.join("\n"))
 
-  const pill = (active: boolean): React.CSSProperties =>
+  // A choice of two to four is a groove pressed into the cotton, with a card riding in it to the chosen stop.
+  const groove = "flex gap-1 p-1 rounded-[12px]"
+  const grooveStyle: React.CSSProperties = { boxShadow: "var(--press-groove)", background: "var(--paper-2)" }
+  const stop = (active: boolean): React.CSSProperties =>
     active
-      ? { background: "var(--sky-500)", color: "#fff", boxShadow: "var(--glow-sky-soft)" }
-      : { background: "var(--ink-100)", color: "var(--ink-700)" }
+      ? { background: "var(--cotton)", color: "var(--navy-900)", boxShadow: "var(--edge-stock), var(--cast-stock)" }
+      : { background: "transparent", color: "var(--ink-600)" }
+  const stopClass = "flex-1 min-h-[36px] px-3 text-[13px] rounded-[8px] font-medium border-0 cursor-pointer transition-[background-color,box-shadow,color] duration-200"
+  const label = "text-[13px] font-medium"
+  const labelStyle: React.CSSProperties = { color: "var(--ink-500)" }
+  const fig: React.CSSProperties = { fontFamily: "var(--font-geist-mono), ui-monospace, monospace", fontVariantNumeric: "tabular-nums" }
 
   return (
-    <div
-      className="rounded-[28px] p-6 flex flex-col gap-4"
-      style={{
-        background: "var(--glass-bg-strong)",
-        backdropFilter: "var(--blur-lg)",
-        WebkitBackdropFilter: "var(--blur-lg)",
-        border: "1px solid var(--glass-border)",
-        boxShadow: "var(--glass-shadow-lg)",
-      }}
-    >
-      <div className="flex items-center justify-between">
-        <span className="flex items-center gap-2 text-sm font-semibold text-navy-800">
-          <span className="w-6 h-6 rounded-full flex items-center justify-center" style={{ background: "var(--sky-100)", color: "var(--sky-600)" }}>
-            <ShieldCheck size={13} strokeWidth={2.5} />
-          </span>
-          Build your plan
-        </span>
-        <span className="flex items-center gap-1.5 text-xs font-medium text-ink-500"><span className="dot-live" /> Annual price</span>
+    <div className="stock rounded-[8px] p-5 sm:p-7 flex flex-col gap-5">
+      <div className="flex items-baseline justify-between gap-4 pb-4" style={{ borderBottom: "1px solid var(--rule-warm)" }}>
+        <span className="text-base font-semibold" style={{ color: "var(--navy-950)" }}>Build your plan</span>
+        <span className="text-[13px]" style={labelStyle}>Annual price, Allianz Ayudhya rates</span>
       </div>
 
-      {/* Product toggle */}
-      <div className="flex gap-1.5">
-        <button onClick={() => switchProduct("mdc")} className="flex-1 text-xs px-3 py-2 rounded-full font-semibold border-0 cursor-pointer" style={pill(product === "mdc")}>My Double Care</button>
-        <button onClick={() => switchProduct("fc")} className="flex-1 text-xs px-3 py-2 rounded-full font-semibold border-0 cursor-pointer" style={pill(product === "fc")}>First Class Ultra</button>
+      {/* Product */}
+      <div className={groove} style={grooveStyle} role="group" aria-label="Plan">
+        <button type="button" aria-pressed={product === "mdc"} onClick={() => switchProduct("mdc")} className={stopClass} style={stop(product === "mdc")}>My Double Care</button>
+        <button type="button" aria-pressed={product === "fc"} onClick={() => switchProduct("fc")} className={stopClass} style={stop(product === "fc")}>First Class Ultra</button>
       </div>
 
       {product === "mdc" && (
-        <Link href="/plans/my-double-care-15m" className="flex items-start gap-2 rounded-xl px-3 py-2 text-xs font-semibold no-underline" role="note" style={{ background: "#FFF1E6", border: "1px solid #F59E0B", color: "#9A3412", lineHeight: 1.45 }}>
-          <CalendarClock size={14} strokeWidth={2.5} className="shrink-0 mt-px" aria-hidden />
+        <Link href="/plans/my-double-care-15m" className="flex items-start gap-2 text-[13px] no-underline hover:underline" role="note" style={{ color: "var(--ink-700)", lineHeight: 1.45 }}>
+          <CalendarClock size={16} strokeWidth={1.5} className="shrink-0 mt-px" aria-hidden style={{ color: "var(--navy-700)" }} />
           <span>Double Care is open to new applicants until April 2027. Starting early is still wise, as health can change.</span>
         </Link>
       )}
 
-      {/* Tier pills */}
+      {/* Coverage */}
       <div className="flex flex-col gap-2">
-        <span className="eyebrow">Coverage / year</span>
-        <div className="flex flex-wrap gap-1.5">
+        <span className={label} style={labelStyle}>Coverage a year</span>
+        <div className={groove} style={grooveStyle} role="group" aria-label="Coverage a year">
           {tiers.map((t) => (
-            <button key={t.id} onClick={() => setPlanId(t.id)} className="text-xs px-3 py-1.5 rounded-full font-medium border-0 cursor-pointer" style={pill(activePlan.id === t.id)}>
+            <button key={t.id} type="button" aria-pressed={activePlan.id === t.id} onClick={() => setPlanId(t.id)} className={stopClass} style={stop(activePlan.id === t.id)}>
               {t.coverageLabel.replace(" / year", "")}
             </button>
           ))}
@@ -97,45 +90,42 @@ export default function QuickRate({ compact = false }: { compact?: boolean }) {
       </div>
 
       {/* Gender + Age */}
-      <div className="flex gap-4">
+      <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-5 items-end">
         <div className="flex flex-col gap-2">
-          <span className="eyebrow">Gender</span>
-          <div className="flex gap-1.5">
-            <button onClick={() => setGender("m")} className="text-xs px-3 py-1.5 rounded-full font-medium border-0 cursor-pointer" style={pill(gender === "m")}>Male</button>
-            <button onClick={() => setGender("f")} className="text-xs px-3 py-1.5 rounded-full font-medium border-0 cursor-pointer" style={pill(gender === "f")}>Female</button>
+          <span className={label} style={labelStyle}>Gender</span>
+          <div className={groove} style={grooveStyle} role="group" aria-label="Gender">
+            <button type="button" aria-pressed={gender === "m"} onClick={() => setGender("m")} className={stopClass} style={stop(gender === "m")}>Male</button>
+            <button type="button" aria-pressed={gender === "f"} onClick={() => setGender("f")} className={stopClass} style={stop(gender === "f")}>Female</button>
           </div>
         </div>
-        <div className="flex flex-col gap-2 flex-1">
+        <div className="flex flex-col gap-3 pb-2">
           <div className="flex justify-between items-baseline">
-            <span className="eyebrow">Age</span>
-            <span className="text-lg font-bold text-navy-700" style={{ fontFamily: "var(--font-geist-mono)" }}>{age}</span>
+            <label htmlFor="qr-age" className={label} style={labelStyle}>Age</label>
+            <span className="text-lg" style={{ ...fig, color: "var(--navy-900)" }}>{age}</span>
           </div>
-          <input type="range" min={11} max={70} value={age} onChange={(e) => setAge(+e.target.value)} className="slider" style={{ "--fill": `${((age - 11) / (70 - 11)) * 100}%` } as React.CSSProperties} />
+          <input id="qr-age" type="range" min={11} max={70} value={age} onChange={(e) => setAge(+e.target.value)} className="slider" style={{ "--fill": `${((age - 11) / (70 - 11)) * 100}%` } as React.CSSProperties} />
         </div>
       </div>
 
       {/* OPD */}
       <div className="flex flex-col gap-2">
-        <button onClick={() => setOpd(!opd)} className="flex items-center justify-between p-3 rounded-2xl border-0 cursor-pointer text-left" style={{ background: opd ? "var(--sky-50)" : "var(--ink-100)" }}>
-          <div className="flex items-center gap-2.5">
-            <span className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: opd ? "var(--sky-500)" : "#fff", color: opd ? "#fff" : "var(--ink-500)" }}>
-              <Check size={15} strokeWidth={3} />
+        <button type="button" aria-pressed={opd} onClick={() => setOpd(!opd)} className="flex items-center gap-3 py-1 border-0 bg-transparent cursor-pointer text-left">
+          <span className="w-5 h-5 rounded-[5px] flex items-center justify-center shrink-0" style={opd ? { background: "var(--board)", color: "#fff" } : { boxShadow: "var(--press-groove)", background: "var(--paper-2)", color: "transparent" }}>
+            <Check size={13} strokeWidth={2.5} aria-hidden />
+          </span>
+          <span>
+            <span className="block text-sm font-medium" style={{ color: "var(--navy-900)" }}>Add OPD (out-patient)</span>
+            <span className="block text-[13px]" style={labelStyle}>
+              {activePlan.product === "mdc" ? "Choose your per-visit limit" : "As-charged out-patient cover"}
             </span>
-            <div>
-              <div className="text-sm font-semibold text-navy-800">Add OPD (out-patient)</div>
-              <div className="text-xs text-ink-500">
-                {activePlan.product === "mdc" ? "Choose your per-visit limit" : "As-charged out-patient cover"}
-                {opd ? ` · ${thb(opdPrem)}/yr` : ""}
-              </div>
-            </div>
-          </div>
+          </span>
         </button>
         {opd && activePlan.product === "mdc" && (
-          <div className="flex flex-col gap-1.5 pl-1">
-            <span className="eyebrow">OPD cover per visit</span>
-            <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-col gap-2 pl-8">
+            <span className={label} style={labelStyle}>OPD cover per visit</span>
+            <div className={groove + " flex-wrap"} style={grooveStyle} role="group" aria-label="OPD cover per visit">
               {OPD_MDC_CAPS.map((c) => (
-                <button key={c} onClick={() => setOpdCap(c)} className="text-xs px-2.5 py-1 rounded-full font-medium border-0 cursor-pointer" style={pill(opdCap === c)}>
+                <button key={c} type="button" aria-pressed={opdCap === c} onClick={() => setOpdCap(c)} className={stopClass} style={stop(opdCap === c)}>
                   ฿{c.toLocaleString()}
                 </button>
               ))}
@@ -146,41 +136,43 @@ export default function QuickRate({ compact = false }: { compact?: boolean }) {
 
       {!compact && (
         <div className="flex flex-col gap-2">
-          <span className="eyebrow">Optional riders (we&apos;ll price these for you)</span>
-          <div className="flex flex-wrap gap-1.5">
+          <span className={label} style={labelStyle}>Optional riders (we&apos;ll price these for you)</span>
+          <div className="flex flex-wrap gap-2">
             {RIDERS.map((r) => (
-              <button key={r} onClick={() => toggleRider(r)} className="text-xs px-3 py-1.5 rounded-full font-medium border cursor-pointer" style={{ borderColor: riders.includes(r) ? "var(--sky-500)" : "var(--ink-200)", background: riders.includes(r) ? "var(--sky-50)" : "transparent", color: "var(--navy-800)" }}>
-                {riders.includes(r) ? "✓ " : "+ "}{r}
+              <button key={r} type="button" aria-pressed={riders.includes(r)} onClick={() => toggleRider(r)} className="min-h-[36px] px-3 text-[13px] rounded-[8px] font-medium border-0 cursor-pointer" style={riders.includes(r) ? { background: "var(--board)", color: "#fff" } : { background: "var(--cotton)", color: "var(--navy-900)", boxShadow: "var(--edge-stock)" }}>
+                {riders.includes(r) ? "Added: " : "Add "}{r}
               </button>
             ))}
           </div>
         </div>
       )}
 
-      {/* Total */}
-      <div className="rounded-2xl p-4 flex flex-col gap-1" style={{ background: "rgba(0,30,77,0.04)", border: "1px solid var(--glass-border)" }}>
-        <span className="eyebrow" style={{ color: "var(--ink-400)", fontSize: 10 }}>EST. ANNUAL TOTAL · {activePlan.network}</span>
-        <div className="flex items-end gap-2">
-          <span className="text-3xl font-black text-navy-800" style={{ fontFamily: "var(--font-jakarta)", letterSpacing: "-0.03em" }}>{thb(total)}</span>
-          <span className="text-sm text-ink-500 mb-1">/ year</span>
+      {/* The quote, set like an invoice */}
+      <div className="pt-4" style={{ borderTop: "1px solid var(--color-rule-2)" }}>
+        <dl className="flex flex-col gap-1.5 text-[13px]" style={{ color: "var(--ink-600)" }}>
+          <div className="flex justify-between gap-4"><dt>Main contract (Whole Life A99/20)</dt><dd style={fig}>{thb(mainPrem)}</dd></div>
+          <div className="flex justify-between gap-4"><dt>{activePlan.coverageLabel.replace(" / year", "")} in-patient, {activePlan.network.toLowerCase()}</dt><dd style={fig}>{thb(ipd)}</dd></div>
+          {opd && <div className="flex justify-between gap-4"><dt>OPD ({opdLabel})</dt><dd style={fig}>{thb(opdPrem)}</dd></div>}
+          {riders.length > 0 && <div className="flex justify-between gap-4"><dt>{riders.length} rider{riders.length > 1 ? "s" : ""}</dt><dd>priced on request</dd></div>}
+        </dl>
+        <div className="flex items-end justify-between gap-4 mt-4">
+          <span className="text-sm font-medium" style={{ color: "var(--ink-600)" }}>Estimated total a year</span>
+          <span className="text-[2.4rem] leading-[0.9] font-semibold" style={{ color: "var(--navy-950)", letterSpacing: "-0.04em" }}>{thb(total)}</span>
         </div>
-        <span className="text-xs text-ink-500">
-          Main contract {thb(mainPrem)} + {activePlan.coverageLabel} IPD {thb(ipd)}{opd ? ` + OPD ${thb(opdPrem)} (${opdLabel})` : ""}{riders.length ? ` · +${riders.length} rider${riders.length > 1 ? "s" : ""} (priced on request)` : ""}
-        </span>
       </div>
 
       {/* CTAs */}
       <div className="flex flex-col gap-2">
-        <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 w-full py-3 rounded-full text-sm font-semibold text-white transition-all hover:opacity-90" style={{ background: "linear-gradient(160deg, #2EDF74, #25D366)" }}>
-          <MessageCircle size={15} strokeWidth={2.5} /> Send my plan &amp; get a real quote
+        <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 w-full min-h-[48px] rounded-[8px] text-sm font-medium transition-[transform,box-shadow] duration-200 hover:-translate-y-px" style={{ background: "var(--whatsapp)", boxShadow: "var(--cast-stock)", color: "#06301A" }}>
+          <MessageCircle size={16} strokeWidth={1.75} aria-hidden /> Send my plan &amp; get a real quote
         </a>
         {!compact && (
-          <Link href="/#contact" className="flex items-center justify-center gap-2 w-full py-2.5 rounded-full text-sm font-semibold text-navy-800 transition-all hover:opacity-90" style={{ background: "var(--ink-100)" }}>
-            Or request a callback <ArrowRight size={14} strokeWidth={2.5} />
+          <Link href="/#contact" className="btn-card justify-center w-full text-sm">
+            Or request a callback <ArrowRight size={15} strokeWidth={2} aria-hidden />
           </Link>
         )}
       </div>
-      <p className="text-xs" style={{ color: "var(--ink-400)", lineHeight: 1.5 }}>
+      <p className="text-xs" style={{ color: "var(--ink-500)", lineHeight: 1.5 }}>
         All-in annual premium from current Allianz Ayudhya rates for a standard-occupation healthy applicant (new business, age 11–70). Includes the minimum required Whole Life A99/20 main contract. Rider prices confirmed on request. Final premium is set after underwriting. Annual premium only — we don&apos;t bill monthly.
       </p>
     </div>
