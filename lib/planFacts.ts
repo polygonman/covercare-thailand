@@ -77,7 +77,7 @@ export const PLAN_FIT: Record<string, { yes: string[]; no: string[] }> = {
     no: [
       "Price matters most: this is our highest premium.",
       "You rarely see a doctor and mainly need in-patient cover.",
-      "You need treatment abroad: the brochure covers hospitals in Thailand.",
+      "You want planned treatment abroad: outside Thailand only emergencies are covered (up to ฿5M a year).",
     ],
   },
 }

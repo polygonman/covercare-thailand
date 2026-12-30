@@ -51,7 +51,7 @@ export const PLAN_CONTENT: PlanContent[] = [
       "Requires the main My Whole Life A99/20 (with dividend) contract at the minimum coverage for your age — this whole-life policy also builds some cash value over time",
       "OPD (out-patient) cover is an optional add-on, not included by default",
       "Focused on in-patient care; everyday clinic visits are covered only if you add OPD",
-      "Lower annual limit than the higher tiers — generous for most needs, but compare if you expect very high-cost international treatment",
+      "Lower annual limit than the higher tiers — generous for most needs, but compare if you expect very high-cost treatment",
       "Children aged 1 month 1 day to 10 years can join only this tier, with the ฿30,000-a-year deductible. The parent or payer must hold a qualifying Allianz Ayudhya as-charged in-patient health rider from the child's application until it's approved",
     ],
     planBetter: [
@@ -89,7 +89,7 @@ export const PLAN_CONTENT: PlanContent[] = [
       "Requires the main My Whole Life A99/20 (with dividend) contract at the minimum coverage for your age — which also builds some cash value over time",
       "OPD (out-patient) cover is an optional add-on rather than standard",
       "Premiums sit above the entry tier, reflecting the higher annual limit",
-      "For very high-cost or international treatment, the First Class Ultra tiers offer larger limits worth weighing up",
+      "For very high-cost treatment, the First Class Ultra tiers offer larger limits worth weighing up",
       "No deductible version on this tier — the ฿30,000 deductible is offered only on the ฿8M tier",
     ],
     planBetter: [
@@ -129,7 +129,7 @@ export const PLAN_CONTENT: PlanContent[] = [
       "OPD (out-patient) cover is an add-on: as charged up to 30 visits a year, or a per-visit limit of ฿400–6,000",
       "Dental is an add-on (up to ฿50,000 a year) and only with the as-charged OPD add-on; no eye or childbirth cover on this tier",
       "Illness is covered from 30 days after the rider starts. If your claims pass a set level, the company can add co-payment at renewal",
-      "Cover is for hospitals in Thailand; the brochure doesn't list treatment abroad",
+      "Outside Thailand only emergency treatment is covered: up to ฿3M a year, if treatment starts within 30 days of leaving Thailand",
     ],
     planBetter: [
       "Add OPD if you see doctors often, so everyday care matches your strong in-patient cover",
@@ -167,7 +167,7 @@ export const PLAN_CONTENT: PlanContent[] = [
       "Requires the main My Whole Life A99/20 (with dividend) contract at the minimum coverage for your age — which also builds some cash value over time",
       "As the flagship, this is our highest-premium plan, reflecting the top limits and added dental cover",
       "Illness is covered from 30 days after the rider starts. If your claims pass a set level, the company can add co-payment at renewal",
-      "Cover is for hospitals in Thailand; the brochure doesn't list treatment abroad",
+      "Outside Thailand only emergency treatment is covered: up to ฿5M a year, if treatment starts within 30 days of leaving Thailand",
     ],
     planBetter: [
       "Choose this for the most complete protection in one plan, including dental",
