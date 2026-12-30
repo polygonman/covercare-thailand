@@ -4,25 +4,25 @@ const segments = [
   {
     icon: Building2,
     title: "Corporate Expats",
-    desc: "Relocation packages, work permit holders, and company-sponsored plans. I find the right coverage and our team handles claims and hospital support.",
-    tags: ["Work Permit", "Relocation", "Company Plans"],
+    desc: "Work permit holders and people relocating for a job. I find personal cover that fits alongside any company plan, and help with claims and hospital visits.",
+    tags: ["Work Permit", "Relocation", "Top-up Cover"],
   },
   {
     icon: Laptop,
     title: "Digital Nomads & Freelancers",
-    desc: "Flexible plans that follow your lifestyle — whether you're staying long-term or just visiting. Short-term options available for those on tourist visas.",
-    tags: ["Flexible Coverage", "Visa-Friendly", "Short-Term Plans"],
+    desc: "Personal plans for people living in Thailand on a valid visa, whether you work remotely or freelance. Tell me your visa and I'll check what you can apply for.",
+    tags: ["Long Stay", "Visa Check", "Personal Plans"],
   },
   {
     icon: Rocket,
     title: "Tech Startup Employees",
-    desc: "Group plans for startups or individual coverage that goes beyond what your employer provides.",
-    tags: ["Startup Plans", "Group Coverage", "Top-up Plans"],
+    desc: "Personal cover on top of what your employer provides, so you're still covered if you change jobs.",
+    tags: ["Personal Plans", "Top-up Cover", "Job Changes"],
   },
   {
     icon: Palmtree,
     title: "Retirees in Thailand",
-    desc: "Retirement visa-compatible plans with comprehensive in-patient and out-patient coverage for peace of mind.",
+    desc: "Plans that can meet retirement visa insurance rules, with in-patient cover and optional out-patient cover. Join up to age 70.",
     tags: ["Retirement Visa", "Senior Plans", "Comprehensive Care"],
   },
 ]

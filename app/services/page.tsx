@@ -9,23 +9,23 @@ import { Headset, CreditCard, FileText, Stethoscope, Sparkles, Users, MessageCir
 export const metadata: Metadata = {
   title: "What You Get as Our Client — Concierge, Cashless Claims & More",
   description:
-    "Being our client means a 24/7 concierge, cashless direct-billing claims across Thailand, full document handling, doctor & hospital guidance, Allianz member events, and a team who has worked in the industry for years.",
+    "Being our client means help at the hospital, direct billing at network hospitals across Thailand, help with claim documents, and advice on where to get treated, from a licensed Allianz Ayudhya advisor.",
   alternates: { canonical: "https://www.thaicovercare.com/services" },
 }
 
 const benefits = [
-  { icon: Headset, title: "24/7 Concierge", desc: "A real person on call any time — medical questions, appointment booking, or an emergency at 3am. You're never navigating the Thai healthcare system alone." },
+  { icon: Headset, title: "A Real Person to Call", desc: "Message us on WhatsApp or LINE with medical questions, help booking a hospital, or when something goes wrong. You don't have to navigate the Thai healthcare system alone." },
   { icon: CreditCard, title: "Cashless Claims Across Thailand", desc: "Direct billing at network hospitals across Thailand. Where your policy allows it, the hospital bills Allianz directly and we check the approval with them, so you only pay what your plan doesn't cover." },
-  { icon: FileText, title: "Document Handling", desc: "Forms, receipts, medical reports, translations — we prepare and submit every claim document on your behalf. No paperwork headaches in a second language." },
-  { icon: Stethoscope, title: "Doctor & Hospital Consulting", desc: "Not sure where to go or who to see? We help you choose the right hospital and specialist for your condition while you're here, not just at sign-up." },
-  { icon: Sparkles, title: "Premium Allianz Events & Perks", desc: "Invitations to Allianz Ayudhya member activities, wellness events and partner perks — benefits beyond the policy itself." },
-  { icon: Users, title: "A Team Who Knows You", desc: "A claims specialist, a hospital nurse and an authorised advisor — people who've worked inside this industry for years and treat you like a person, not a policy number." },
+  { icon: FileText, title: "Help With Claim Documents", desc: "Forms, receipts, medical reports: we help you prepare the documents and send the claim, so you're not doing paperwork in a second language." },
+  { icon: Stethoscope, title: "Doctor & Hospital Consulting", desc: "Not sure where to go or who to see? We help you choose a hospital for your condition while you're here, not just at sign-up." },
+  { icon: Sparkles, title: "Real Prices Up Front", desc: "Every plan page shows all-in yearly prices worked out from Allianz Ayudhya's current rates, so you know the cost before you talk to anyone." },
+  { icon: Users, title: "Someone Who Knows You", desc: "You deal with the same licensed advisor from your first question to your claims, not a new call-centre agent each time." },
 ]
 
 const promises = [
-  { icon: MessageCircle, label: "~8-minute reply on WhatsApp" },
+  { icon: MessageCircle, label: "WhatsApp and LINE in English" },
   { icon: Globe, label: "English-speaking, expat-focused" },
-  { icon: Clock, label: "Support for as long as you're in Thailand" },
+  { icon: Clock, label: "Help with claims while your policy runs" },
   { icon: ShieldCheck, label: "Honest advice — we win when you stay covered" },
 ]
 
@@ -95,7 +95,7 @@ export default function ServicesPage() {
               <div className="flex-1">
                 <span className="eyebrow" style={{ color: "var(--sky-600)" }}>/ For companies</span>
                 <h2 className="text-2xl md:text-3xl font-black mt-2 mb-2" style={{ color: "var(--navy-950)", letterSpacing: "-0.02em" }}>Company insurance planning &amp; consulting</h2>
-                <p className="text-base" style={{ color: "var(--ink-600)" }}>Running a business in Thailand? We also advise companies on group health and employee-benefit planning at scale — not just individual policies. From a handful of staff to a full team, we design and manage the right Allianz Ayudhya setup for your people.</p>
+                <p className="text-base" style={{ color: "var(--ink-600)" }}>Running a business in Thailand? Ask about health and life cover for you and your staff. I'll tell you honestly what Allianz Ayudhya can offer for a business your size.</p>
               </div>
               <WhatsAppLink source="services_company" href={`https://wa.me/66611965363?text=${encodeURIComponent("Hi! I'd like to discuss company insurance planning for my business.")}`} className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white whitespace-nowrap flex-shrink-0 transition-opacity hover:opacity-90" style={{ background: "linear-gradient(160deg,#2EDF74,#25D366)" }}>
                 <MessageCircle size={16} strokeWidth={2.5} /> Talk to me directly
@@ -111,7 +111,7 @@ export default function ServicesPage() {
               Looking after foreigners in Thailand, <span className="gradient-text">end to end.</span>
             </h2>
             <p className="text-lg mb-8 max-w-xl mx-auto" style={{ color: "var(--ink-600)" }}>
-              See the plans and real rates, or message us and we&apos;ll handle the rest.
+              See the plans and real rates, or message us and we&apos;ll take it from there.
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
               <Link href="/plans" className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-all hover:opacity-90" style={{ background: "var(--sky-500)", boxShadow: "var(--glow-sky-soft)" }}>

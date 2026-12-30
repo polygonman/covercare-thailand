@@ -95,7 +95,7 @@ export default function PlansPage() {
                 <h2 className="text-2xl font-black mb-1" style={{ color: "#fff", letterSpacing: "-0.02em" }}>Not sure which fits you?</h2>
                 <p className="text-sm" style={{ color: "var(--navy-300)" }}>Tell us your age and what matters most — we&apos;ll recommend the right plan and send a real, all-in quote. No pressure.</p>
                 <div className="flex flex-wrap gap-4 mt-3 text-xs" style={{ color: "var(--navy-200)" }}>
-                  {["Real all-in annual rates", "Honest advice", "~8-min WhatsApp reply"].map((t) => (
+                  {["Real all-in annual rates", "Honest advice", "WhatsApp or LINE"].map((t) => (
                     <span key={t} className="flex items-center gap-1.5"><Check size={14} style={{ color: "var(--sky-300)" }} /> {t}</span>
                   ))}
                 </div>

@@ -1,18 +1,18 @@
 const steps = [
   {
-    n: "01", est: "2 min",
+    n: "01", est: "Step 1",
     title: "Tell Me Your Situation",
     desc: "Fill in the quick form or WhatsApp me directly. I'll ask a few questions to understand your needs, visa type, and budget.",
   },
   {
-    n: "02", est: "5 min",
+    n: "02", est: "Step 2",
     title: "Get Your Personalised Plan",
     desc: "I compare relevant Allianz Ayudhya options and present the best fit with a clear breakdown — no insurance jargon.",
   },
   {
-    n: "03", est: "3 min",
+    n: "03", est: "Step 3",
     title: "Sign & Stay Supported",
-    desc: "Once covered, our team is on-call for hospital visits, direct billing coordination, and claims support — for as long as you're in Thailand.",
+    desc: "You apply, and Allianz Ayudhya reviews your health answers. Once you're covered, we help with hospital visits, direct billing and claims.",
   },
 ]
 
@@ -23,7 +23,7 @@ export default function HowItWorks() {
         <header className="text-center mb-14">
           <span className="eyebrow">/ How it works</span>
           <h2 className="text-3xl md:text-4xl font-black mt-3 mb-4" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>
-            Three steps. <span className="gradient-text">Ten minutes.</span>
+            Three steps. <span className="gradient-text">One advisor.</span>
           </h2>
           <p className="text-lg" style={{ color: "var(--ink-600)" }}>Simple process, personal service.</p>
         </header>

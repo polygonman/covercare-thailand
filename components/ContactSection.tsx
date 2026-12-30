@@ -9,7 +9,7 @@ const channels = [
     iconStyle: { background: "linear-gradient(160deg, #2EDF74, #25D366)" },
     icon: MessageCircle,
     label: "WhatsApp our team",
-    value: "+66 61 196 5363 · reply in 8 min",
+    value: "+66 61 196 5363",
     external: true,
   },
   {

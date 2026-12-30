@@ -117,7 +117,7 @@ export default async function PlanDetail({ params }: { params: Promise<{ slug: s
               <h2 className="text-2xl md:text-3xl font-black mb-2" style={{ color: "#fff", letterSpacing: "-0.02em" }}>A lot to take in? Just ask us.</h2>
               <p className="text-sm mb-6 max-w-2xl" style={{ color: "var(--navy-300)" }}>You don&apos;t have to decide alone. Tell us about you and we&apos;ll walk you through whether {p.shortName} is the right fit — on whichever channel you prefer.</p>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <Channel href={wa(`Hi! I have questions about ${p.name}.`)} source="plan_detail_channel" icon={<MessageCircle size={17} />} label="WhatsApp" sub="~8-min reply" />
+                <Channel href={wa(`Hi! I have questions about ${p.name}.`)} source="plan_detail_channel" icon={<MessageCircle size={17} />} label="WhatsApp" sub="+66 61 196 5363" />
                 <Channel href="https://line.me/ti/p/~@covercareTH" source="plan_detail_channel" icon={<Phone size={17} />} label="LINE" sub="@covercareTH" />
                 <Channel href="mailto:covercareTH@gmail.com" icon={<Mail size={17} />} label="Email" sub="covercareTH@gmail.com" />
                 <Channel href="/#contact" icon={<ArrowLeft size={17} style={{ transform: "rotate(-90deg)" }} />} label="Contact form" sub="Book a call" />

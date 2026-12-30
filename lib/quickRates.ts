@@ -64,10 +64,10 @@ export const BENEFITS: Record<"mdc" | "fc", string[]> = {
   ],
   fc: [
     "Ultra-high annual limit — ฿60M to ฿120M",
-    "As-charged in-patient, any hospital or the BDMS network",
-    "Private room, no sub-limits on core treatment",
-    "Dental cover on Beyond Platinum tiers",
-    "Dedicated claims support and direct billing",
+    "Higher room allowance: ฿10,000 a day (Platinum ฿80M) or ฿15,000 (Beyond Platinum ฿100M)",
+    "Check-ups, vaccinations and rehab included",
+    "Beyond Platinum ฿100M: out-patient visits and dental included",
+    "Direct billing at network hospitals",
   ],
 }
 

@@ -13,7 +13,7 @@ const trustStats = [
     ? [{ icon: BadgeCheck, label: `OIC licence no. ${credentials.lifeAgentLicence}` }]
     : []),
   ...(credentials.mdrt ? [{ icon: Trophy, label: "MDRT member" }] : []),
-  { icon: Building2, label: "340+ Hospital Network" },
+  { icon: Building2, label: "343 network hospitals" },
   { icon: Clock, label: "Direct billing at network hospitals" },
 ]
 
@@ -43,8 +43,7 @@ export default function Hero() {
             </h1>
 
             <p className="text-lg leading-relaxed mb-8 max-w-lg" style={{ color: "var(--ink-600)" }}>
-              We&apos;re a small team — claims specialist, hospital nurse, Allianz-authorised advisor — who&apos;ve worked alongside foreigners in Thailand for years.
-              Plan picked, claims paid, no hold music.
+              A licensed Allianz Ayudhya advisor who speaks English. We help you pick the right plan with real prices, then stay with you for hospital visits and claims.
             </p>
 
             <div className="flex flex-wrap gap-3 mb-10">
@@ -101,7 +100,7 @@ export default function Hero() {
 
         {/* Meta pills */}
         <div className="flex flex-wrap gap-3 mt-10 justify-center md:justify-start">
-          {["Live · reply in 8 min", "340+ hospitals covered", "5+ yr claims team"].map((label, i) => (
+          {["Real Allianz Ayudhya rates", "343 network hospitals", "Help with every claim"].map((label, i) => (
             <span
               key={i}
               className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full text-ink-700"

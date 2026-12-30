@@ -14,7 +14,7 @@ describe("FAQ", () => {
     expect(btn).toHaveAttribute("aria-expanded", "false")
     fireEvent.click(btn)
     expect(btn).toHaveAttribute("aria-expanded", "true")
-    expect(screen.getByText(/No\. Allianz Ayudhya plans/i)).toBeInTheDocument()
+    expect(screen.getByText(/No, a work permit isn.t required/i)).toBeInTheDocument()
   })
 
   it("collapses on second click", () => {

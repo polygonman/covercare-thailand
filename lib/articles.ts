@@ -70,7 +70,7 @@ Best for: Executives, high-income earners, or anyone who wants to stop thinking 
 - Vaccinations
 - Some plans in this tier also add dental, a vision allowance, and a maternity/childbirth allowance
 
-**Verdict:** Maximum peace of mind for people who don't want to think about limits again. If OPD is your main worry, First Class Ultra takes it off the table entirely with unlimited OPD coverage.
+**Verdict:** Maximum peace of mind for people who don't want to think about limits again. If OPD is your main worry, First Class Ultra Beyond Platinum (฿100M) includes out-patient visits paid as charged, up to 30 a year.
 
 ## Which Plan Fits Your Situation
 

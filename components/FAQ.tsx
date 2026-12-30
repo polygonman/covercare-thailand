@@ -6,11 +6,11 @@ import { ChevronDown } from "lucide-react"
 const faqs = [
   {
     q: "Do I need a work permit to get health insurance in Thailand?",
-    a: "No. Allianz Ayudhya plans are available to foreigners on most visa types — retirement, LTR, tourist, and work visas. In most cases no work permit is needed. If you're planning to stay long-term, a proper long-stay visa opens up the best plan options. Visitors can also get short-term insurance. Tell me your situation and I'll find the right fit.",
+    a: "No, a work permit isn't required. To apply, you need to be in Thailand with a valid visa and a Thai phone number, and Allianz Ayudhya reviews your health answers before it accepts you. Tell me your visa type and I'll confirm what you can apply for.",
   },
   {
     q: "Can I use my insurance at any hospital?",
-    a: "Yes, for emergency reimbursement. For direct billing (cashless treatment), our team will help you find the nearest network hospital that offers it for your policy — Allianz Ayudhya's network has 340+ hospitals across Thailand, and the rules differ from hospital to hospital.",
+    a: "Yes, for emergency reimbursement. For direct billing (cashless treatment), our team will help you find the nearest network hospital that offers it for your policy — Allianz Ayudhya's network has 343 hospitals across Thailand, and the rules differ from hospital to hospital. The hospital pages on this site show each one's claim status.",
   },
   {
     q: "How does the claims process work?",
@@ -26,7 +26,7 @@ const faqs = [
   },
   {
     q: "How much does expat health insurance cost in Thailand?",
-    a: "Basic plans start from around 15,000 THB/year. Comprehensive plans with OPD range from 40,000–100,000+ THB/year depending on age and coverage level. I'll give you an exact quote for your situation.",
+    a: "It depends on the plan, your age and your health. On Allianz Ayudhya's current rates, a healthy 35-year-old man pays about ฿28,300 a year all-in for Double Care ฿8M and about ฿110,900 for First Class Ultra ฿100M, and prices rise with age. The calculator at the top of this page gives your own figure.",
   },
 ]
 
