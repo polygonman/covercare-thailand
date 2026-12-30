@@ -21,7 +21,7 @@ export default function QuickRate({ compact = false }: { compact?: boolean }) {
   const activePlan = plan.product === product ? plan : tiers[Math.min(1, tiers.length - 1)]
   const ipd = annualPremium(activePlan.id, age, gender) ?? 0
   const opdPrem = opd ? (opdPremium(activePlan, age, gender, opdCap) ?? 0) : 0
-  const main = mainContract(age, gender)
+  const main = mainContract(age, gender, activePlan.id)
   const mainPrem = main?.premium ?? 0
   const total = mainPrem + ipd + opdPrem
 

@@ -4,7 +4,7 @@ const AGES = [20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70]
 
 function allIn(engineId: string, age: number, g: Gender): number {
   const ipd = annualPremium(engineId, age, g) ?? 0
-  const m = mainContract(age, g)
+  const m = mainContract(age, g, engineId)
   return ipd + (m?.premium ?? 0)
 }
 

@@ -1,14 +1,15 @@
 // Plan catalogue + helpers. All premiums come from the ported Allianz engine
 // (allianzCalc.ts) reading the real rate tables — identical to the QuickRate tool.
 // ANNUAL premium only. OPD is priced by per-visit cap for My Double Care.
-import { calcPrem, OPD_MDC_CAPS, mainContractMin, type Cfg } from "./allianzCalc"
+import { calcPrem, OPD_MDC_CAPS, MAIN_SA_DOUBLE_CARE_30M, mainContractFor, type Cfg } from "./allianzCalc"
 
 export type Gender = "m" | "f"
 export { OPD_MDC_CAPS }
 
-// Required main contract (Whole Life A99/20) at the lowest qualifying coverage for this age.
-export function mainContract(age: number, gender: Gender): { sa: number; premium: number } | null {
-  return mainContractMin(age, gender)
+// Main contract (Whole Life A99/20) that goes with the health plan. Pass the plan id:
+// My Double Care 30M needs a bigger one than the other plans.
+export function mainContract(age: number, gender: Gender, planId?: string): { sa: number; premium: number } | null {
+  return mainContractFor(age, gender, planId === "mdc30" ? MAIN_SA_DOUBLE_CARE_30M : undefined)
 }
 
 export interface Plan {
