@@ -37,6 +37,8 @@ export default function HospitalsPage() {
       <Navbar />
       <main className="pt-16">
         {/* Hero */}
+        {/* Above the filter bar's hidden top padding (see HospitalDirectory) until the bar sticks */}
+        <div className="relative z-30">
         <section className="bg-gradient-to-br from-navy-800 to-navy-950 text-white py-16">
           <div className="max-w-6xl mx-auto px-4 text-center">
             <div className="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-1.5 text-sm font-medium mb-6">
@@ -77,6 +79,8 @@ export default function HospitalsPage() {
               Maps links, and most include Google ratings.
             </p>
           </div>
+        </div>
+
         </div>
 
         {/* Interactive map + directory — map shown first */}

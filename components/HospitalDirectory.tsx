@@ -211,8 +211,10 @@ export default function HospitalDirectory({ hospitals, provinces }: Props) {
 
   return (
     <div>
-      {/* Filter bar */}
-      <div className="bg-white border-b border-slate-100 sticky top-16 z-20 shadow-sm">
+      {/* Filter bar. Sticks to the very top, with white padding behind the floating menu, so the
+          map and list can't show above it. The negative margin tucks that padding under the
+          section before it (z-30 in app/hospitals/page.tsx) while the bar isn't stuck. */}
+      <div className="bg-white border-b border-slate-100 sticky top-0 z-20 -mt-[4.75rem] pt-[4.75rem] shadow-sm">
         <div className="max-w-6xl mx-auto px-4 py-3">
           <div className="flex flex-col sm:flex-row gap-2.5">
             {/* Search */}
@@ -253,7 +255,7 @@ export default function HospitalDirectory({ hospitals, provinces }: Props) {
               <select
                 value={province}
                 onChange={(e) => setProvince(e.target.value)}
-                className="appearance-none pl-3 pr-8 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-400 bg-slate-50 cursor-pointer min-w-[140px]"
+                className="appearance-none pl-3 pr-8 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-400 bg-slate-50 cursor-pointer w-full sm:w-auto min-w-[140px]"
               >
                 <option value="">All Provinces</option>
                 {provinces.map((p) => (
