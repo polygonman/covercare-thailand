@@ -302,7 +302,7 @@ a.rounded-full, button.rounded-full { border-radius: var(--radius-stock); }
 /* ────────────────── Typography helpers ────────────────── */
 
 .gradient-text {
-  color: var(--navy-700);
+  color: inherit; /* heads are one weight and one colour */
 }
 
 .eyebrow {

@@ -9,23 +9,16 @@ export default function FloatingCTA() {
       source="floating_cta"
       href={`https://wa.me/66611965363?text=${encodeURIComponent("Hi! I found your website and I'm interested in health insurance in Thailand.")}`}
       aria-label="Chat with our team"
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-3 rounded-full transition duration-200 hover:scale-105 cursor-pointer"
-      style={{
-        background: "var(--glass-bg-strong)",
-        backdropFilter: "var(--blur-md)",
-        WebkitBackdropFilter: "var(--blur-md)",
-        border: "1px solid var(--glass-border)",
-        boxShadow: "var(--glass-shadow), 0 0 0 1px rgba(37,211,102,0.2)",
-        color: "var(--navy-800)",
-      }}
+      className="btn-card fixed bottom-5 right-5 z-50 cursor-pointer"
+      style={{ paddingInline: 16 }}
     >
       <span
         className="flex items-center justify-center w-7 h-7 rounded-full flex-shrink-0"
-        style={{ background: "linear-gradient(160deg, #2EDF74, var(--whatsapp))", color: "#fff" }}
+        style={{ background: "var(--whatsapp)", color: "#06301A" }}
       >
-        <MessageCircle size={15} strokeWidth={2.5} />
+        <MessageCircle size={15} strokeWidth={1.75} aria-hidden />
       </span>
-      <span className="text-sm font-semibold hidden sm:inline text-navy-800">Chat with our team</span>
+      <span className="text-sm font-medium hidden sm:inline">Chat with our team</span>
     </WhatsAppLink>
   )
 }

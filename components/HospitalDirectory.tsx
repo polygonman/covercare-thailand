@@ -46,7 +46,7 @@ function ScoreBadge({ score }: { score: number | null }) {
 
 function PremierCard({ h }: { h: Hospital }) {
   return (
-    <div className="bg-white rounded-[8px] border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition p-5">
+    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition-all p-5">
       {/* Header row */}
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex-1 min-w-0">
@@ -233,7 +233,7 @@ export default function HospitalDirectory({ hospitals, provinces }: Props) {
                 <button
                   key={t}
                   onClick={() => setTier(t)}
-                  className={`px-3 py-1.5 text-sm font-medium rounded-lg transition ${
+                  className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-all ${
                     tier === t
                       ? "bg-white text-navy-700 shadow-sm"
                       : "text-slate-500 hover:text-slate-700"
@@ -267,7 +267,7 @@ export default function HospitalDirectory({ hospitals, provinces }: Props) {
             <div className="flex gap-1 bg-slate-100 rounded-xl p-1 flex-shrink-0">
               <button
                 onClick={() => setView("list")}
-                className={`px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 text-sm font-medium ${
+                className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 text-sm font-medium ${
                   view === "list" ? "bg-white text-navy-700 shadow-sm" : "text-slate-500 hover:text-slate-700"
                 }`}
                 aria-label="List view"
@@ -277,7 +277,7 @@ export default function HospitalDirectory({ hospitals, provinces }: Props) {
               </button>
               <button
                 onClick={() => setView("map")}
-                className={`px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 text-sm font-medium ${
+                className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 text-sm font-medium ${
                   view === "map" ? "bg-white text-navy-700 shadow-sm" : "text-slate-500 hover:text-slate-700"
                 }`}
                 aria-label="Map view"
@@ -316,7 +316,7 @@ export default function HospitalDirectory({ hospitals, provinces }: Props) {
             {premiers.length > 0 && (
               <section className="mb-10">
                 <div className="flex items-center gap-3 mb-4">
-                  <h2 className="text-xl font-semibold text-slate-900">
+                  <h2 className="text-xl font-bold text-slate-900">
                     Premier Hospitals
                   </h2>
                   <span className="text-sm text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full">
@@ -338,7 +338,7 @@ export default function HospitalDirectory({ hospitals, provinces }: Props) {
             {standards.length > 0 && (
               <section>
                 <div className="flex items-center gap-3 mb-4">
-                  <h2 className="text-xl font-semibold text-slate-900">
+                  <h2 className="text-xl font-bold text-slate-900">
                     Network Hospitals
                   </h2>
                   <span className="text-sm text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full">
@@ -347,7 +347,7 @@ export default function HospitalDirectory({ hospitals, provinces }: Props) {
                 </div>
                 {/* Group by province */}
                 {province ? (
-                  <div className="bg-white rounded-[8px] border border-slate-100 shadow-sm p-4">
+                  <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
                     {standards.map((h) => (
                       <StandardRow key={h.id || h.phone} h={h} />
                     ))}
@@ -388,7 +388,7 @@ function ProvinceGroupedStandard({ standards }: { standards: Hospital[] }) {
   return (
     <div className="space-y-4">
       {grouped.map(([prov, hospitals]) => (
-        <div key={prov} className="bg-white rounded-[8px] border border-slate-100 shadow-sm p-4">
+        <div key={prov} className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
           <div className="flex items-center gap-2 mb-2 pb-2 border-b border-slate-50">
             <MapPin className="w-4 h-4 text-sky-600" />
             <h3 className="text-sm font-semibold text-slate-700">{prov}</h3>
