@@ -1,9 +1,9 @@
-import { AlarmClock, MessageCircle } from "lucide-react"
+import { CalendarClock, MessageCircle } from "lucide-react"
 import WhatsAppLink from "@/components/WhatsAppLink"
 
 const wa = (t: string) => `https://wa.me/66611965363?text=${encodeURIComponent(t)}`
 
-// A strong, time-sensitive notice for a plan that is closing to new applicants.
+// A time-sensitive sales notice for a plan (e.g. a set end date for new applications).
 export default function LastChanceNotice({
   title,
   body,
@@ -24,16 +24,16 @@ export default function LastChanceNotice({
       style={{ background: "#FFF1E6", border: "1.5px solid #F59E0B", color: "#7A3300", lineHeight: 1.5 }}
     >
       <div className="flex items-center gap-2 font-bold text-sm" style={{ color: "#9A3412" }}>
-        <AlarmClock size={16} strokeWidth={2.5} aria-hidden /> {title}
+        <CalendarClock size={16} strokeWidth={2.5} aria-hidden /> {title}
       </div>
       <p className="text-sm">{body}</p>
       <WhatsAppLink
         source={source}
-        href={wa(`Hi! I'd like to apply for ${planName} before it closes. Could you check my eligibility?`)}
+        href={wa(`Hi! I'm interested in ${planName}. Could you check my eligibility?`)}
         className="self-start flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white transition-opacity hover:opacity-90"
         style={{ background: "#C2410C" }}
       >
-        <MessageCircle size={13} strokeWidth={2.5} /> Apply before it closes
+        <MessageCircle size={13} strokeWidth={2.5} /> Check my eligibility
       </WhatsAppLink>
     </div>
   )

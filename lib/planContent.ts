@@ -18,14 +18,15 @@ export interface PlanContent {
   brochureEn?: string // English brochure, if there is one
   brochureEnSource?: "allianz" | "translation" // who made the English edition (default "allianz")
   accent: string // overlay gradient for the card/hero
-  notice?: { title: string; body: string } // time-sensitive "last chance" note shown on the card and detail page
+  notice?: { title: string; body: string } // time-sensitive sales note shown on the card and detail page
 }
 
-// Tonkla, Dec 2026: Double Care is in its final stretch before it closes to new applicants.
-// No closing date is published in the agency documents we hold, so none is stated here.
+// Allianz Ayudhya notice to agents, 23 Dec 2026: sales of My Double Care are extended to April 2027.
+// The notice gives no exact day and no submit-by / approve-by rule, so neither is stated here.
+// Tonkla: don't tell visitors there's no rush; it's open until April, but health can change, so start early.
 export const DOUBLE_CARE_NOTICE = {
-  title: "Last chance: My Double Care is closing soon",
-  body: "Double Care will soon close to new applicants. From next year, new health plans in Thailand are expected to include co-payment, so applying now lets you keep Double Care's current terms. Message us today and we'll check your eligibility before it closes.",
+  title: "My Double Care is open to new applicants until April 2027",
+  body: "Allianz Ayudhya has extended sales of My Double Care until April 2027. It's still worth starting early: your application is assessed on your health when you apply, and health can change. Message us and we'll check your eligibility and confirm the exact cut-off for your application.",
 }
 
 export const PLAN_CONTENT: PlanContent[] = [
