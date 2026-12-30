@@ -20,7 +20,7 @@ const wa = (t: string) => `https://wa.me/66611965363?text=${encodeURIComponent(t
 
 function refPrice(engineId: string): number {
   const ipd = annualPremium(engineId, 35, "m") ?? 0
-  const m = mainContract(35, "m")
+  const m = mainContract(35, "m", engineId)
   return ipd + (m?.premium ?? 0)
 }
 

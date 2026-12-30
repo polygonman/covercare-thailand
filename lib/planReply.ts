@@ -93,7 +93,7 @@ export function isValidPick(p: PlanPick): boolean {
 /** Same sum as the price on the plan pages: health plan + the required life policy. */
 export function planEstimate({ planId, age, gender }: PlanPick): number | null {
   const health = annualPremium(planId, age, gender)
-  const main = mainContract(age, gender)
+  const main = mainContract(age, gender, planId)
   return health == null || !main ? null : health + main.premium
 }
 

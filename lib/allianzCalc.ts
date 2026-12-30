@@ -110,12 +110,15 @@ export function calcPrem(prod: string, age: number, gender: "m" | "f", cfg: Cfg 
 // Per-visit caps available for My Double Care OPD (฿/visit)
 export const OPD_MDC_CAPS: number[] = (D["OPDMDC"].plans as number[]) || [400, 500, 600, 700, 800, 900, 1000, 1500, 2000, 2500, 3000, 3500, 4000]
 
-// Lowest-cost required main contract (Whole Life A99/20) that allows a health rider:
-// SA = smallest 100k multiple ≥ 200,000 whose annual premium ≥ 6,000.
-export function mainContractMin(age: number, gender: "m" | "f"): { sa: number; premium: number } | null {
-  for (let sa = 200000; sa <= 5000000; sa += 100000) {
-    const p = calcPrem("MWLA9920", age, gender, { sa })
-    if (p != null && p >= 6000) return { sa, premium: Math.round(p) }
-  }
-  return null
+// Life policy (Whole Life A99/20) used in every price: 200,000 THB sum assured, the
+// amount Tonkla quotes with. Company rule for A99/20 with a health rider: from 200,000,
+// or a 6,000 premium with at least 100,000 (QuickRate product 63, Aug 2026), so 200,000
+// is accepted at every issue age. My Double Care 30M needs 400,000 in total life cover
+// (Double Care presentation Jul 2026, p.25).
+export const MAIN_SA = 200_000
+export const MAIN_SA_DOUBLE_CARE_30M = 400_000
+
+export function mainContractFor(age: number, gender: "m" | "f", sa: number = MAIN_SA): { sa: number; premium: number } | null {
+  const p = calcPrem("MWLA9920", age, gender, { sa })
+  return p == null ? null : { sa, premium: Math.round(p) }
 }
