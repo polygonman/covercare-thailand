@@ -41,15 +41,6 @@ const CARDS = [
 export default function Services() {
   return (
     <section id="services" className="py-20 relative overflow-hidden">
-      <div
-        className="absolute pointer-events-none"
-        aria-hidden="true"
-        style={{
-          width: 500, height: 500, top: "10%", right: -100, borderRadius: "999px",
-          background: "radial-gradient(circle, rgba(0,164,228,0.18), transparent 70%)",
-          filter: "blur(80px)", opacity: 0.6,
-        }}
-      />
 
       <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6">
         <header className="text-center mb-14">

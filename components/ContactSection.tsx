@@ -49,15 +49,6 @@ const glassTile: React.CSSProperties = {
 export default function ContactSection() {
   return (
     <section id="contact" className="py-20 relative overflow-hidden">
-      <div
-        className="absolute pointer-events-none"
-        aria-hidden="true"
-        style={{
-          width: 450, height: 450, top: "20%", right: -80, borderRadius: "999px",
-          background: "radial-gradient(circle, rgba(0,164,228,0.18), transparent 70%)",
-          filter: "blur(80px)", opacity: 0.7,
-        }}
-      />
 
       <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="grid md:grid-cols-2 gap-14 items-start">

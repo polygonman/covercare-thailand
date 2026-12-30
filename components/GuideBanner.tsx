@@ -7,16 +7,6 @@ export default function GuideBanner() {
       className="py-14 relative overflow-hidden"
       style={{ background: "linear-gradient(135deg, var(--navy-800), var(--navy-950))" }}
     >
-      {/* Subtle orb */}
-      <div
-        className="absolute pointer-events-none"
-        aria-hidden="true"
-        style={{
-          width: 400, height: 400, top: -100, right: -80, borderRadius: "999px",
-          background: "radial-gradient(circle, rgba(0,164,228,0.25), transparent 70%)",
-          filter: "blur(60px)",
-        }}
-      />
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
         <div className="flex items-start gap-5">
           <div
