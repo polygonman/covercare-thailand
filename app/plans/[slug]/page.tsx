@@ -6,7 +6,7 @@ import Footer from "@/components/Footer"
 import FloatingCTA from "@/components/FloatingCTA"
 import RateTable from "@/components/RateTable"
 import WhatsAppLink from "@/components/WhatsAppLink"
-import { PLAN_CONTENT, planBySlug, brochureEnNote } from "@/lib/planContent"
+import { PLAN_CONTENT, planBySlug, brochureEnNote, PLAN_IMAGE_SHADE } from "@/lib/planContent"
 import LastChanceNotice from "@/components/LastChanceNotice"
 import { Check, AlertCircle, Lightbulb, FileDown, MessageCircle, Phone, Mail, ArrowLeft, Languages } from "lucide-react"
 import LineLink from "@/components/LineLink"
@@ -39,14 +39,16 @@ export default async function PlanDetail({ params }: { params: Promise<{ slug: s
       <main>
         {/* Hero */}
         <section className="relative pt-28">
-          <div className="relative" style={{ aspectRatio: "21 / 8", minHeight: 320, backgroundImage: `${p.accent}, url(${p.image})`, backgroundSize: "cover", backgroundPosition: "center" }}>
+          {/* width: 100% keeps the box at the screen width: with aspect-ratio and an auto width,
+              min-height alone made the hero 840px wide and pushed the page sideways on phones. */}
+          <div className="relative" style={{ width: "100%", aspectRatio: "21 / 8", minHeight: 320, backgroundImage: `${PLAN_IMAGE_SHADE}, ${p.accent}, url(${p.image})`, backgroundSize: "cover", backgroundPosition: "right center" }}>
             <div className="absolute inset-0">
               <div className="max-w-[1100px] mx-auto px-4 sm:px-6 h-full flex flex-col justify-end pb-10">
                 <Link href="/plans" className="inline-flex items-center gap-1.5 text-sm mb-4 self-start" style={{ color: "rgba(255,255,255,0.85)" }}>
                   <ArrowLeft size={15} /> All plans
                 </Link>
                 <span className="self-start text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3" style={{ background: "rgba(255,255,255,0.92)", color: "var(--navy-800)" }}>{p.tagline}</span>
-                <h1 className="text-3xl md:text-5xl font-black text-white max-w-3xl" style={{ letterSpacing: "-0.03em", lineHeight: 1.05 }}>{p.name}</h1>
+                <h1 className="text-3xl md:text-5xl font-black max-w-3xl" style={{ color: "#fff", letterSpacing: "-0.03em", lineHeight: 1.05 }}>{p.name}</h1>
                 <p className="text-base md:text-lg mt-3 max-w-2xl" style={{ color: "rgba(255,255,255,0.9)" }}>{p.positioning}</p>
               </div>
             </div>

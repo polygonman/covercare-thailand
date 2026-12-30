@@ -184,6 +184,11 @@ export const PLAN_CONTENT: PlanContent[] = [
   },
 ]
 
+// The plan pictures are Allianz Ayudhya brochure covers with printed Thai text and a logo on the left.
+// This shade sits over the left side so our heading stays readable and the printed text doesn't clash.
+export const PLAN_IMAGE_SHADE =
+  "linear-gradient(90deg, rgba(6,18,40,0.94) 0%, rgba(6,18,40,0.86) 45%, rgba(6,18,40,0.35) 80%, rgba(6,18,40,0.15) 100%)"
+
 export const planBySlug = (slug: string) => PLAN_CONTENT.find((p) => p.slug === slug)
 
 export const BROCHURE_EN_NOTE =
