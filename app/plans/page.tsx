@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import FloatingCTA from "@/components/FloatingCTA"
 import WhatsAppLink from "@/components/WhatsAppLink"
-import { PLAN_CONTENT, brochureEnNote } from "@/lib/planContent"
+import { PLAN_CONTENT, brochureEnNote, PLAN_IMAGE_SHADE } from "@/lib/planContent"
 import LastChanceNotice from "@/components/LastChanceNotice"
 import { annualPremium, mainContract, thb } from "@/lib/quickRates"
 import { ArrowRight, FileDown, MessageCircle, Check, Languages } from "lucide-react"
@@ -47,7 +47,7 @@ export default function PlansPage() {
               {PLAN_CONTENT.map((p) => (
                 <div key={p.slug} className="rounded-3xl overflow-hidden flex flex-col" style={{ border: "1px solid var(--glass-border)", boxShadow: "var(--glass-shadow)" }}>
                   {/* Promo header */}
-                  <Link href={`/plans/${p.slug}`} className="relative block" style={{ aspectRatio: "16 / 7", backgroundImage: `${p.accent}, url(${p.image})`, backgroundSize: "cover", backgroundPosition: "center" }}>
+                  <Link href={`/plans/${p.slug}`} className="relative block" style={{ aspectRatio: "16 / 7", backgroundImage: `${PLAN_IMAGE_SHADE}, ${p.accent}, url(${p.image})`, backgroundSize: "cover", backgroundPosition: "right center" }}>
                     <div className="absolute inset-0 p-6 flex flex-col justify-between">
                       <span className="self-start text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider" style={{ background: "rgba(255,255,255,0.92)", color: "var(--navy-800)" }}>{p.tagline}</span>
                       <div>

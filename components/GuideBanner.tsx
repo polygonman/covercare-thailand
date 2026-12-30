@@ -29,7 +29,7 @@ export default function GuideBanner() {
             <p className="text-xs font-semibold mb-1.5 uppercase tracking-wider" style={{ color: "var(--sky-300)" }}>
               Free Resource
             </p>
-            <h2 className="text-2xl font-black text-white mb-2" style={{ letterSpacing: "-0.02em" }}>
+            <h2 className="text-2xl font-black mb-2" style={{ color: "#fff", letterSpacing: "-0.02em" }}>
               The Expat&apos;s Complete Guide to Health Insurance in Thailand
             </h2>
             <p className="text-sm leading-relaxed max-w-lg" style={{ color: "var(--navy-200)" }}>
