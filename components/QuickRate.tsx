@@ -151,7 +151,7 @@ export default function QuickRate({ compact = false }: { compact?: boolean }) {
       <div className="pt-4" style={{ borderTop: "1px solid var(--color-rule-2)" }}>
         <dl className="flex flex-col gap-1.5 text-[13px]" style={{ color: "var(--ink-600)" }}>
           <div className="flex justify-between gap-4"><dt>Main contract (Whole Life A99/20)</dt><dd style={fig}>{thb(mainPrem)}</dd></div>
-          <div className="flex justify-between gap-4"><dt>{activePlan.coverageLabel.replace(" / year", "")} in-patient, {activePlan.network.toLowerCase()}</dt><dd style={fig}>{thb(ipd)}</dd></div>
+          <div className="flex justify-between gap-4"><dt>{activePlan.coverageLabel.replace(" / year", "")} in-patient, {activePlan.network}</dt><dd style={fig}>{thb(ipd)}</dd></div>
           {opd && <div className="flex justify-between gap-4"><dt>OPD ({opdLabel})</dt><dd style={fig}>{thb(opdPrem)}</dd></div>}
           {riders.length > 0 && <div className="flex justify-between gap-4"><dt>{riders.length} rider{riders.length > 1 ? "s" : ""}</dt><dd>priced on request</dd></div>}
         </dl>
