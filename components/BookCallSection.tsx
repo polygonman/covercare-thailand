@@ -15,7 +15,7 @@ export default function BookCallSection() {
   return (
     <section id="book" className="py-16 bg-white">
       <div className="max-w-3xl mx-auto px-4">
-        <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-8 text-center">
+        <div className="bg-white rounded-[8px] border border-slate-100 shadow-sm p-8 text-center">
           <div className="w-12 h-12 mx-auto mb-4 bg-teal-50 border border-teal-100 rounded-xl flex items-center justify-center">
             <Calendar size={22} className="text-teal-700" />
           </div>

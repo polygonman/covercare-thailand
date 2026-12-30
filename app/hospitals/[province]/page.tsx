@@ -272,7 +272,7 @@ function PremierCard({ h }: { h: Hospital }) {
   )
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition p-5">
+    <div className="bg-white rounded-[8px] border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition p-5">
       {/* Badges */}
       <div className="flex items-center gap-2 flex-wrap mb-3">
         <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-navy-700 border border-sky-100">
@@ -522,7 +522,7 @@ export default async function ProvincePage({
                 </div>
                 <p className="text-slate-600 leading-relaxed">{guide.care}</p>
               </div>
-              <div className="md:col-span-2 bg-slate-50 rounded-2xl border border-slate-100 p-5 self-start">
+              <div className="md:col-span-2 bg-slate-50 rounded-[8px] border border-slate-100 p-5 self-start">
                 <h3 className="font-semibold text-slate-900 mb-3">
                   Practical tips for {province}
                 </h3>
@@ -574,7 +574,7 @@ export default async function ProvincePage({
               <p className="text-slate-500 text-sm mb-4">
                 All in Allianz Ayudhya&apos;s hospital network, checked {NETWORK_LIST_DATE_LABEL}. Sorted by Google rating.
               </p>
-              <div className="bg-white rounded-2xl border border-slate-100 shadow-sm px-5 py-2">
+              <div className="bg-white rounded-[8px] border border-slate-100 shadow-sm px-5 py-2">
                 {standard.map((h) => <StandardRow key={h.id} h={h} />)}
               </div>
             </section>
@@ -597,7 +597,7 @@ export default async function ProvincePage({
                   <Link
                     key={p.slug}
                     href={`/hospitals/${p.slug}`}
-                    className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition p-4"
+                    className="bg-white rounded-[8px] border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition p-4"
                   >
                     <div className="font-semibold text-slate-900">{p.name}</div>
                     <div className="text-sm text-slate-500">
@@ -618,7 +618,7 @@ export default async function ProvincePage({
                   Questions about hospitals in {province}
                 </h2>
               </div>
-              <div className="bg-white rounded-2xl border border-slate-100 shadow-sm divide-y divide-slate-100">
+              <div className="bg-white rounded-[8px] border border-slate-100 shadow-sm divide-y divide-slate-100">
                 {faqs.map((f) => (
                   <div key={f.q} className="p-5">
                     <h3 className="font-semibold text-slate-900 mb-2">{f.q}</h3>
@@ -630,7 +630,7 @@ export default async function ProvincePage({
           )}
 
           {/* CTA */}
-          <section className="bg-navy-900 rounded-2xl p-8 text-white text-center mb-12">
+          <section className="bg-navy-900 rounded-[8px] p-8 text-white text-center mb-12">
             <h2 className="text-2xl font-semibold mb-3" style={{ color: "#fff" }}>
               Not sure which hospital is right for you?
             </h2>

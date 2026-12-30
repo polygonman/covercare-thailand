@@ -46,7 +46,7 @@ function ScoreBadge({ score }: { score: number | null }) {
 
 function PremierCard({ h }: { h: Hospital }) {
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition p-5">
+    <div className="bg-white rounded-[8px] border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition p-5">
       {/* Header row */}
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex-1 min-w-0">
@@ -347,7 +347,7 @@ export default function HospitalDirectory({ hospitals, provinces }: Props) {
                 </div>
                 {/* Group by province */}
                 {province ? (
-                  <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
+                  <div className="bg-white rounded-[8px] border border-slate-100 shadow-sm p-4">
                     {standards.map((h) => (
                       <StandardRow key={h.id || h.phone} h={h} />
                     ))}
@@ -388,7 +388,7 @@ function ProvinceGroupedStandard({ standards }: { standards: Hospital[] }) {
   return (
     <div className="space-y-4">
       {grouped.map(([prov, hospitals]) => (
-        <div key={prov} className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
+        <div key={prov} className="bg-white rounded-[8px] border border-slate-100 shadow-sm p-4">
           <div className="flex items-center gap-2 mb-2 pb-2 border-b border-slate-50">
             <MapPin className="w-4 h-4 text-sky-600" />
             <h3 className="text-sm font-semibold text-slate-700">{prov}</h3>

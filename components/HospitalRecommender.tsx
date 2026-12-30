@@ -140,7 +140,7 @@ function ResultCard({
   const rankColors = ["bg-amber-400", "bg-slate-300", "bg-orange-300"]
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition p-5">
+    <div className="bg-white rounded-[8px] border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition p-5">
       {/* Rank + badges */}
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex items-center gap-2 flex-wrap">
@@ -336,7 +336,7 @@ export default function HospitalRecommender() {
         </div>
 
         {/* Step 1 — Province */}
-        <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 mb-4">
+        <div className="bg-white rounded-[8px] border border-slate-100 shadow-sm p-6 mb-4">
           <div className="flex items-center gap-2 mb-4">
             <div className="w-7 h-7 rounded-full bg-navy-700 text-white flex items-center justify-center text-sm font-semibold">1</div>
             <span className="font-semibold text-slate-800">Where are you in Thailand?</span>
@@ -358,7 +358,7 @@ export default function HospitalRecommender() {
         </div>
 
         {/* Step 2 — Need */}
-        <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 mb-6">
+        <div className="bg-white rounded-[8px] border border-slate-100 shadow-sm p-6 mb-6">
           <div className="flex items-center gap-2 mb-4">
             <div className="w-7 h-7 rounded-full bg-navy-700 text-white flex items-center justify-center text-sm font-semibold">2</div>
             <span className="font-semibold text-slate-800">What do you need?</span>

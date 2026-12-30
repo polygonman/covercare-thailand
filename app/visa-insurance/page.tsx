@@ -23,7 +23,7 @@ export default function VisaInsurancePage() {
           <p className="text-lg mb-3" style={{ color: "var(--ink-700)" }}>
             Pick your visa to see the insurance rule, where it comes from and how our plans fit.
           </p>
-          <p className="text-sm mb-8 rounded-2xl p-4" style={{ color: "var(--ink-700)", background: "#fff", border: "1px solid var(--ink-200)" }}>
+          <p className="text-sm mb-8 rounded-[8px] p-4" style={{ color: "var(--ink-700)", background: "#fff", border: "1px solid var(--ink-200)" }}>
             Rules checked on official Thai government sources on 30 December 2026. They can change, and the embassy or immigration office handling your application has the final word.
           </p>
           <VisaHelper />

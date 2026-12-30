@@ -10,7 +10,7 @@ function allIn(engineId: string, age: number, g: Gender): number {
 
 export default function RateTable({ engineId }: { engineId: string }) {
   return (
-    <div className="rounded-3xl overflow-hidden" style={{ border: "1px solid var(--glass-border)", background: "var(--glass-bg)" }}>
+    <div className="rounded-[8px] overflow-hidden" style={{ border: "1px solid var(--glass-border)", background: "var(--glass-bg)" }}>
       <table className="w-full text-sm">
         <thead>
           <tr style={{ background: "var(--navy-50, rgba(0,30,77,0.04))" }}>

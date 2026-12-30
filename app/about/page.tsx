@@ -49,8 +49,8 @@ export default function AboutPage() {
             </div>
 
             {/* Advisor card */}
-            <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 md:p-8 mb-12 max-w-3xl mx-auto grid md:grid-cols-[auto_1fr] gap-6 items-start">
-              <div className="w-28 h-28 md:w-36 md:h-36 rounded-3xl overflow-hidden flex items-center justify-center" style={{ background: "var(--color-board)" }}>
+            <div className="bg-white rounded-[8px] shadow-sm border border-gray-100 p-6 md:p-8 mb-12 max-w-3xl mx-auto grid md:grid-cols-[auto_1fr] gap-6 items-start">
+              <div className="w-28 h-28 md:w-36 md:h-36 rounded-[8px] overflow-hidden flex items-center justify-center" style={{ background: "var(--color-board)" }}>
                 {ADVISOR_PHOTO ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={ADVISOR_PHOTO} alt="Tonkla, Allianz Ayudhya advisor" className="w-full h-full object-cover" />
@@ -85,7 +85,7 @@ export default function AboutPage() {
             </div>
 
             {/* Origin story */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 mb-12 max-w-3xl mx-auto">
+            <div className="bg-white rounded-[8px] shadow-sm border border-gray-100 p-8 mb-12 max-w-3xl mx-auto">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Why we built CoverCare</h2>
               <p className="text-gray-600 leading-relaxed mb-4">
                 CoverCare Thailand started when we noticed how many foreigners — nomads, retirees, long-stay

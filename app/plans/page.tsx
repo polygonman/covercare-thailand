@@ -44,7 +44,7 @@ export default function PlansPage() {
           <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
             <div className="grid md:grid-cols-2 gap-6">
               {PLAN_CONTENT.map((p) => (
-                <div key={p.slug} className="rounded-3xl overflow-hidden flex flex-col" style={{ border: "1px solid var(--glass-border)", boxShadow: "var(--glass-shadow)" }}>
+                <div key={p.slug} className="rounded-[8px] overflow-hidden flex flex-col" style={{ border: "1px solid var(--glass-border)", boxShadow: "var(--glass-shadow)" }}>
                   {/* Promo header */}
                   <Link href={`/plans/${p.slug}`} className="relative block" style={{ aspectRatio: "16 / 7", backgroundImage: `${PLAN_IMAGE_SHADE}, ${p.accent}, url(${p.image})`, backgroundSize: "cover", backgroundPosition: "right center" }}>
                     <div className="absolute inset-0 p-6 flex flex-col justify-between">
@@ -89,7 +89,7 @@ export default function PlansPage() {
             </div>
 
             {/* Not sure */}
-            <div className="mt-10 rounded-3xl p-8 flex flex-col md:flex-row items-center justify-between gap-5" style={{ background: "var(--color-board)", border: "1px solid rgba(255,255,255,0.08)" }}>
+            <div className="mt-10 rounded-[8px] p-8 flex flex-col md:flex-row items-center justify-between gap-5" style={{ background: "var(--color-board)", border: "1px solid rgba(255,255,255,0.08)" }}>
               <div>
                 <h2 className="text-2xl font-semibold mb-1" style={{ color: "#fff", letterSpacing: "-0.02em" }}>Not sure which fits you?</h2>
                 <p className="text-sm" style={{ color: "var(--navy-300)" }}>Tell us your age and what matters most — we&apos;ll recommend the right plan and send a real, all-in quote. No pressure.</p>

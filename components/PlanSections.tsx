@@ -4,7 +4,7 @@
 import Link from "next/link"
 import { Check, X, MessageCircle, Hospital, Receipt, Clock, Smartphone, HeartPulse, FileText, ShieldCheck, CalendarClock } from "lucide-react"
 import type { PlanContent } from "@/lib/planContent"
-import { PLAN_STATS, PLAN_FIT, COMPARE, CLAIM_STEPS } from "@/lib/planFacts"
+import { PLAN_FIT, COMPARE, CLAIM_STEPS } from "@/lib/planFacts"
 import PlanQuoteStarter from "@/components/PlanQuoteStarter"
 import CoverageChecker from "@/components/CoverageChecker"
 import WhatsAppLink from "@/components/WhatsAppLink"
@@ -12,39 +12,24 @@ import LineLink from "@/components/LineLink"
 
 const wa = (t: string) => `https://wa.me/66611965363?text=${encodeURIComponent(t)}`
 const wrap = "max-w-[1100px] mx-auto px-4 sm:px-6"
-const card: React.CSSProperties = { background: "#fff", border: "1px solid var(--ink-200)" }
+const card: React.CSSProperties = { background: "var(--cotton)", border: "1px solid var(--rule-warm)", boxShadow: "var(--edge-stock), var(--cast-stock)" }
 
 function H2({ children, id }: { children: React.ReactNode; id?: string }) {
   return <h2 id={id} className="font-semibold mb-2" style={{ color: "var(--navy-950)", fontSize: "clamp(1.5rem,3.5vw,2.1rem)", letterSpacing: "-0.03em", lineHeight: 1.1 }}>{children}</h2>
 }
 
 export function PlanAtAGlance({ p }: { p: PlanContent }) {
-  const stats = PLAN_STATS[p.slug] ?? []
   const fit = PLAN_FIT[p.slug]
   return (
     <>
-      <section className="py-10" style={{ background: "#fff" }}>
-        <div className={wrap}>
-          <p className="eyebrow mb-4" style={{ color: "var(--sky-700)" }}>At a glance</p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-            {stats.map((s) => (
-              <div key={s.small} className="rounded-2xl p-4 md:p-5" style={{ background: "var(--sky-50)", border: "1px solid var(--sky-100)" }}>
-                <p className="font-semibold" style={{ color: "var(--navy-900)", fontSize: "clamp(1.6rem,4.5vw,2.4rem)", letterSpacing: "-0.03em", lineHeight: 1 }}>{s.big}</p>
-                <p className="text-sm mt-2" style={{ color: "var(--ink-700)" }}>{s.small}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-10 scroll-mt-24" id="price" style={{ background: "var(--ink-50)" }}>
+      <section className="py-10 scroll-mt-24" id="price" style={{ background: "var(--paper-2)" }}>
         <div className={`${wrap} grid md:grid-cols-[1.2fr_1fr] gap-8 items-center`}>
           <div>
             <H2>What you&apos;d pay</H2>
             <p className="text-sm mb-5" style={{ color: "var(--ink-700)" }}>Pick your age and sex. The price is worked out from Allianz Ayudhya&apos;s current rates, and the WhatsApp button sends it to us with your details.</p>
             <PlanQuoteStarter planId={p.engineId} source="plan_detail_top" />
           </div>
-          <div className="rounded-3xl p-6" style={card}>
+          <div className="rounded-[8px] p-6" style={card}>
             <p className="font-semibold mb-3" style={{ color: "var(--navy-950)" }}>Want the exact figure?</p>
             <p className="text-sm mb-4" style={{ color: "var(--ink-700)" }}>Send us your age and any health conditions. We&apos;ll come back with the real premium and anything the company may exclude.</p>
             <div className="flex flex-wrap gap-2">
@@ -56,17 +41,17 @@ export function PlanAtAGlance({ p }: { p: PlanContent }) {
       </section>
 
       {fit && (
-        <section className="py-10" style={{ background: "#fff" }}>
+        <section className="py-10" style={{ background: "var(--paper)" }}>
           <div className={wrap}>
             <H2>Is it right for you?</H2>
             <p className="text-base mb-5" style={{ color: "var(--ink-700)" }}>{p.bestFor}</p>
             <div className="grid md:grid-cols-2 gap-4">
-              <div className="rounded-3xl p-6" style={card}>
-                <p className="font-semibold mb-3 flex items-center gap-2" style={{ color: "var(--navy-950)" }}><Check size={18} style={{ color: "#16a34a" }} /> A good fit if</p>
+              <div className="rounded-[8px] p-6" style={card}>
+                <p className="font-semibold mb-3 flex items-center gap-2" style={{ color: "var(--navy-950)" }}><Check size={18} style={{ color: "var(--navy-700)" }} aria-hidden /> A good fit if</p>
                 <ul className="space-y-2 text-sm" style={{ color: "var(--ink-700)" }}>{fit.yes.map((t) => <li key={t}>{t}</li>)}</ul>
               </div>
-              <div className="rounded-3xl p-6" style={card}>
-                <p className="font-semibold mb-3 flex items-center gap-2" style={{ color: "var(--navy-950)" }}><X size={18} style={{ color: "#dc2626" }} /> Look at another plan if</p>
+              <div className="rounded-[8px] p-6" style={card}>
+                <p className="font-semibold mb-3 flex items-center gap-2" style={{ color: "var(--navy-950)" }}><X size={18} style={{ color: "var(--ink-500)" }} aria-hidden /> Look at another plan if</p>
                 <ul className="space-y-2 text-sm" style={{ color: "var(--ink-700)" }}>{fit.no.map((t) => <li key={t}>{t}</li>)}</ul>
               </div>
             </div>
@@ -80,11 +65,11 @@ export function PlanAtAGlance({ p }: { p: PlanContent }) {
 export function PlanCompare({ slug }: { slug: string }) {
   const col = COMPARE.cols.findIndex((c) => c.slug === slug)
   return (
-    <section className="py-10" style={{ background: "var(--ink-50)" }}>
+    <section className="py-10" style={{ background: "var(--paper-2)" }}>
       <div className={wrap}>
         <H2>Side by side</H2>
         <p className="text-sm mb-5" style={{ color: "var(--ink-700)" }}>The four plans we recommend most, from each plan&apos;s Allianz Ayudhya brochure. Swipe the table sideways on a phone.</p>
-        <div className="overflow-x-auto rounded-3xl" style={card}>
+        <div className="overflow-x-auto rounded-[8px]" style={card}>
           <table className="w-full text-sm" style={{ minWidth: 640 }}>
             <thead>
               <tr>
@@ -120,24 +105,24 @@ const STEP_ICONS = [Hospital, Receipt, Clock]
 export function PlanHospitalAndClaims() {
   return (
     <>
-      <section className="py-10" style={{ background: "#fff" }}>
+      <section className="py-10" style={{ background: "var(--paper)" }}>
         <div className={wrap}>
           <H2>Will my hospital take it?</H2>
           <p className="text-sm mb-5" style={{ color: "var(--ink-700)" }}>Type your hospital to see whether it bills Allianz Ayudhya directly, as listed on the company&apos;s hospital search. Where it doesn&apos;t, you can still pay and claim back.</p>
-          <div className="rounded-3xl overflow-hidden">
+          <div className="rounded-[8px] overflow-hidden">
             <CoverageChecker />
           </div>
         </div>
       </section>
 
-      <section className="py-10" style={{ background: "var(--ink-50)" }}>
+      <section className="py-10" style={{ background: "var(--paper-2)" }}>
         <div className={wrap}>
           <H2>How a claim works</H2>
           <div className="grid md:grid-cols-3 gap-4 mt-5">
             {CLAIM_STEPS.map((s, i) => {
               const Icon = STEP_ICONS[i]
               return (
-                <div key={s.title} className="rounded-3xl p-6" style={card}>
+                <div key={s.title} className="rounded-[8px] p-6" style={card}>
                   <div className="flex items-center gap-3 mb-3">
                     <span className="w-9 h-9 rounded-full flex items-center justify-center font-semibold text-sm" style={{ background: "var(--navy-800)", color: "#fff" }}>{i + 1}</span>
                     <Icon size={18} style={{ color: "var(--sky-700)" }} />
@@ -164,7 +149,7 @@ export function BeforeYouApply({ p }: { p: PlanContent }) {
     ...(isFc ? [{ icon: Clock, text: "Illness is covered from 30 days after the plan starts. Some benefits wait longer, such as 12 months for check-ups." }] : []),
   ]
   return (
-    <section className="py-10" style={{ background: "#fff" }} id="before-you-apply">
+    <section className="py-10" style={{ background: "var(--paper)" }} id="before-you-apply">
       <div className={wrap}>
         <H2>Good to know before you apply</H2>
         <ul className="mt-5 grid md:grid-cols-2 gap-4">
@@ -175,7 +160,7 @@ export function BeforeYouApply({ p }: { p: PlanContent }) {
             </li>
           ))}
         </ul>
-        <div className="mt-8 rounded-3xl p-6 flex flex-col md:flex-row md:items-center gap-4 justify-between" style={{ background: "var(--navy-900)" }}>
+        <div className="mt-8 rounded-[8px] p-6 flex flex-col md:flex-row md:items-center gap-4 justify-between" style={{ background: "var(--navy-900)" }}>
           <div className="flex items-center gap-3">
             <ShieldCheck size={22} style={{ color: "#fff" }} />
             <p className="font-semibold" style={{ color: "#fff" }}>Not sure you qualify? Ask us before you apply.</p>

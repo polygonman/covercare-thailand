@@ -67,7 +67,7 @@ export default function ContactSection() {
             <div className="flex flex-col gap-3">
               {channels.map(({ href, iconStyle, icon: Icon, label, value, external }) => {
                 const tileClass =
-                  "flex items-center gap-4 p-4 rounded-2xl transition duration-200 hover:-translate-y-0.5 group cursor-pointer"
+                  "flex items-center gap-4 p-4 rounded-[8px] transition duration-200 hover:-translate-y-0.5 group cursor-pointer"
                 const inner = (
                   <>
                     <span
@@ -121,7 +121,7 @@ export default function ContactSection() {
           </div>
 
           {/* Right: form card */}
-          <div className="rounded-3xl p-8" style={glassTile}>
+          <div className="rounded-[8px] p-8" style={glassTile}>
             <ContactForm />
           </div>
         </div>

@@ -188,7 +188,7 @@ export default function ContactForm() {
                 key={value}
                 type="button"
                 onClick={() => setValue("segment", value, { shouldValidate: true })}
-                className="p-4 rounded-2xl text-left text-sm font-medium transition duration-150 cursor-pointer border-2"
+                className="p-4 rounded-[8px] text-left text-sm font-medium transition duration-150 cursor-pointer border-2"
                 style={{
                   borderColor: selectedSegment === value ? "var(--sky-500)" : "var(--ink-200)",
                   background: selectedSegment === value ? "var(--sky-50)" : "rgba(255,255,255,0.5)",

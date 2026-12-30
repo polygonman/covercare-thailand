@@ -50,7 +50,7 @@ export default function GuidePage() {
                 </ul>
               </div>
 
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+              <div className="bg-white rounded-[8px] shadow-sm border border-gray-100 p-8">
                 <h2 className="text-xl font-semibold text-gray-900 mb-1">Get the free guide</h2>
                 <p className="text-gray-500 text-sm mb-6">
                   Enter your name and email to download it instantly.

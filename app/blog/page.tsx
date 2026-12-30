@@ -66,7 +66,7 @@ export default function BlogPage() {
               ))}
             </div>
 
-            <div className="mt-12 bg-sky-50 rounded-2xl p-8 text-center">
+            <div className="mt-12 bg-sky-50 rounded-[8px] p-8 text-center">
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Have a specific question?</h3>
               <p className="text-gray-600 mb-4">
                 Don&apos;t rely on generic articles — get personalised advice for your situation.

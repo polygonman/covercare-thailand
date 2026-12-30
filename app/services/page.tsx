@@ -51,8 +51,8 @@ export default function ServicesPage() {
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
               {benefits.map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="rounded-3xl p-7 flex flex-col gap-4" style={{ background: "var(--glass-bg)", backdropFilter: "var(--blur-md)", WebkitBackdropFilter: "var(--blur-md)", border: "1px solid var(--glass-border)", boxShadow: "var(--glass-shadow)" }}>
-                  <div className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0" style={{ background: "var(--sky-50)", border: "1px solid var(--sky-100)", color: "var(--sky-700)" }}>
+                <div key={title} className="rounded-[8px] p-7 flex flex-col gap-4" style={{ background: "var(--glass-bg)", backdropFilter: "var(--blur-md)", WebkitBackdropFilter: "var(--blur-md)", border: "1px solid var(--glass-border)", boxShadow: "var(--glass-shadow)" }}>
+                  <div className="w-12 h-12 rounded-[8px] flex items-center justify-center flex-shrink-0" style={{ background: "var(--sky-50)", border: "1px solid var(--sky-100)", color: "var(--sky-700)" }}>
                     <Icon size={22} />
                   </div>
                   <h3 className="font-semibold text-navy-900 text-lg">{title}</h3>
@@ -66,7 +66,7 @@ export default function ServicesPage() {
         {/* Promise strip (dark, light text) */}
         <section className="py-12">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-            <div className="rounded-3xl p-8 md:p-10" style={{ background: "var(--color-board)", border: "1px solid rgba(255,255,255,0.08)" }}>
+            <div className="rounded-[8px] p-8 md:p-10" style={{ background: "var(--color-board)", border: "1px solid rgba(255,255,255,0.08)" }}>
               <h2 className="text-2xl md:text-3xl font-semibold mb-6 text-center" style={{ color: "#fff", letterSpacing: "-0.02em" }}>
                 What you can count on
               </h2>
@@ -87,8 +87,8 @@ export default function ServicesPage() {
         {/* Company consulting (B2B) */}
         <section className="py-12">
           <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
-            <div className="rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-center gap-8" style={{ background: "var(--glass-bg)", border: "1px solid var(--glass-border)", boxShadow: "var(--glass-shadow)" }}>
-              <div className="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0" style={{ background: "var(--navy-100)", color: "var(--navy-700)" }}>
+            <div className="rounded-[8px] p-8 md:p-10 flex flex-col md:flex-row items-center gap-8" style={{ background: "var(--glass-bg)", border: "1px solid var(--glass-border)", boxShadow: "var(--glass-shadow)" }}>
+              <div className="w-16 h-16 rounded-[8px] flex items-center justify-center flex-shrink-0" style={{ background: "var(--navy-100)", color: "var(--navy-700)" }}>
                 <Building2 size={30} />
               </div>
               <div className="flex-1">

@@ -62,8 +62,8 @@ export default function PartnersPage() {
             <h2 className="text-center text-2xl md:text-3xl font-semibold mb-8" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>Great partners include</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {who.map(({ icon: Icon, label }) => (
-                <div key={label} className="rounded-2xl p-6 flex flex-col items-center text-center gap-3" style={{ background: "var(--glass-bg)", border: "1px solid var(--glass-border)", boxShadow: "var(--glass-shadow)" }}>
-                  <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: "var(--sky-50)", border: "1px solid var(--sky-100)", color: "var(--sky-700)" }}><Icon size={22} /></div>
+                <div key={label} className="rounded-[8px] p-6 flex flex-col items-center text-center gap-3" style={{ background: "var(--glass-bg)", border: "1px solid var(--glass-border)", boxShadow: "var(--glass-shadow)" }}>
+                  <div className="w-12 h-12 rounded-[8px] flex items-center justify-center" style={{ background: "var(--sky-50)", border: "1px solid var(--sky-100)", color: "var(--sky-700)" }}><Icon size={22} /></div>
                   <span className="text-sm font-semibold text-navy-800">{label}</span>
                 </div>
               ))}
@@ -77,8 +77,8 @@ export default function PartnersPage() {
           <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
             <div className="grid md:grid-cols-3 gap-6">
               {why.map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="rounded-3xl p-7 flex flex-col gap-4" style={{ background: "var(--glass-bg)", border: "1px solid var(--glass-border)", boxShadow: "var(--glass-shadow)" }}>
-                  <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: "var(--navy-100)", color: "var(--navy-700)" }}><Icon size={22} /></div>
+                <div key={title} className="rounded-[8px] p-7 flex flex-col gap-4" style={{ background: "var(--glass-bg)", border: "1px solid var(--glass-border)", boxShadow: "var(--glass-shadow)" }}>
+                  <div className="w-12 h-12 rounded-[8px] flex items-center justify-center" style={{ background: "var(--navy-100)", color: "var(--navy-700)" }}><Icon size={22} /></div>
                   <h3 className="font-semibold text-navy-900 text-lg">{title}</h3>
                   <p className="text-sm leading-relaxed" style={{ color: "var(--ink-600)" }}>{desc}</p>
                 </div>
@@ -90,7 +90,7 @@ export default function PartnersPage() {
         {/* How it works + CTA */}
         <section className="py-12">
           <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
-            <div className="rounded-3xl p-8 md:p-10" style={{ background: "var(--color-board)", border: "1px solid rgba(255,255,255,0.08)" }}>
+            <div className="rounded-[8px] p-8 md:p-10" style={{ background: "var(--color-board)", border: "1px solid rgba(255,255,255,0.08)" }}>
               <h2 className="text-2xl md:text-3xl font-semibold mb-6 text-center" style={{ color: "#fff", letterSpacing: "-0.02em" }}>How it works</h2>
               <div className="grid sm:grid-cols-3 gap-5 mb-8">
                 {[

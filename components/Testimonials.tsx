@@ -50,7 +50,7 @@ export default function Testimonials() {
           {testimonials.map(({ name, role, initials, avatarStyle, quote }) => (
             <div
               key={name}
-              className="rounded-3xl p-7 flex flex-col gap-5 transition duration-200 hover:-translate-y-1"
+              className="rounded-[8px] p-7 flex flex-col gap-5 transition duration-200 hover:-translate-y-1"
               style={{
                 background: "var(--glass-bg)",
                 backdropFilter: "var(--blur-md)",
