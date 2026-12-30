@@ -17,8 +17,8 @@ export default function VisaInsurancePage() {
       <Navbar />
       <main className="pt-28 pb-16" style={{ background: "var(--ink-50)" }}>
         <div className="max-w-[900px] mx-auto px-4 sm:px-6">
-          <span className="eyebrow" style={{ color: "var(--sky-700)" }}>/ Visa insurance check</span>
-          <h1 className="text-4xl md:text-5xl font-black mt-3 mb-4" style={{ color: "var(--navy-950)", letterSpacing: "-0.035em", lineHeight: 1.05 }}>
+          <span className="eyebrow" style={{ color: "var(--sky-700)" }}>Visa insurance check</span>
+          <h1 className="text-4xl md:text-5xl font-bold mt-3 mb-4" style={{ color: "var(--navy-950)", letterSpacing: "-0.035em", lineHeight: 1.05 }}>
             Which insurance does your visa need?
           </h1>
           <p className="text-lg mb-3" style={{ color: "var(--ink-700)" }}>

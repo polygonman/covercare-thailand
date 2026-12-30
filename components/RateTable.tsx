@@ -15,8 +15,8 @@ export default function RateTable({ engineId }: { engineId: string }) {
         <thead>
           <tr style={{ background: "var(--navy-50, rgba(0,30,77,0.04))" }}>
             <th className="text-left font-semibold text-navy-800 px-5 py-3">Age</th>
-            <th className="text-right font-semibold text-navy-800 px-5 py-3">Male · all-in / yr</th>
-            <th className="text-right font-semibold text-navy-800 px-5 py-3">Female · all-in / yr</th>
+            <th className="text-right font-semibold text-navy-800 px-5 py-3">Male, all-in a year</th>
+            <th className="text-right font-semibold text-navy-800 px-5 py-3">Female, all-in a year</th>
           </tr>
         </thead>
         <tbody>

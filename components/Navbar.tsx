@@ -70,11 +70,11 @@ export default function Navbar() {
           </Link>
           <Link
             href="/#contact"
-            className="text-sm font-semibold text-white px-4 py-2 rounded-full flex items-center gap-1.5 transition-all duration-150 hover:opacity-90"
+            className="text-sm font-semibold text-white px-4 py-2 rounded-full flex items-center gap-1.5 transition-[color,background-color,border-color,box-shadow,opacity] duration-150 hover:opacity-90"
             style={{ background: "var(--sky-500)", boxShadow: "var(--glow-sky-soft)" }}
           >
             Get a quote
-            <ArrowRight size={12} strokeWidth={2.5} />
+            <ArrowRight size={12} strokeWidth={2} />
           </Link>
         </div>
 

@@ -272,7 +272,7 @@ function PremierCard({ h }: { h: Hospital }) {
   )
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition-all p-5">
+    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition-[color,background-color,border-color,box-shadow,opacity] p-5">
       {/* Badges */}
       <div className="flex items-center gap-2 flex-wrap mb-3">
         <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-navy-700 border border-sky-100">
@@ -464,7 +464,7 @@ export default async function ProvincePage({
             </Link>
             <div className="flex items-center gap-2 mb-3">
               <MapPin className="w-5 h-5 text-sky-300" />
-              <span className="text-navy-300 text-sm font-medium uppercase tracking-wider">Thailand</span>
+              <span className="text-navy-300 text-sm font-medium">Thailand</span>
             </div>
             <h1 className="text-4xl md:text-5xl font-bold mb-4" style={{ color: "#fff" }}>
               {guide?.search?.heading ?? `Hospitals in ${province}`}
@@ -597,7 +597,7 @@ export default async function ProvincePage({
                   <Link
                     key={p.slug}
                     href={`/hospitals/${p.slug}`}
-                    className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition-all p-4"
+                    className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition-[color,background-color,border-color,box-shadow,opacity] p-4"
                   >
                     <div className="font-semibold text-slate-900">{p.name}</div>
                     <div className="text-sm text-slate-500">

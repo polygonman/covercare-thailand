@@ -21,8 +21,8 @@ export default function HowItWorks() {
     <section className="py-20 relative">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <header className="text-center mb-14">
-          <span className="eyebrow">/ How it works</span>
-          <h2 className="text-3xl md:text-4xl font-black mt-3 mb-4" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>
+          <span className="eyebrow">How it works</span>
+          <h2 className="text-3xl md:text-4xl font-bold mt-3 mb-4" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>
             Three steps. <span className="gradient-text">One advisor.</span>
           </h2>
           <p className="text-lg" style={{ color: "var(--ink-600)" }}>Simple process, personal service.</p>
@@ -32,7 +32,7 @@ export default function HowItWorks() {
           {steps.map((s) => (
             <div
               key={s.n}
-              className="rounded-3xl p-7 flex flex-col gap-4 transition-all duration-200 hover:-translate-y-1"
+              className="rounded-3xl p-7 flex flex-col gap-4 transition-[color,background-color,border-color,box-shadow,opacity] duration-200"
               style={{
                 background: "var(--glass-bg)",
                 backdropFilter: "var(--blur-md)",
@@ -44,19 +44,13 @@ export default function HowItWorks() {
               <div className="flex items-start justify-between">
                 <div className="flex flex-col gap-0.5">
                   <span
-                    className="text-4xl font-black"
+                    className="text-4xl font-bold"
                     style={{ fontFamily: "var(--font-geist-mono)", color: "var(--navy-700)", letterSpacing: "-0.04em" }}
                   >
                     {s.n}
                   </span>
                   <span className="eyebrow">Step {s.n}</span>
                 </div>
-                <span
-                  className="text-xs font-medium px-2.5 py-1 rounded-full"
-                  style={{ background: "var(--sky-50)", color: "var(--sky-700)", border: "1px solid var(--sky-100)" }}
-                >
-                  ~ {s.est}
-                </span>
               </div>
               <h3 className="font-bold text-navy-900 text-lg">{s.title}</h3>
               <p className="text-sm leading-relaxed" style={{ color: "var(--ink-600)" }}>{s.desc}</p>

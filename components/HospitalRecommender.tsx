@@ -140,7 +140,7 @@ function ResultCard({
   const rankColors = ["bg-amber-400", "bg-slate-300", "bg-orange-300"]
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition-all p-5">
+    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition-[color,background-color,border-color,box-shadow,opacity] p-5">
       {/* Rank + badges */}
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex items-center gap-2 flex-wrap">
@@ -368,7 +368,7 @@ export default function HospitalRecommender() {
               <button
                 key={id}
                 onClick={() => setSelectedNeed(id)}
-                className={`flex flex-col items-center gap-2 p-3 rounded-xl border text-xs font-medium transition-all ${
+                className={`flex flex-col items-center gap-2 p-3 rounded-xl border text-xs font-medium transition-[color,background-color,border-color,box-shadow,opacity] ${
                   selectedNeed === id
                     ? "border-sky-600 bg-sky-50 text-navy-700 shadow-sm"
                     : "border-slate-200 text-slate-600 hover:border-sky-200 hover:bg-sky-50/50"

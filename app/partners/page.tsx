@@ -36,18 +36,18 @@ export default function PartnersPage() {
         {/* Hero */}
         <section className="relative pt-36 pb-14 overflow-hidden">
           <div className="relative z-10 max-w-[1100px] mx-auto px-4 sm:px-6 text-center">
-            <span className="inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-full mb-5 uppercase tracking-widest" style={{ background: "var(--navy-100)", color: "var(--navy-700)", border: "1px solid var(--navy-200)" }}>
+            <span className="inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-full mb-5" style={{ background: "var(--navy-100)", color: "var(--navy-700)", border: "1px solid var(--navy-200)" }}>
               <Handshake size={12} /> Partner programme
             </span>
-            <h1 className="text-4xl md:text-5xl font-black mb-5 leading-[1.05]" style={{ color: "var(--navy-950)", letterSpacing: "-0.04em" }}>
+            <h1 className="text-4xl md:text-5xl font-bold mb-5 leading-[1.05]" style={{ color: "var(--navy-950)", letterSpacing: "-0.04em" }}>
               Your clients need health cover.<br /><span className="gradient-text">Let&apos;s earn together.</span>
             </h1>
             <p className="text-lg leading-relaxed max-w-2xl mx-auto" style={{ color: "var(--ink-600)" }}>
               If you serve foreigners in Thailand — visas, bookkeeping, relocation, anything — your clients all face the same question: &ldquo;what about health insurance?&rdquo; Partner with us, send them our way, and earn while we take great care of them.
             </p>
             <div className="flex flex-wrap gap-3 justify-center mt-7">
-              <WhatsAppLink source="partners_hero" href={wa("Hi! I run a business serving foreigners in Thailand and I'd like to explore partnering with you.")} className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90" style={{ background: "linear-gradient(160deg,#2EDF74,#25D366)" }}>
-                <MessageCircle size={16} strokeWidth={2.5} /> Talk on WhatsApp
+              <WhatsAppLink source="partners_hero" href={wa("Hi! I run a business serving foreigners in Thailand and I'd like to explore partnering with you.")} className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90" style={{ background: "var(--whatsapp)" }}>
+                <MessageCircle size={16} strokeWidth={2} /> Talk on WhatsApp
               </WhatsAppLink>
               <Link href="/#contact" className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-navy-800" style={{ background: "var(--glass-bg)", border: "1px solid var(--glass-border)" }}>
                 Send an enquiry
@@ -59,7 +59,7 @@ export default function PartnersPage() {
         {/* Who */}
         <section className="py-10">
           <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
-            <h2 className="text-center text-2xl md:text-3xl font-black mb-8" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>Great partners include</h2>
+            <h2 className="text-center text-2xl md:text-3xl font-bold mb-8" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>Great partners include</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {who.map(({ icon: Icon, label }) => (
                 <div key={label} className="rounded-2xl p-6 flex flex-col items-center text-center gap-3" style={{ background: "var(--glass-bg)", border: "1px solid var(--glass-border)", boxShadow: "var(--glass-shadow)" }}>
@@ -91,7 +91,7 @@ export default function PartnersPage() {
         <section className="py-12">
           <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
             <div className="rounded-3xl p-8 md:p-10" style={{ background: "linear-gradient(135deg, var(--navy-800), var(--navy-950))", border: "1px solid rgba(255,255,255,0.08)" }}>
-              <h2 className="text-2xl md:text-3xl font-black mb-6 text-center" style={{ color: "#fff", letterSpacing: "-0.02em" }}>How it works</h2>
+              <h2 className="text-2xl md:text-3xl font-bold mb-6 text-center" style={{ color: "#fff", letterSpacing: "-0.02em" }}>How it works</h2>
               <div className="grid sm:grid-cols-3 gap-5 mb-8">
                 {[
                   { n: "1", t: "We agree the terms", d: "A quick chat on how referrals and rewards work for your business." },
@@ -111,8 +111,8 @@ export default function PartnersPage() {
                     <span key={t} className="flex items-center gap-1.5"><Check size={14} style={{ color: "var(--sky-300)" }} /> {t}</span>
                   ))}
                 </div>
-                <WhatsAppLink source="partners_footer" href={wa("Hi! I'd like to become a referral partner. Here's what my business does:")} className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90" style={{ background: "linear-gradient(160deg,#2EDF74,#25D366)" }}>
-                  <MessageCircle size={16} strokeWidth={2.5} /> Become a partner
+                <WhatsAppLink source="partners_footer" href={wa("Hi! I'd like to become a referral partner. Here's what my business does:")} className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90" style={{ background: "var(--whatsapp)" }}>
+                  <MessageCircle size={16} strokeWidth={2} /> Become a partner
                 </WhatsAppLink>
               </div>
             </div>

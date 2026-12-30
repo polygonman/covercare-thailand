@@ -64,11 +64,11 @@ export default function QuickRate({ compact = false }: { compact?: boolean }) {
       <div className="flex items-center justify-between">
         <span className="flex items-center gap-2 text-sm font-semibold text-navy-800">
           <span className="w-6 h-6 rounded-full flex items-center justify-center" style={{ background: "var(--sky-100)", color: "var(--sky-600)" }}>
-            <ShieldCheck size={13} strokeWidth={2.5} />
+            <ShieldCheck size={13} strokeWidth={2} />
           </span>
           Build your plan
         </span>
-        <span className="flex items-center gap-1.5 text-xs font-medium text-ink-500"><span className="dot-live" /> Annual price</span>
+        <span className="text-xs font-medium text-ink-500">Annual price</span>
       </div>
 
       {/* Product toggle */}
@@ -79,14 +79,14 @@ export default function QuickRate({ compact = false }: { compact?: boolean }) {
 
       {product === "mdc" && (
         <Link href="/plans/my-double-care-15m" className="flex items-start gap-2 rounded-xl px-3 py-2 text-xs font-semibold no-underline" role="note" style={{ background: "#FFF1E6", border: "1px solid #F59E0B", color: "#9A3412", lineHeight: 1.45 }}>
-          <CalendarClock size={14} strokeWidth={2.5} className="shrink-0 mt-px" aria-hidden />
+          <CalendarClock size={14} strokeWidth={2} className="shrink-0 mt-px" aria-hidden />
           <span>Double Care is open to new applicants until April 2027. Starting early is still wise, as health can change.</span>
         </Link>
       )}
 
       {/* Tier pills */}
       <div className="flex flex-col gap-2">
-        <span className="eyebrow">Coverage / year</span>
+        <span className="eyebrow">Coverage a year</span>
         <div className="flex flex-wrap gap-1.5">
           {tiers.map((t) => (
             <button key={t.id} onClick={() => setPlanId(t.id)} className="text-xs px-3 py-1.5 rounded-full font-medium border-0 cursor-pointer" style={pill(activePlan.id === t.id)}>
@@ -119,13 +119,13 @@ export default function QuickRate({ compact = false }: { compact?: boolean }) {
         <button onClick={() => setOpd(!opd)} className="flex items-center justify-between p-3 rounded-2xl border-0 cursor-pointer text-left" style={{ background: opd ? "var(--sky-50)" : "var(--ink-100)" }}>
           <div className="flex items-center gap-2.5">
             <span className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: opd ? "var(--sky-500)" : "#fff", color: opd ? "#fff" : "var(--ink-500)" }}>
-              <Check size={15} strokeWidth={3} />
+              <Check size={15} strokeWidth={2} />
             </span>
             <div>
               <div className="text-sm font-semibold text-navy-800">Add OPD (out-patient)</div>
               <div className="text-xs text-ink-500">
                 {activePlan.product === "mdc" ? "Choose your per-visit limit" : "As-charged out-patient cover"}
-                {opd ? ` · ${thb(opdPrem)}/yr` : ""}
+                {opd ? `, ${thb(opdPrem)} a year` : ""}
               </div>
             </div>
           </div>
@@ -159,9 +159,9 @@ export default function QuickRate({ compact = false }: { compact?: boolean }) {
 
       {/* Total */}
       <div className="rounded-2xl p-4 flex flex-col gap-1" style={{ background: "rgba(0,30,77,0.04)", border: "1px solid var(--glass-border)" }}>
-        <span className="eyebrow" style={{ color: "var(--ink-400)", fontSize: 10 }}>EST. ANNUAL TOTAL · {activePlan.network}</span>
+        <span className="eyebrow" style={{ color: "var(--ink-400)", fontSize: 10 }}>Estimated total a year, {activePlan.network}</span>
         <div className="flex items-end gap-2">
-          <span className="text-3xl font-black text-navy-800" style={{ fontFamily: "var(--font-jakarta)", letterSpacing: "-0.03em" }}>{thb(total)}</span>
+          <span className="text-3xl font-bold text-navy-800" style={{ fontFamily: "var(--font-jakarta)", letterSpacing: "-0.03em" }}>{thb(total)}</span>
           <span className="text-sm text-ink-500 mb-1">/ year</span>
         </div>
         <span className="text-xs text-ink-500">
@@ -171,12 +171,12 @@ export default function QuickRate({ compact = false }: { compact?: boolean }) {
 
       {/* CTAs */}
       <div className="flex flex-col gap-2">
-        <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 w-full py-3 rounded-full text-sm font-semibold text-white transition-all hover:opacity-90" style={{ background: "linear-gradient(160deg, #2EDF74, #25D366)" }}>
-          <MessageCircle size={15} strokeWidth={2.5} /> Send my plan &amp; get a real quote
+        <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 w-full py-3 rounded-full text-sm font-semibold text-white transition-[color,background-color,border-color,box-shadow,opacity] hover:opacity-90" style={{ background: "var(--whatsapp)" }}>
+          <MessageCircle size={15} strokeWidth={2} /> Send my plan &amp; get a real quote
         </a>
         {!compact && (
-          <Link href="/#contact" className="flex items-center justify-center gap-2 w-full py-2.5 rounded-full text-sm font-semibold text-navy-800 transition-all hover:opacity-90" style={{ background: "var(--ink-100)" }}>
-            Or request a callback <ArrowRight size={14} strokeWidth={2.5} />
+          <Link href="/#contact" className="flex items-center justify-center gap-2 w-full py-2.5 rounded-full text-sm font-semibold text-navy-800 transition-[color,background-color,border-color,box-shadow,opacity] hover:opacity-90" style={{ background: "var(--ink-100)" }}>
+            Or request a callback <ArrowRight size={14} strokeWidth={2} />
           </Link>
         )}
       </div>

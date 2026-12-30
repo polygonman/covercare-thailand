@@ -37,7 +37,7 @@ export default function AboutPage() {
         <section className="py-16 bg-gradient-to-br from-sky-50 to-white">
           <div className="max-w-5xl mx-auto px-4">
             <div className="text-center mb-12">
-              <span className="inline-flex items-center gap-1.5 bg-sky-50 border border-sky-100 text-navy-700 text-xs font-semibold px-3 py-1 rounded-full mb-4 uppercase tracking-widest">
+              <span className="inline-flex items-center gap-1.5 bg-sky-50 border border-sky-100 text-navy-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">
                 Meet the team
               </span>
               <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
@@ -55,11 +55,11 @@ export default function AboutPage() {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={ADVISOR_PHOTO} alt="Tonkla, Allianz Ayudhya advisor" className="w-full h-full object-cover" />
                 ) : (
-                  <span className="text-white font-black text-5xl" style={{ fontFamily: "var(--font-jakarta)" }}>T</span>
+                  <span className="text-white font-bold text-5xl" style={{ fontFamily: "var(--font-jakarta)" }}>T</span>
                 )}
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-sky-600">Founder · Allianz Ayudhya advisor</p>
+                <p className="text-xs font-semibold text-sky-600">Founder, Allianz Ayudhya advisor</p>
                 <h2 className="text-3xl font-bold text-gray-900 mt-1 mb-3">Tonkla</h2>
                 <p className="text-gray-600 leading-relaxed mb-5">
                   Spent years working inside startup teams alongside expats, nomads, and tech employees in Thailand. Saw firsthand what foreigners actually need when the hospital bill arrives — and built CoverCare for them.
@@ -74,7 +74,7 @@ export default function AboutPage() {
                 </ul>
                 <p className="text-xs text-gray-500 mb-5">You can check an agent licence number with the Office of Insurance Commission (OIC).</p>
                 <div className="flex flex-wrap gap-2">
-                  <WhatsAppLink source="about_card" href={`https://wa.me/66611965363?text=${encodeURIComponent("Hi Tonkla! I have a question about health insurance in Thailand.")}`} className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white" style={{ background: "linear-gradient(160deg,#2EDF74,#25D366)" }}>
+                  <WhatsAppLink source="about_card" href={`https://wa.me/66611965363?text=${encodeURIComponent("Hi Tonkla! I have a question about health insurance in Thailand.")}`} className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white" style={{ background: "var(--whatsapp)" }}>
                     <MessageCircle size={15} /> WhatsApp
                   </WhatsAppLink>
                   <LineLink source="about_card" href="https://line.me/ti/p/~@covercareTH" className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white" style={{ background: "#06C755" }}>

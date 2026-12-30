@@ -9,7 +9,7 @@ export default function FloatingCTA() {
       source="floating_cta"
       href={`https://wa.me/66611965363?text=${encodeURIComponent("Hi! I found your website and I'm interested in health insurance in Thailand.")}`}
       aria-label="Chat with our team"
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-3 rounded-full transition-all duration-200 hover:scale-105 cursor-pointer"
+      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-3 rounded-full transition-[color,background-color,border-color,box-shadow,opacity] duration-200 cursor-pointer"
       style={{
         background: "var(--glass-bg-strong)",
         backdropFilter: "var(--blur-md)",
@@ -21,9 +21,9 @@ export default function FloatingCTA() {
     >
       <span
         className="flex items-center justify-center w-7 h-7 rounded-full flex-shrink-0"
-        style={{ background: "linear-gradient(160deg, #2EDF74, var(--whatsapp))", color: "#fff" }}
+        style={{ background: "var(--whatsapp)", color: "#fff" }}
       >
-        <MessageCircle size={15} strokeWidth={2.5} />
+        <MessageCircle size={15} strokeWidth={2} />
       </span>
       <span className="text-sm font-semibold hidden sm:inline text-navy-800">Chat with our team</span>
     </WhatsAppLink>

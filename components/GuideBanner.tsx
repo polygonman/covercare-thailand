@@ -26,10 +26,10 @@ export default function GuideBanner() {
             <BookOpen size={22} />
           </div>
           <div>
-            <p className="text-xs font-semibold mb-1.5 uppercase tracking-wider" style={{ color: "var(--sky-300)" }}>
+            <p className="text-xs font-semibold mb-1.5" style={{ color: "var(--sky-300)" }}>
               Free Resource
             </p>
-            <h2 className="text-2xl font-black mb-2" style={{ color: "#fff", letterSpacing: "-0.02em" }}>
+            <h2 className="text-2xl font-bold mb-2" style={{ color: "#fff", letterSpacing: "-0.02em" }}>
               The Expat&apos;s Complete Guide to Health Insurance in Thailand
             </h2>
             <p className="text-sm leading-relaxed max-w-lg" style={{ color: "var(--navy-200)" }}>
@@ -40,12 +40,12 @@ export default function GuideBanner() {
         <div className="shrink-0">
           <Link
             href="/guide"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-all duration-150 hover:opacity-90 whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-[color,background-color,border-color,box-shadow,opacity] duration-150 hover:opacity-90 whitespace-nowrap"
             style={{ background: "var(--sky-500)", color: "#fff", boxShadow: "var(--glow-sky-soft)" }}
           >
             <BookOpen size={15} />
             Download Free Guide
-            <ArrowRight size={14} strokeWidth={2.5} />
+            <ArrowRight size={14} strokeWidth={2} />
           </Link>
         </div>
       </div>

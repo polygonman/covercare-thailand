@@ -37,8 +37,8 @@ export default function ServicesPage() {
         {/* Hero */}
         <section className="relative pt-36 pb-16 overflow-hidden">
           <div className="relative z-10 max-w-[1100px] mx-auto px-4 sm:px-6 text-center">
-            <span className="eyebrow" style={{ color: "var(--sky-600)" }}>/ What you get as our client</span>
-            <h1 className="text-4xl md:text-5xl font-black mt-3 mb-5 leading-[1.05]" style={{ color: "var(--navy-950)", letterSpacing: "-0.04em" }}>
+            <span className="eyebrow" style={{ color: "var(--sky-600)" }}>What you get as our client</span>
+            <h1 className="text-4xl md:text-5xl font-bold mt-3 mb-5 leading-[1.05]" style={{ color: "var(--navy-950)", letterSpacing: "-0.04em" }}>
               The policy is the start.<br /><span className="gradient-text">The service is the difference.</span>
             </h1>
             <p className="text-lg leading-relaxed max-w-2xl mx-auto" style={{ color: "var(--ink-600)" }}>
@@ -68,7 +68,7 @@ export default function ServicesPage() {
         <section className="py-12">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
             <div className="rounded-3xl p-8 md:p-10" style={{ background: "linear-gradient(135deg, var(--navy-800), var(--navy-950))", border: "1px solid rgba(255,255,255,0.08)" }}>
-              <h2 className="text-2xl md:text-3xl font-black mb-6 text-center" style={{ color: "#fff", letterSpacing: "-0.02em" }}>
+              <h2 className="text-2xl md:text-3xl font-bold mb-6 text-center" style={{ color: "#fff", letterSpacing: "-0.02em" }}>
                 What you can count on
               </h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -93,12 +93,12 @@ export default function ServicesPage() {
                 <Building2 size={30} />
               </div>
               <div className="flex-1">
-                <span className="eyebrow" style={{ color: "var(--sky-600)" }}>/ For companies</span>
-                <h2 className="text-2xl md:text-3xl font-black mt-2 mb-2" style={{ color: "var(--navy-950)", letterSpacing: "-0.02em" }}>Company insurance planning &amp; consulting</h2>
+                <span className="eyebrow" style={{ color: "var(--sky-600)" }}>For companies</span>
+                <h2 className="text-2xl md:text-3xl font-bold mt-2 mb-2" style={{ color: "var(--navy-950)", letterSpacing: "-0.02em" }}>Company insurance planning &amp; consulting</h2>
                 <p className="text-base" style={{ color: "var(--ink-600)" }}>Running a business in Thailand? Ask about health and life cover for you and your staff. I&apos;ll tell you honestly what Allianz Ayudhya can offer for a business your size.</p>
               </div>
-              <WhatsAppLink source="services_company" href={`https://wa.me/66611965363?text=${encodeURIComponent("Hi! I'd like to discuss company insurance planning for my business.")}`} className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white whitespace-nowrap flex-shrink-0 transition-opacity hover:opacity-90" style={{ background: "linear-gradient(160deg,#2EDF74,#25D366)" }}>
-                <MessageCircle size={16} strokeWidth={2.5} /> Talk to me directly
+              <WhatsAppLink source="services_company" href={`https://wa.me/66611965363?text=${encodeURIComponent("Hi! I'd like to discuss company insurance planning for my business.")}`} className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white whitespace-nowrap flex-shrink-0 transition-opacity hover:opacity-90" style={{ background: "var(--whatsapp)" }}>
+                <MessageCircle size={16} strokeWidth={2} /> Talk to me directly
               </WhatsAppLink>
             </div>
           </div>
@@ -107,18 +107,18 @@ export default function ServicesPage() {
         {/* CTA */}
         <section className="py-16">
           <div className="max-w-[900px] mx-auto px-4 sm:px-6 text-center">
-            <h2 className="text-3xl md:text-4xl font-black mb-4" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>
               Looking after foreigners in Thailand, <span className="gradient-text">end to end.</span>
             </h2>
             <p className="text-lg mb-8 max-w-xl mx-auto" style={{ color: "var(--ink-600)" }}>
               See the plans and real rates, or message us and we&apos;ll take it from there.
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
-              <Link href="/plans" className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-all hover:opacity-90" style={{ background: "var(--sky-500)", boxShadow: "var(--glow-sky-soft)" }}>
+              <Link href="/plans" className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-[color,background-color,border-color,box-shadow,opacity] hover:opacity-90" style={{ background: "var(--sky-500)", boxShadow: "var(--glow-sky-soft)" }}>
                 See plans &amp; rates
               </Link>
-              <WhatsAppLink source="services_cta" href={`https://wa.me/66611965363?text=${encodeURIComponent("Hi! I'd like to know more about your service and the right plan for me.")}`} className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-all hover:opacity-90" style={{ background: "linear-gradient(160deg, #2EDF74, #25D366)" }}>
-                <MessageCircle size={16} strokeWidth={2.5} /> Chat on WhatsApp
+              <WhatsAppLink source="services_cta" href={`https://wa.me/66611965363?text=${encodeURIComponent("Hi! I'd like to know more about your service and the right plan for me.")}`} className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-[color,background-color,border-color,box-shadow,opacity] hover:opacity-90" style={{ background: "var(--whatsapp)" }}>
+                <MessageCircle size={16} strokeWidth={2} /> Chat on WhatsApp
               </WhatsAppLink>
             </div>
           </div>

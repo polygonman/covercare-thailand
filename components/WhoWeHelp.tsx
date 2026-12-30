@@ -32,8 +32,8 @@ export default function WhoWeHelp() {
     <section id="segments" className="py-20 relative">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="text-center mb-14">
-          <span className="eyebrow">/ Who I help</span>
-          <h2 className="text-3xl md:text-4xl font-black mt-3 mb-4" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>
+          <span className="eyebrow">Who I help</span>
+          <h2 className="text-3xl md:text-4xl font-bold mt-3 mb-4" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>
             Whether you just landed<br className="hidden sm:block" /> or call Thailand home.
           </h2>
           <p className="text-lg max-w-xl mx-auto" style={{ color: "var(--ink-600)" }}>
@@ -44,7 +44,7 @@ export default function WhoWeHelp() {
           {segments.map(({ icon: Icon, title, desc, tags }) => (
             <div
               key={title}
-              className="rounded-3xl p-6 flex flex-col gap-4 transition-all duration-200 hover:-translate-y-1 cursor-default"
+              className="rounded-3xl p-6 flex flex-col gap-4 transition-[color,background-color,border-color,box-shadow,opacity] duration-200 cursor-default"
               style={{
                 background: "var(--glass-bg)",
                 backdropFilter: "var(--blur-md)",

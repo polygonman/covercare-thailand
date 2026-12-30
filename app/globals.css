@@ -136,9 +136,9 @@
   --shadow-lg: 0 24px 56px -16px rgba(0, 30, 77, 0.22), 0 4px 8px rgba(0, 30, 77, 0.06);
 
   /* ── Glow ── */
-  --glow-sky:      0 0 0 6px rgba(0, 164, 228, 0.18), 0 8px 24px -4px rgba(0, 164, 228, 0.45);
-  --glow-sky-soft: 0 6px 24px -6px rgba(0, 164, 228, 0.45);
-  --glow-navy:     0 12px 32px -8px rgba(0, 55, 129, 0.4);
+  --glow-sky: 0 0 0 3px rgba(0, 120, 184, 0.25);
+  --glow-sky-soft: 0 2px 6px rgba(0, 30, 77, 0.10), 0 1px 2px rgba(0, 30, 77, 0.06);
+  --glow-navy: 0 2px 6px rgba(0, 30, 77, 0.12);
 
   /* ── Hairlines ── */
   --hairline:        rgba(0, 30, 77, 0.10);
@@ -164,11 +164,18 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-jakarta, var(--font-inter, system-ui, sans-serif));
   color: var(--navy-950);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+:focus-visible { outline: 2px solid var(--sky-600); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
 /* ────────────────── Glass card ────────────────── */
@@ -192,6 +199,7 @@ html {
 /* ────────────────── Orbs (abstract backdrop) ────────────────── */
 
 .orbs {
+  display: none; /* unslop: no blurred blobs behind content */
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -229,19 +237,15 @@ html {
 /* ────────────────── Typography helpers ────────────────── */
 
 .gradient-text {
-  background: linear-gradient(120deg, var(--navy-700) 0%, var(--sky-500) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  /* unslop: solid colour instead of gradient text */
+  color: var(--navy-600);
 }
 
 .eyebrow {
-  font-family: var(--font-geist-mono, ui-monospace, monospace);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  /* unslop: a quiet sentence-case label, not tracked mono capitals */
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--ink-500);
 }
 
@@ -251,7 +255,6 @@ html {
   height: 7px;
   border-radius: 999px;
   background: var(--success);
-  box-shadow: 0 0 0 4px rgba(0, 176, 122, 0.18);
   flex-shrink: 0;
 }
 

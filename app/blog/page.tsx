@@ -45,7 +45,7 @@ export default function BlogPage() {
               {articles.map(({ slug, title, excerpt, date, readTime, tag }) => (
                 <article
                   key={slug}
-                  className="border border-gray-200 rounded-xl p-6 hover:border-sky-300 hover:shadow-sm transition-all"
+                  className="border border-gray-200 rounded-xl p-6 hover:border-sky-300 hover:shadow-sm transition-[color,background-color,border-color,box-shadow,opacity]"
                 >
                   <div className="flex items-center gap-3 mb-3">
                     <span className={`text-xs font-semibold px-2 py-1 rounded-full ${TAG_COLORS[tag]}`}>

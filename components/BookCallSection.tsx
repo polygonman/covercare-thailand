@@ -29,7 +29,7 @@ export default function BookCallSection() {
               source="book_call"
               href={BOOK_CALL_WHATSAPP_HREF}
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90"
-              style={{ background: "linear-gradient(160deg, #2EDF74, #25D366)" }}
+              style={{ background: "var(--whatsapp)" }}
             >
               <MessageCircle size={16} />
               Book on WhatsApp
@@ -38,7 +38,7 @@ export default function BookCallSection() {
               source="book_call"
               href="https://line.me/ti/p/~@covercareTH"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90"
-              style={{ background: "linear-gradient(160deg, #1ED674, #06C755)" }}
+              style={{ background: "var(--line)" }}
             >
               <MessageCircle size={16} />
               Book on LINE

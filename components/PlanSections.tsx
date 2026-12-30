@@ -15,7 +15,7 @@ const wrap = "max-w-[1100px] mx-auto px-4 sm:px-6"
 const card: React.CSSProperties = { background: "#fff", border: "1px solid var(--ink-200)" }
 
 function H2({ children, id }: { children: React.ReactNode; id?: string }) {
-  return <h2 id={id} className="font-black mb-2" style={{ color: "var(--navy-950)", fontSize: "clamp(1.5rem,3.5vw,2.1rem)", letterSpacing: "-0.03em", lineHeight: 1.1 }}>{children}</h2>
+  return <h2 id={id} className="font-bold mb-2" style={{ color: "var(--navy-950)", fontSize: "clamp(1.5rem,3.5vw,2.1rem)", letterSpacing: "-0.03em", lineHeight: 1.1 }}>{children}</h2>
 }
 
 export function PlanAtAGlance({ p }: { p: PlanContent }) {
@@ -29,7 +29,7 @@ export function PlanAtAGlance({ p }: { p: PlanContent }) {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
             {stats.map((s) => (
               <div key={s.small} className="rounded-2xl p-4 md:p-5" style={{ background: "var(--sky-50)", border: "1px solid var(--sky-100)" }}>
-                <p className="font-black" style={{ color: "var(--navy-900)", fontSize: "clamp(1.6rem,4.5vw,2.4rem)", letterSpacing: "-0.03em", lineHeight: 1 }}>{s.big}</p>
+                <p className="font-bold" style={{ color: "var(--navy-900)", fontSize: "clamp(1.6rem,4.5vw,2.4rem)", letterSpacing: "-0.03em", lineHeight: 1 }}>{s.big}</p>
                 <p className="text-sm mt-2" style={{ color: "var(--ink-700)" }}>{s.small}</p>
               </div>
             ))}
@@ -48,7 +48,7 @@ export function PlanAtAGlance({ p }: { p: PlanContent }) {
             <p className="font-bold mb-3" style={{ color: "var(--navy-950)" }}>Want the exact figure?</p>
             <p className="text-sm mb-4" style={{ color: "var(--ink-700)" }}>Send us your age and any health conditions. We&apos;ll come back with the real premium and anything the company may exclude.</p>
             <div className="flex flex-wrap gap-2">
-              <WhatsAppLink source="plan_detail_price" href={wa(`Hi! I'd like an exact price for ${p.name}.`)} className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white" style={{ background: "linear-gradient(160deg,#2EDF74,#25D366)" }}><MessageCircle size={15} /> WhatsApp</WhatsAppLink>
+              <WhatsAppLink source="plan_detail_price" href={wa(`Hi! I'd like an exact price for ${p.name}.`)} className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white" style={{ background: "var(--whatsapp)" }}><MessageCircle size={15} /> WhatsApp</WhatsAppLink>
               <LineLink source="plan_detail_price" href="https://line.me/ti/p/~@covercareTH" className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white" style={{ background: "#06C755" }}>LINE</LineLink>
             </div>
           </div>

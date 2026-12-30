@@ -24,7 +24,7 @@ export default function LastChanceNotice({
       style={{ background: "#FFF1E6", border: "1.5px solid #F59E0B", color: "#7A3300", lineHeight: 1.5 }}
     >
       <div className="flex items-center gap-2 font-bold text-sm" style={{ color: "#9A3412" }}>
-        <CalendarClock size={16} strokeWidth={2.5} aria-hidden /> {title}
+        <CalendarClock size={16} strokeWidth={2} aria-hidden /> {title}
       </div>
       <p className="text-sm">{body}</p>
       <WhatsAppLink
@@ -33,7 +33,7 @@ export default function LastChanceNotice({
         className="self-start flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white transition-opacity hover:opacity-90"
         style={{ background: "#C2410C" }}
       >
-        <MessageCircle size={13} strokeWidth={2.5} /> Check my eligibility
+        <MessageCircle size={13} strokeWidth={2} /> Check my eligibility
       </WhatsAppLink>
     </div>
   )

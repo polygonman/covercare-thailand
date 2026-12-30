@@ -31,14 +31,8 @@ export default function Hero() {
         <div className="grid md:grid-cols-2 gap-x-14 gap-y-8 md:gap-y-0 items-center">
           {/* Left: copy */}
           <div className="md:col-start-1 md:row-start-1 md:self-end">
-            <div
-              className="inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-full mb-6 uppercase tracking-widest"
-              style={{ background: "var(--navy-100)", color: "var(--navy-700)", border: "1px solid var(--navy-200)" }}
-            >
-              <Award size={11} /> Allianz Ayudhya · Authorised
-            </div>
 
-            <h1 className="text-4xl md:text-5xl font-black mb-5 leading-[1.05]" style={{ color: "var(--navy-950)", letterSpacing: "-0.04em" }}>
+            <h1 className="text-4xl md:text-5xl font-bold mb-5 leading-[1.05]" style={{ color: "var(--navy-950)", letterSpacing: "-0.04em" }}>
               Health insurance for<br />
               <span className="gradient-text">foreigners in Thailand.</span>
             </h1>
@@ -57,15 +51,15 @@ export default function Hero() {
             <div className="flex flex-wrap gap-3 mb-10">
               <Link
                 href="/plans"
-                className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-all duration-150 hover:opacity-90"
+                className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-[color,background-color,border-color,box-shadow,opacity] duration-150 hover:opacity-90"
                 style={{ background: "var(--sky-500)", boxShadow: "var(--glow-sky-soft)" }}
               >
-                See plans &amp; rates <ArrowRight size={14} strokeWidth={2.5} />
+                See plans &amp; rates <ArrowRight size={14} strokeWidth={2} />
               </Link>
               <WhatsAppLink
                 source="hero"
                 href={`https://wa.me/66611965363?text=${encodeURIComponent("Hi! I'm interested in health insurance for foreigners in Thailand.")}`}
-                className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-all duration-150 text-navy-800"
+                className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-[color,background-color,border-color,box-shadow,opacity] duration-150 text-navy-800"
                 style={{
                   background: "var(--glass-bg)",
                   backdropFilter: "var(--blur-md)",
@@ -79,7 +73,7 @@ export default function Hero() {
               <LineLink
                 source="hero"
                 href="https://line.me/ti/p/~@covercareTH"
-                className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-all duration-150 text-navy-800"
+                className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-[color,background-color,border-color,box-shadow,opacity] duration-150 text-navy-800"
                 style={{
                   background: "var(--glass-bg)",
                   backdropFilter: "var(--blur-md)",
@@ -116,7 +110,6 @@ export default function Hero() {
                 border: "1px solid var(--glass-border)",
               }}
             >
-              {i === 0 && <span className="dot-live" />}
               {label}
             </span>
           ))}

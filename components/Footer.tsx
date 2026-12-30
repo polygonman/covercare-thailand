@@ -19,7 +19,7 @@ export default function Footer() {
 
           {/* Product */}
           <div>
-            <p className="text-xs font-semibold mb-4 uppercase tracking-wider" style={{ color: "var(--navy-200)" }}>Product</p>
+            <p className="text-xs font-semibold mb-4" style={{ color: "var(--navy-200)" }}>Product</p>
             <div className="flex flex-col gap-2.5 text-sm">
               <Link href="/services" className="hover:text-white transition-colors" style={{ color: "var(--navy-300)" }}>Services</Link>
               <Link href="/hospitals" className="hover:text-white transition-colors" style={{ color: "var(--navy-300)" }}>Hospital Network</Link>
@@ -30,7 +30,7 @@ export default function Footer() {
 
           {/* Resources */}
           <div>
-            <p className="text-xs font-semibold mb-4 uppercase tracking-wider" style={{ color: "var(--navy-200)" }}>Resources</p>
+            <p className="text-xs font-semibold mb-4" style={{ color: "var(--navy-200)" }}>Resources</p>
             <div className="flex flex-col gap-2.5 text-sm">
               <Link href="/blog" className="hover:text-white transition-colors" style={{ color: "var(--navy-300)" }}>Blog & Guides</Link>
               <Link href="/guide" className="hover:text-white transition-colors" style={{ color: "var(--navy-300)" }}>Free PDF Guide</Link>
@@ -42,7 +42,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="text-xs font-semibold mb-4 uppercase tracking-wider" style={{ color: "var(--navy-200)" }}>Contact</p>
+            <p className="text-xs font-semibold mb-4" style={{ color: "var(--navy-200)" }}>Contact</p>
             <div className="flex flex-col gap-2.5 text-sm">
               <WhatsAppLink
                 source="footer"
@@ -75,7 +75,7 @@ export default function Footer() {
           style={{ borderTop: "1px solid rgba(255,255,255,0.06)", color: "var(--ink-500)" }}
         >
           <p>© {new Date().getFullYear()} CoverCare Thailand. All rights reserved.</p>
-          <p style={{ color: "var(--navy-400)" }}>Allianz Ayudhya · Authorised advisor{credentialLine() ? ` · ${credentialLine()}` : ""}</p>
+          <p style={{ color: "var(--navy-400)" }}>Authorised Allianz Ayudhya advisor{credentialLine() ? `. ${credentialLine()}` : ""}</p>
         </div>
       </div>
     </footer>

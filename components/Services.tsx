@@ -53,8 +53,8 @@ export default function Services() {
 
       <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6">
         <header className="text-center mb-14">
-          <span className="eyebrow" style={{ color: "var(--sky-600)" }}>/ Why covercare</span>
-          <h2 className="text-3xl md:text-4xl font-black mt-3 mb-4" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>
+          <span className="eyebrow" style={{ color: "var(--sky-600)" }}>Why covercare</span>
+          <h2 className="text-3xl md:text-4xl font-bold mt-3 mb-4" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>
             The whole journey, <span className="gradient-text">in one tab.</span>
           </h2>
           <p className="text-lg max-w-xl mx-auto" style={{ color: "var(--ink-600)" }}>
@@ -65,16 +65,16 @@ export default function Services() {
         {/* Bento grid — desktop only */}
         <div className="hidden lg:grid gap-4" style={{ gridTemplateColumns: "1fr 1fr 1fr", gridAutoRows: "auto" }}>
           <div className="rounded-3xl p-7 flex flex-col gap-4 row-span-2" style={darkTile}>
-            <span className="eyebrow" style={{ color: "var(--navy-300)" }}>01 / Real prices</span>
-            <h3 className="text-2xl font-black leading-tight" style={{ color: "#fff", letterSpacing: "-0.025em" }}>
+            <span className="eyebrow" style={{ color: "var(--navy-300)" }}>Real prices</span>
+            <h3 className="text-2xl font-bold leading-tight" style={{ color: "#fff", letterSpacing: "-0.025em" }}>
               Know the cost before you talk to anyone.
             </h3>
             <p className="text-sm leading-relaxed" style={{ color: "var(--navy-300)" }}>
               Every price on this site is worked out from Allianz Ayudhya&apos;s current rates, including the small main contract each plan needs.
             </p>
             <div className="rounded-2xl p-4 mt-auto flex flex-col gap-2" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}>
-              <span className="eyebrow" style={{ color: "var(--navy-300)", fontSize: 10 }}>DOUBLE CARE ฿15M · AGE 35 · MALE</span>
-              <span className="text-3xl font-black" style={{ fontFamily: "var(--font-jakarta)", color: "var(--sky-300)" }}>{thb(SAMPLE_PRICE)}<span className="text-sm font-semibold" style={{ color: "var(--navy-300)" }}> a year, all-in</span></span>
+              <span className="eyebrow" style={{ color: "var(--navy-300)", fontSize: 10 }}>Double Care ฿15M, age 35, male</span>
+              <span className="text-3xl font-bold" style={{ fontFamily: "var(--font-jakarta)", color: "var(--sky-300)" }}>{thb(SAMPLE_PRICE)}<span className="text-sm font-semibold" style={{ color: "var(--navy-300)" }}> a year, all-in</span></span>
               <Link href="/plans" className="self-start flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold mt-1" style={{ background: "var(--sky-500)", color: "#fff" }}>
                 See every plan <ArrowRight size={12} />
               </Link>
@@ -82,20 +82,20 @@ export default function Services() {
           </div>
 
           <div className="rounded-3xl p-6 flex flex-col gap-1" style={glassTile}>
-            <span className="eyebrow" style={{ color: "var(--ink-500)" }}>02 / Real humans</span>
+            <span className="eyebrow" style={{ color: "var(--ink-500)" }}>Real humans</span>
             <h3 className="font-bold text-navy-900 text-xl mt-2">A licensed advisor, not a call centre.</h3>
             <p className="text-sm" style={{ color: "var(--ink-600)" }}>Chat on WhatsApp or LINE in English. OIC licence no. {credentials.lifeAgentLicence}.</p>
           </div>
 
           <div className="rounded-3xl p-6 flex flex-col gap-1" style={glassTile}>
-            <span className="eyebrow" style={{ color: "var(--ink-500)" }}>03 / Hospital network</span>
-            <div className="text-5xl font-black mt-2" style={{ fontFamily: "var(--font-jakarta)", color: "var(--navy-700)", letterSpacing: "-0.04em" }}>{NETWORK}</div>
+            <span className="eyebrow" style={{ color: "var(--ink-500)" }}>Hospital network</span>
+            <div className="text-5xl font-bold mt-2" style={{ fontFamily: "var(--font-jakarta)", color: "var(--navy-700)", letterSpacing: "-0.04em" }}>{NETWORK}</div>
             <h3 className="font-bold text-navy-900">Network hospitals</h3>
             <p className="text-sm" style={{ color: "var(--ink-600)" }}>{DIRECT_IPD} bill Allianz Ayudhya directly for in-patient stays on personal plans. <Link href="/hospitals" className="underline">Check yours</Link></p>
           </div>
 
           <div className="rounded-3xl p-6 col-span-2" style={glassTile}>
-            <span className="eyebrow" style={{ color: "var(--ink-500)" }}>04 / How it goes</span>
+            <span className="eyebrow" style={{ color: "var(--ink-500)" }}>How it goes</span>
             <h3 className="font-bold text-navy-900 text-lg mt-2 mb-4">From first question to first claim.</h3>
             <ul className="grid sm:grid-cols-2 gap-3">
               {STEPS.map((step, i) => (
@@ -108,8 +108,8 @@ export default function Services() {
           </div>
 
           <div className="rounded-3xl p-6 flex flex-col gap-2" style={darkTile}>
-            <span className="eyebrow" style={{ color: "var(--navy-300)" }}>05 / Claims</span>
-            <div className="text-4xl font-black mt-1" style={{ fontFamily: "var(--font-jakarta)", color: "var(--sky-300)", letterSpacing: "-0.04em" }}>
+            <span className="eyebrow" style={{ color: "var(--navy-300)" }}>Claims</span>
+            <div className="text-4xl font-bold mt-1" style={{ fontFamily: "var(--font-jakarta)", color: "var(--sky-300)", letterSpacing: "-0.04em" }}>
               3–7<span className="text-xl font-bold ml-1" style={{ color: "var(--navy-300)" }}>days</span>
             </div>
             <h3 className="font-bold text-lg" style={{ color: "#fff" }}>Most claims are paid within a week.</h3>
@@ -119,7 +119,7 @@ export default function Services() {
           </div>
 
           <div className="rounded-3xl p-6 flex flex-col gap-3 col-span-2" style={glassTile}>
-            <span className="eyebrow" style={{ color: "var(--ink-500)" }}>06 / Backed by Allianz Ayudhya</span>
+            <span className="eyebrow" style={{ color: "var(--ink-500)" }}>Backed by Allianz Ayudhya</span>
             <h3 className="font-bold text-navy-900 text-lg">The plan you trust. The advisor you need.</h3>
             <p className="text-sm leading-relaxed" style={{ color: "var(--ink-600)" }}>
               Licensed Allianz Ayudhya Life Insurance advisor and MDRT member. Honest recommendations, including when a plan isn&apos;t right for you.
