@@ -67,9 +67,9 @@ export default async function PlanDetail({ params }: { params: Promise<{ slug: s
         {/* Quick actions */}
         <section className="py-6">
           <div className="max-w-[1100px] mx-auto px-4 sm:px-6 flex flex-wrap gap-3">
-            <WhatsAppLink source="plan_detail_top" href={wa(`Hi! I'd like a real quote for ${p.name}.`)} className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90" style={{ background: "linear-gradient(160deg,#2EDF74,#25D366)" }}>
-              <MessageCircle size={16} strokeWidth={2.5} /> Get my real quote
-            </WhatsAppLink>
+            <a href="#price" className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90" style={{ background: "linear-gradient(160deg,#2EDF74,#25D366)" }}>
+              <MessageCircle size={16} strokeWidth={2.5} /> Get my price
+            </a>
             <a href={p.brochure} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-opacity hover:opacity-80" style={{ color: "var(--navy-700)", background: "var(--ink-100)" }}>
               <FileDown size={15} /> {p.brochureEn ? "Brochure in Thai (official PDF)" : "Download brochure (PDF)"}
             </a>

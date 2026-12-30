@@ -5,7 +5,7 @@ import Link from "next/link"
 import { Check, X, MessageCircle, Hospital, Receipt, Clock, Smartphone, HeartPulse, FileText, ShieldCheck, CalendarClock } from "lucide-react"
 import type { PlanContent } from "@/lib/planContent"
 import { PLAN_STATS, PLAN_FIT, COMPARE, CLAIM_STEPS } from "@/lib/planFacts"
-import PriceAtAge from "@/components/PriceAtAge"
+import PlanQuoteStarter from "@/components/PlanQuoteStarter"
 import CoverageChecker from "@/components/CoverageChecker"
 import WhatsAppLink from "@/components/WhatsAppLink"
 import LineLink from "@/components/LineLink"
@@ -37,12 +37,12 @@ export function PlanAtAGlance({ p }: { p: PlanContent }) {
         </div>
       </section>
 
-      <section className="py-10" style={{ background: "var(--ink-50)" }}>
+      <section className="py-10 scroll-mt-24" id="price" style={{ background: "var(--ink-50)" }}>
         <div className={`${wrap} grid md:grid-cols-[1.2fr_1fr] gap-8 items-center`}>
           <div>
             <H2>What you&apos;d pay</H2>
-            <p className="text-sm mb-5" style={{ color: "var(--ink-700)" }}>Pick your age. The price is worked out from Allianz Ayudhya&apos;s current rates.</p>
-            <PriceAtAge engineId={p.engineId} />
+            <p className="text-sm mb-5" style={{ color: "var(--ink-700)" }}>Pick your age and sex. The price is worked out from Allianz Ayudhya&apos;s current rates, and the WhatsApp button sends it to us with your details.</p>
+            <PlanQuoteStarter planId={p.engineId} source="plan_detail_top" />
           </div>
           <div className="rounded-3xl p-6" style={card}>
             <p className="font-bold mb-3" style={{ color: "var(--navy-950)" }}>Want the exact figure?</p>
