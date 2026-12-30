@@ -1,6 +1,5 @@
 import { describe, it, expect } from "vitest"
 import { PLANS, annualPremium, mainContract, opdPremium } from "@/lib/quickRates"
-import { REPLY_PLANS, planEstimate } from "@/lib/planReply"
 
 const plan = (id: string) => PLANS.find((p) => p.id === id)!
 
@@ -21,9 +20,10 @@ describe("life policy that goes with a health plan", () => {
         }
   })
 
-  it("gives the WhatsApp reply the same total as the plan pages", () => {
-    for (const planId of Object.keys(REPLY_PLANS))
-      for (const age of [11, 27, 35, 45, 60, 70])
-        expect(planEstimate({ planId, age, gender: "f" })).toBe(annualPremium(planId, age, "f")! + mainContract(age, "f", planId)!.premium)
+  it("gives the totals checked against the company tables", () => {
+    const total = (id: string, age: number, g: "m" | "f") => annualPremium(id, age, g)! + mainContract(age, g, id)!.premium
+    expect(total("mdc30", 35, "m")).toBe(61_069)
+    expect(total("mdc30", 50, "f")).toBe(99_995)
+    expect(total("mdc8", 35, "m")).toBe(25_558)
   })
 })
