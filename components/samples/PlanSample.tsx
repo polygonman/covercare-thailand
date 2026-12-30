@@ -43,6 +43,12 @@ const BEFORE = [
   { icon: FileText, text: "The plan sits on a small whole-life main contract (My Whole Life A99/20). It's in every price on this page." },
 ]
 
+function H2({ dark, children }: { dark: boolean; children: React.ReactNode }) {
+  return (
+    <h2 className="font-black mb-2" style={{ color: dark ? "#fff" : "var(--navy-950)", fontSize: dark ? "clamp(1.8rem,4.5vw,2.8rem)" : "clamp(1.5rem,3.5vw,2.1rem)", letterSpacing: "-0.03em", lineHeight: 1.1 }}>{children}</h2>
+  )
+}
+
 export default function PlanSample({ slug, variant }: { slug: string; variant: "a" | "b" }) {
   const p = planBySlug(slug)!
   const dark = variant === "b"
@@ -59,10 +65,6 @@ export default function PlanSample({ slug, variant }: { slug: string; variant: "
   const T = dark
     ? { page: "var(--navy-950)", band: "var(--navy-900)", card: "rgba(255,255,255,0.06)", cardBorder: "1px solid rgba(255,255,255,0.12)", h: "#fff", body: "var(--navy-200)", accent: "var(--sky-400)", mute: "var(--navy-300)" }
     : { page: "#fff", band: "var(--ink-50)", card: "#fff", cardBorder: "1px solid var(--ink-200)", h: "var(--navy-950)", body: "var(--ink-700)", accent: "var(--sky-700)", mute: "var(--ink-500)" }
-
-  const H2 = ({ children }: { children: React.ReactNode }) => (
-    <h2 className="font-black mb-2" style={{ color: T.h, fontSize: dark ? "clamp(1.8rem,4.5vw,2.8rem)" : "clamp(1.5rem,3.5vw,2.1rem)", letterSpacing: "-0.03em", lineHeight: 1.1 }}>{children}</h2>
-  )
 
   return (
     <div style={{ background: T.page }}>
@@ -99,7 +101,7 @@ export default function PlanSample({ slug, variant }: { slug: string; variant: "
       <section className="py-10" style={{ background: T.band }}>
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6 grid md:grid-cols-[1.2fr_1fr] gap-8 items-center">
           <div>
-            <H2>What you&apos;d pay</H2>
+            <H2 dark={dark}>What you&apos;d pay</H2>
             <p className="text-sm mb-5" style={{ color: T.body }}>Pick your age. The price is worked out from Allianz Ayudhya&apos;s current rates.</p>
             <PriceAtAge engineId={p.engineId} dark={dark} />
           </div>
@@ -118,7 +120,7 @@ export default function PlanSample({ slug, variant }: { slug: string; variant: "
       {/* 3. Is it for me */}
       <section className="py-10" style={{ background: dark ? "var(--navy-950)" : "#fff" }}>
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
-          <H2>Is it right for you?</H2>
+          <H2 dark={dark}>Is it right for you?</H2>
           <div className="grid md:grid-cols-2 gap-4 mt-5">
             <div className="rounded-3xl p-6" style={{ background: T.card, border: T.cardBorder }}>
               <p className="font-bold mb-3 flex items-center gap-2" style={{ color: T.h }}><Check size={18} style={{ color: "#16a34a" }} /> A good fit if</p>
@@ -143,7 +145,7 @@ export default function PlanSample({ slug, variant }: { slug: string; variant: "
       {/* 4. Compare */}
       <section className="py-10" style={{ background: T.band }}>
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
-          <H2>Side by side</H2>
+          <H2 dark={dark}>Side by side</H2>
           <p className="text-sm mb-5" style={{ color: T.body }}>The four plans we recommend most, from each plan&apos;s Allianz Ayudhya brochure.</p>
           <div className="overflow-x-auto rounded-3xl" style={{ border: T.cardBorder, background: T.card }}>
             <table className="w-full text-sm" style={{ minWidth: 640 }}>
@@ -177,7 +179,7 @@ export default function PlanSample({ slug, variant }: { slug: string; variant: "
       {/* 5. Hospital check (reuses the existing hospital checker) */}
       <section className="py-10" style={{ background: dark ? "var(--navy-950)" : "#fff" }}>
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
-          <H2>Will my hospital take it?</H2>
+          <H2 dark={dark}>Will my hospital take it?</H2>
           <p className="text-sm mb-5" style={{ color: T.body }}>Type your hospital. You&apos;ll see whether it bills Allianz Ayudhya directly, as listed on the company&apos;s hospital search.</p>
           <div className="rounded-3xl overflow-hidden" style={{ background: "#fff" }}>
             <CoverageChecker />
@@ -188,7 +190,7 @@ export default function PlanSample({ slug, variant }: { slug: string; variant: "
       {/* 6. Claims */}
       <section className="py-10" style={{ background: T.band }}>
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
-          <H2>How a claim works</H2>
+          <H2 dark={dark}>How a claim works</H2>
           <div className="grid md:grid-cols-3 gap-4 mt-5">
             {STEPS.map((s, i) => (
               <div key={s.title} className="rounded-3xl p-6" style={{ background: T.card, border: T.cardBorder }}>
@@ -207,7 +209,7 @@ export default function PlanSample({ slug, variant }: { slug: string; variant: "
       {/* 7. Before you apply */}
       <section className="py-10" style={{ background: dark ? "var(--navy-950)" : "#fff" }}>
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
-          <H2>Good to know before you apply</H2>
+          <H2 dark={dark}>Good to know before you apply</H2>
           <ul className="mt-5 grid md:grid-cols-3 gap-4">
             {BEFORE.map((b) => (
               <li key={b.text} className="flex gap-3 text-sm" style={{ color: T.body }}>
