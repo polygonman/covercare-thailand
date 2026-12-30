@@ -6,7 +6,6 @@ import {
   MapPin,
   Star,
   ExternalLink,
-  ShieldCheck,
   ChevronRight,
   X,
 } from "lucide-react"

@@ -5,7 +5,7 @@ import Footer from "@/components/Footer"
 import FloatingCTA from "@/components/FloatingCTA"
 import WhatsAppLink from "@/components/WhatsAppLink"
 import LineLink from "@/components/LineLink"
-import { Shield, Heart, Globe, BadgeCheck, Trophy, LineChart, MessageCircle } from "lucide-react"
+import { BadgeCheck, Trophy, LineChart, MessageCircle } from "lucide-react"
 import { credentials } from "@/lib/credentials"
 
 export const metadata: Metadata = {
@@ -97,25 +97,22 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <h2 className="text-2xl md:text-3xl font-semibold text-gray-900 mb-6 text-center">Why work with us</h2>
-            <div className="grid md:grid-cols-3 gap-6 mb-12">
+            <h2 className="text-2xl md:text-3xl font-semibold text-gray-900 mb-6">Why work with us</h2>
+            <ul className="grid md:grid-cols-3 gap-x-8 mb-12">
               {[
-                { icon: Shield, title: "Licensed Advisor", desc: "Licensed to sell and service Allianz Ayudhya Life Insurance policies across Thailand. Every licence number is shown above." },
-                { icon: Heart, title: "Help at the hospital", desc: "Most brokers stop at the signup. We check direct billing before a planned stay and help you with the claim documents." },
-                { icon: Globe, title: "Foreigner-focused", desc: "English-speaking service for foreigners living in Thailand — working, retired or long-stay. Built around how you actually live here." },
-              ].map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="bg-cotton border border-gray-100 rounded-xl p-6 text-center shadow-sm">
-                  <div className="bg-sky-50 w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-4">
-                    <Icon size={22} className="text-sky-600" />
-                  </div>
-                  <h3 className="font-semibold text-gray-900 mb-2">{title}</h3>
-                  <p className="text-sm text-gray-500">{desc}</p>
-                </div>
+                { title: "Licensed Advisor", desc: "Licensed to sell and service Allianz Ayudhya Life Insurance policies across Thailand. Every licence number is shown above." },
+                { title: "Help at the hospital", desc: "Most brokers stop at the signup. We check direct billing before a planned stay and help you with the claim documents." },
+                { title: "Foreigner-focused", desc: "English-speaking service for foreigners living in Thailand — working, retired or long-stay. Built around how you actually live here." },
+              ].map(({ title, desc }) => (
+                <li key={title} className="pt-5 pb-6" style={{ borderTop: "2px solid var(--navy-900)" }}>
+                  <h3 className="text-lg mb-2" style={{ color: "var(--navy-900)" }}>{title}</h3>
+                  <p className="text-[15px] leading-relaxed" style={{ color: "var(--ink-700)" }}>{desc}</p>
+                </li>
               ))}
-            </div>
+            </ul>
 
-            <div className="text-center">
-              <Link href="/#contact" className="inline-block bg-sky-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-sky-700 transition-colors">
+            <div>
+              <Link href="/#contact" className="btn-ink text-sm">
                 Talk to our team
               </Link>
             </div>

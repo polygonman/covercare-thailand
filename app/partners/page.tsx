@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import FloatingCTA from "@/components/FloatingCTA"
 import WhatsAppLink from "@/components/WhatsAppLink"
-import { Handshake, TrendingUp, HeartHandshake, Workflow, Stamp, Calculator, Home, Briefcase, MessageCircle, Check } from "lucide-react"
+import { TrendingUp, HeartHandshake, Workflow, Stamp, Calculator, Home, Briefcase, MessageCircle, Check } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "Partner With Us — Earn by Referring Health Insurance",

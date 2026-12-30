@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import FloatingCTA from "@/components/FloatingCTA"
 import WhatsAppLink from "@/components/WhatsAppLink"
-import { Headset, CreditCard, FileText, Stethoscope, Sparkles, Users, MessageCircle, Globe, Clock, ShieldCheck, Building2 } from "lucide-react"
+import { Headset, CreditCard, FileText, Stethoscope, Sparkles, Users, MessageCircle, Globe, Clock, ShieldCheck } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "What You Get as Our Client — Concierge, Cashless Claims & More",
@@ -35,12 +35,12 @@ export default function ServicesPage() {
       <Navbar />
       <main>
         {/* Hero */}
-        <section className="relative pt-36 pb-16 overflow-hidden">
-          <div className="relative z-10 max-w-[1100px] mx-auto px-4 sm:px-6 text-center">
-            <h1 className="text-4xl md:text-5xl font-semibold mt-3 mb-5 leading-[1.05]" style={{ color: "var(--navy-950)", letterSpacing: "-0.04em" }}>
-              The policy is the start.<br /><span className="gradient-text">The service is the difference.</span>
+        <section className="desk relative pt-28 md:pt-32 pb-16">
+          <div className="relative max-w-[1100px] mx-auto px-4 sm:px-6">
+            <h1 className="text-4xl md:text-[3.4rem] mb-5 leading-[1.04] max-w-3xl" style={{ color: "var(--navy-950)" }}>
+              The policy is the start. The service is the difference.
             </h1>
-            <p className="text-lg leading-relaxed max-w-2xl mx-auto" style={{ color: "var(--ink-600)" }}>
+            <p className="text-lg leading-relaxed max-w-2xl" style={{ color: "var(--ink-600)" }}>
               Anyone can sell you an Allianz Ayudhya plan. What you actually feel — every hospital visit, every claim, every late-night worry — is the service around it. Here&apos;s what being our client really means.
             </p>
           </div>
@@ -49,35 +49,30 @@ export default function ServicesPage() {
         {/* Benefits grid */}
         <section className="py-12">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {benefits.map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="rounded-[8px] p-7 flex flex-col gap-4" style={{ background: "var(--glass-bg)", backdropFilter: "var(--blur-md)", WebkitBackdropFilter: "var(--blur-md)", border: "1px solid var(--glass-border)", boxShadow: "var(--glass-shadow)" }}>
-                  <div className="w-12 h-12 rounded-[8px] flex items-center justify-center flex-shrink-0" style={{ background: "var(--sky-50)", border: "1px solid var(--sky-100)", color: "var(--sky-700)" }}>
-                    <Icon size={22} />
+            <ul className="grid md:grid-cols-2 gap-x-12">
+              {benefits.map(({ title, desc }, i) => (
+                <li key={title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 py-6" style={{ borderTop: "1px solid var(--rule-warm)" }}>
+                  <span className="text-sm pt-1" style={{ fontFamily: "var(--font-geist-mono), ui-monospace, monospace", color: "var(--ink-500)" }}>{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="text-lg mb-1" style={{ color: "var(--navy-900)" }}>{title}</h3>
+                    <p className="text-[15px] leading-relaxed" style={{ color: "var(--ink-700)" }}>{desc}</p>
                   </div>
-                  <h3 className="font-semibold text-navy-900 text-lg">{title}</h3>
-                  <p className="text-sm leading-relaxed" style={{ color: "var(--ink-600)" }}>{desc}</p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
         {/* Promise strip (dark, light text) */}
         <section className="py-12">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-            <div className="rounded-[8px] p-8 md:p-10" style={{ background: "var(--color-board)", border: "1px solid rgba(255,255,255,0.08)" }}>
-              <h2 className="text-2xl md:text-3xl font-semibold mb-6 text-center" style={{ color: "var(--on-board)", letterSpacing: "-0.02em" }}>
+            <div className="rounded-[8px] p-8 md:p-10" style={{ background: "var(--board)" }}>
+              <h2 className="text-2xl md:text-3xl font-semibold mb-6" style={{ color: "var(--on-board)", letterSpacing: "-0.02em" }}>
                 What you can count on
               </h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {promises.map(({ icon: Icon, label }) => (
-                  <div key={label} className="flex flex-col items-center text-center gap-3">
-                    <div className="w-11 h-11 rounded-xl flex items-center justify-center" style={{ background: "var(--on-board-fill)", border: "1px solid rgba(255,255,255,0.12)", color: "var(--sky-300)" }}>
-                      <Icon size={20} />
-                    </div>
-                    <span className="text-sm font-medium" style={{ color: "var(--navy-200)" }}>{label}</span>
-                  </div>
+                {promises.map(({ label }) => (
+                  <p key={label} className="text-[15px] font-medium pt-3" style={{ color: "var(--navy-200)", borderTop: "1px solid var(--on-board-rule)" }}>{label}</p>
                 ))}
               </div>
             </div>
@@ -87,16 +82,13 @@ export default function ServicesPage() {
         {/* Company consulting (B2B) */}
         <section className="py-12">
           <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
-            <div className="rounded-[8px] p-8 md:p-10 flex flex-col md:flex-row items-center gap-8" style={{ background: "var(--glass-bg)", border: "1px solid var(--glass-border)", boxShadow: "var(--glass-shadow)" }}>
-              <div className="w-16 h-16 rounded-[8px] flex items-center justify-center flex-shrink-0" style={{ background: "var(--navy-100)", color: "var(--navy-700)" }}>
-                <Building2 size={30} />
-              </div>
+            <div className="stock rounded-[8px] p-8 md:p-10 flex flex-col md:flex-row items-center gap-8">
               <div className="flex-1">
                 <h2 className="text-2xl md:text-3xl font-semibold mt-2 mb-2" style={{ color: "var(--navy-950)", letterSpacing: "-0.02em" }}>Company insurance planning &amp; consulting</h2>
                 <p className="text-base" style={{ color: "var(--ink-600)" }}>Running a business in Thailand? Ask about health and life cover for you and your staff. I&apos;ll tell you honestly what Allianz Ayudhya can offer for a business your size.</p>
               </div>
-              <WhatsAppLink source="services_company" href={`https://wa.me/66611965363?text=${encodeURIComponent("Hi! I'd like to discuss company insurance planning for my business.")}`} className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white whitespace-nowrap flex-shrink-0 transition-opacity hover:opacity-90" style={{ background: "var(--whatsapp)" }}>
-                <MessageCircle size={16} strokeWidth={2.5} /> Talk to me directly
+              <WhatsAppLink source="services_company" href={`https://wa.me/66611965363?text=${encodeURIComponent("Hi! I'd like to discuss company insurance planning for my business.")}`} className="flex items-center gap-2 px-6 min-h-[48px] rounded-[8px] text-sm font-medium whitespace-nowrap flex-shrink-0" style={{ background: "var(--whatsapp)", color: "var(--whatsapp-ink)", boxShadow: "var(--cast-stock)" }}>
+                <MessageCircle size={16} strokeWidth={1.75} aria-hidden /> Talk to me directly
               </WhatsAppLink>
             </div>
           </div>
