@@ -67,16 +67,16 @@ export default function ServicesPage() {
         <section className="py-12">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
             <div className="rounded-[8px] p-8 md:p-10" style={{ background: "var(--color-board)", border: "1px solid rgba(255,255,255,0.08)" }}>
-              <h2 className="text-2xl md:text-3xl font-semibold mb-6 text-center" style={{ color: "#fff", letterSpacing: "-0.02em" }}>
+              <h2 className="text-2xl md:text-3xl font-semibold mb-6 text-center" style={{ color: "var(--on-board)", letterSpacing: "-0.02em" }}>
                 What you can count on
               </h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 {promises.map(({ icon: Icon, label }) => (
                   <div key={label} className="flex flex-col items-center text-center gap-3">
-                    <div className="w-11 h-11 rounded-xl flex items-center justify-center" style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.12)", color: "var(--sky-300)" }}>
+                    <div className="w-11 h-11 rounded-xl flex items-center justify-center" style={{ background: "var(--on-board-fill)", border: "1px solid rgba(255,255,255,0.12)", color: "var(--sky-300)" }}>
                       <Icon size={20} />
                     </div>
-                    <span className="text-sm font-medium" style={{ color: "#eaf1ff" }}>{label}</span>
+                    <span className="text-sm font-medium" style={{ color: "var(--navy-200)" }}>{label}</span>
                   </div>
                 ))}
               </div>

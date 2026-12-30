@@ -69,7 +69,7 @@ export default function PlansPage() {
                         <a href={p.brochure} target="_blank" rel="noopener noreferrer" className="btn-card flex-1 justify-center text-sm" style={{ paddingInline: 12 }}>
                           <FileDown size={13} /> {p.brochureEn ? "Brochure (Thai)" : "Brochure"}
                         </a>
-                        <WhatsAppLink source="plans_card" href={wa(`Hi! I'm interested in ${p.name}. Could you send a real quote?`)} className="flex-1 flex items-center justify-center gap-1.5 min-h-[48px] rounded-[8px] text-sm font-medium" style={{ background: "var(--whatsapp)", color: "#06301A", boxShadow: "var(--cast-stock)" }}>
+                        <WhatsAppLink source="plans_card" href={wa(`Hi! I'm interested in ${p.name}. Could you send a real quote?`)} className="flex-1 flex items-center justify-center gap-1.5 min-h-[48px] rounded-[8px] text-sm font-medium" style={{ background: "var(--whatsapp)", color: "var(--whatsapp-ink)", boxShadow: "var(--cast-stock)" }}>
                           <MessageCircle size={13} /> Quote
                         </WhatsAppLink>
                       </div>
@@ -87,7 +87,7 @@ export default function PlansPage() {
             {/* Not sure */}
             <div className="mt-10 rounded-[8px] p-8 flex flex-col md:flex-row items-center justify-between gap-5" style={{ background: "var(--board)" }}>
               <div>
-                <h2 className="text-2xl font-semibold mb-1" style={{ color: "#fff", letterSpacing: "-0.02em" }}>Not sure which fits you?</h2>
+                <h2 className="text-2xl font-semibold mb-1" style={{ color: "var(--on-board)", letterSpacing: "-0.02em" }}>Not sure which fits you?</h2>
                 <p className="text-sm" style={{ color: "var(--navy-300)" }}>Tell us your age and what matters most — we&apos;ll recommend the right plan and send a real, all-in quote. No pressure.</p>
                 <div className="flex flex-wrap gap-4 mt-3 text-xs" style={{ color: "var(--navy-200)" }}>
                   {["Real all-in annual rates", "Honest advice", "WhatsApp or LINE"].map((t) => (
@@ -96,7 +96,7 @@ export default function PlansPage() {
                 </div>
               </div>
               <div className="flex gap-2 flex-shrink-0">
-                <WhatsAppLink source="plans_not_sure" href={wa("Hi! Help me pick the right health plan — here's my age and what matters to me:")} className="flex items-center gap-2 px-6 min-h-[48px] rounded-[8px] text-sm font-medium whitespace-nowrap" style={{ background: "var(--whatsapp)", color: "#06301A" }}>
+                <WhatsAppLink source="plans_not_sure" href={wa("Hi! Help me pick the right health plan — here's my age and what matters to me:")} className="flex items-center gap-2 px-6 min-h-[48px] rounded-[8px] text-sm font-medium whitespace-nowrap" style={{ background: "var(--whatsapp)", color: "var(--whatsapp-ink)" }}>
                   <MessageCircle size={16} strokeWidth={2.5} /> WhatsApp us
                 </WhatsAppLink>
                 <Link href="/#contact" className="btn-card text-sm whitespace-nowrap">

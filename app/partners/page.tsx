@@ -36,9 +36,7 @@ export default function PartnersPage() {
         {/* Hero */}
         <section className="relative pt-36 pb-14 overflow-hidden">
           <div className="relative z-10 max-w-[1100px] mx-auto px-4 sm:px-6 text-center">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full mb-5" style={{ background: "var(--navy-100)", color: "var(--navy-700)", border: "1px solid var(--navy-200)" }}>
-              <Handshake size={12} /> Partner programme
-            </span>
+            <p className="text-sm font-medium mb-3" style={{ color: "var(--ink-500)" }}>Partner programme</p>
             <h1 className="text-4xl md:text-5xl font-semibold mb-5 leading-[1.05]" style={{ color: "var(--navy-950)", letterSpacing: "-0.04em" }}>
               Your clients need health cover.<br /><span className="gradient-text">Let&apos;s earn together.</span>
             </h1>
@@ -91,7 +89,7 @@ export default function PartnersPage() {
         <section className="py-12">
           <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
             <div className="rounded-[8px] p-8 md:p-10" style={{ background: "var(--color-board)", border: "1px solid rgba(255,255,255,0.08)" }}>
-              <h2 className="text-2xl md:text-3xl font-semibold mb-6 text-center" style={{ color: "#fff", letterSpacing: "-0.02em" }}>How it works</h2>
+              <h2 className="text-2xl md:text-3xl font-semibold mb-6 text-center" style={{ color: "var(--on-board)", letterSpacing: "-0.02em" }}>How it works</h2>
               <div className="grid sm:grid-cols-3 gap-5 mb-8">
                 {[
                   { n: "1", t: "We agree the terms", d: "A quick chat on how referrals and rewards work for your business." },
@@ -99,7 +97,7 @@ export default function PartnersPage() {
                   { n: "3", t: "You earn, they're cared for", d: "We quote, enrol, and support them; you earn on the policy and renewals." },
                 ].map((s) => (
                   <div key={s.n} className="flex flex-col gap-2">
-                    <span className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold" style={{ background: "var(--sky-500)", color: "#fff" }}>{s.n}</span>
+                    <span className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold" style={{ background: "var(--sky-500)", color: "var(--on-board)" }}>{s.n}</span>
                     <span className="font-semibold text-white">{s.t}</span>
                     <span className="text-sm" style={{ color: "var(--navy-300)" }}>{s.d}</span>
                   </div>

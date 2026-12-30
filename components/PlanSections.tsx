@@ -34,7 +34,7 @@ export function PlanAtAGlance({ p }: { p: PlanContent }) {
             <p className="text-sm mb-4" style={{ color: "var(--ink-700)" }}>Send us your age and any health conditions. We&apos;ll come back with the real premium and anything the company may exclude.</p>
             <div className="flex flex-wrap gap-2">
               <WhatsAppLink source="plan_detail_price" href={wa(`Hi! I'd like an exact price for ${p.name}.`)} className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white" style={{ background: "var(--whatsapp)" }}><MessageCircle size={15} /> WhatsApp</WhatsAppLink>
-              <LineLink source="plan_detail_price" href="https://line.me/ti/p/~@covercareTH" className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white" style={{ background: "#06C755" }}>LINE</LineLink>
+              <LineLink source="plan_detail_price" href="https://line.me/ti/p/~@covercareTH" className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white" style={{ background: "var(--line)" }}>LINE</LineLink>
             </div>
           </div>
         </div>
@@ -75,7 +75,7 @@ export function PlanCompare({ slug }: { slug: string }) {
               <tr>
                 <th className="text-left px-4 py-3" />
                 {COMPARE.cols.map((c, i) => (
-                  <th key={c.slug} className="text-left px-4 py-3 font-semibold" style={{ color: i === col ? "#fff" : "var(--navy-950)", background: i === col ? "var(--navy-800)" : undefined }}>
+                  <th key={c.slug} className="text-left px-4 py-3 font-semibold" style={{ color: i === col ? "var(--on-board)" : "var(--navy-950)", background: i === col ? "var(--navy-800)" : undefined }}>
                     {i === col ? c.name : <Link href={`/plans/${c.slug}`} className="hover:underline">{c.name}</Link>}
                   </th>
                 ))}
@@ -124,7 +124,7 @@ export function PlanHospitalAndClaims() {
               return (
                 <div key={s.title} className="rounded-[8px] p-6" style={card}>
                   <div className="flex items-center gap-3 mb-3">
-                    <span className="w-9 h-9 rounded-full flex items-center justify-center font-semibold text-sm" style={{ background: "var(--navy-800)", color: "#fff" }}>{i + 1}</span>
+                    <span className="w-9 h-9 rounded-full flex items-center justify-center font-semibold text-sm" style={{ background: "var(--navy-800)", color: "var(--on-board)" }}>{i + 1}</span>
                     <Icon size={18} style={{ color: "var(--sky-700)" }} />
                   </div>
                   <p className="font-semibold mb-1" style={{ color: "var(--navy-950)" }}>{s.title}</p>
@@ -162,10 +162,10 @@ export function BeforeYouApply({ p }: { p: PlanContent }) {
         </ul>
         <div className="mt-8 rounded-[8px] p-6 flex flex-col md:flex-row md:items-center gap-4 justify-between" style={{ background: "var(--navy-900)" }}>
           <div className="flex items-center gap-3">
-            <ShieldCheck size={22} style={{ color: "#fff" }} />
-            <p className="font-semibold" style={{ color: "#fff" }}>Not sure you qualify? Ask us before you apply.</p>
+            <ShieldCheck size={22} style={{ color: "var(--on-board)" }} />
+            <p className="font-semibold" style={{ color: "var(--on-board)" }}>Not sure you qualify? Ask us before you apply.</p>
           </div>
-          <WhatsAppLink source="plan_detail_eligibility" href={wa(`Hi! Could you check if I can apply for ${p.name}?`)} className="self-start md:self-auto flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold" style={{ background: "#fff", color: "var(--navy-900)" }}><MessageCircle size={16} /> Check if I can apply</WhatsAppLink>
+          <WhatsAppLink source="plan_detail_eligibility" href={wa(`Hi! Could you check if I can apply for ${p.name}?`)} className="self-start md:self-auto flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold" style={{ background: "var(--cotton)", color: "var(--navy-900)" }}><MessageCircle size={16} /> Check if I can apply</WhatsAppLink>
         </div>
       </div>
     </section>

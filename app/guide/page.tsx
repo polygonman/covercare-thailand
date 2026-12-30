@@ -30,9 +30,7 @@ export default function GuidePage() {
           <div className="max-w-5xl mx-auto px-4">
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div>
-                <span className="inline-block bg-amber-100 text-amber-700 text-sm font-medium px-3 py-1 rounded-full mb-4">
-                  Free Download
-                </span>
+                <p className="text-sm font-medium mb-3" style={{ color: "var(--ink-500)" }}>Free Download</p>
                 <h1 className="text-4xl font-semibold text-gray-900 mb-4 leading-tight">
                   The Expat&apos;s Complete Guide to Health Insurance in Thailand
                 </h1>
@@ -50,7 +48,7 @@ export default function GuidePage() {
                 </ul>
               </div>
 
-              <div className="bg-white rounded-[8px] shadow-sm border border-gray-100 p-8">
+              <div className="bg-cotton rounded-[8px] shadow-sm border border-gray-100 p-8">
                 <h2 className="text-xl font-semibold text-gray-900 mb-1">Get the free guide</h2>
                 <p className="text-gray-500 text-sm mb-6">
                   Enter your name and email to download it instantly.

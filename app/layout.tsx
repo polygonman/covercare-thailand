@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Inter, Plus_Jakarta_Sans, Geist_Mono } from "next/font/google"
+import { Inter, Geist_Mono } from "next/font/google"
 import { GoogleAnalytics } from "@next/third-parties/google"
 import { Suspense } from "react"
 import "./globals.css"
@@ -9,9 +9,8 @@ import { GA_ID } from "@/lib/analyticsConfig"
 import PageViewTracker from "@/components/PageViewTracker"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
-// Load these as variable fonts (no `weight` list), like Inter. CI builds have failed
-// intermittently on the fixed-weight versions while resolving Google's font URLs.
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" })
+// Load as variable fonts (no `weight` list). CI builds have failed intermittently
+// on the fixed-weight versions while resolving Google's font URLs.
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
 
 const BASE = "https://www.thaicovercare.com"
@@ -58,7 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const gaId = GA_ID
 
   return (
-    <html lang="en" className={`${inter.variable} ${jakarta.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${geistMono.variable}`}>
       <head>
         {/* General Sans (Indian Type Foundry, free for commercial use) from Fontshare; Inter stays as the fallback. */}
         <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />

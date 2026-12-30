@@ -67,13 +67,13 @@ export default function VisaHelper() {
     <div>
       <div className="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Visa type">
         {VISAS.map((x) => (
-          <button key={x.id} role="tab" aria-selected={x.id === id} type="button" onClick={() => setId(x.id)} className="px-4 py-2 rounded-full text-sm font-semibold transition-colors" style={{ background: x.id === id ? "var(--navy-800)" : "var(--ink-100)", color: x.id === id ? "#fff" : "var(--navy-800)" }}>
+          <button key={x.id} role="tab" aria-selected={x.id === id} type="button" onClick={() => setId(x.id)} className="px-4 py-2 rounded-full text-sm font-semibold transition-colors" style={{ background: x.id === id ? "var(--navy-800)" : "var(--ink-100)", color: x.id === id ? "var(--on-board)" : "var(--navy-800)" }}>
             {x.name.split(" (")[0]}
           </button>
         ))}
       </div>
 
-      <div className="rounded-[8px] p-6 md:p-8" style={{ background: "#fff", border: "1px solid var(--ink-200)" }}>
+      <div className="rounded-[8px] p-6 md:p-8" style={{ background: "var(--cotton)", border: "1px solid var(--ink-200)" }}>
         <h2 className="text-2xl font-semibold mb-4" style={{ color: "var(--navy-950)", letterSpacing: "-0.02em" }}>{v.name}</h2>
         <p className="eyebrow mb-2" style={{ color: "var(--sky-700)" }}>What the visa asks for</p>
         <ul className="space-y-2 mb-3 text-sm" style={{ color: "var(--ink-700)" }}>
@@ -87,7 +87,7 @@ export default function VisaHelper() {
         <ul className="space-y-3 mb-4">
           {v.plans.map((p) => (
             <li key={p.text} className="flex gap-2.5 text-sm" style={{ color: "var(--ink-700)" }}>
-              {p.ok ? <CheckCircle2 size={18} className="shrink-0" style={{ color: "#16a34a" }} /> : <AlertTriangle size={18} className="shrink-0" style={{ color: "#b07a00" }} />}
+              {p.ok ? <CheckCircle2 size={18} className="shrink-0" style={{ color: "var(--color-success)" }} /> : <AlertTriangle size={18} className="shrink-0" style={{ color: "var(--ink-700)" }} />}
               <span>{p.text}</span>
             </li>
           ))}

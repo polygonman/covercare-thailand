@@ -13,9 +13,9 @@ export const BOOK_CALL_WHATSAPP_HREF = `https://wa.me/66611965363?text=${encodeU
  */
 export default function BookCallSection() {
   return (
-    <section id="book" className="py-16 bg-white">
+    <section id="book" className="py-16 bg-cotton">
       <div className="max-w-3xl mx-auto px-4">
-        <div className="bg-white rounded-[8px] border border-slate-100 shadow-sm p-8 text-center">
+        <div className="bg-cotton rounded-[8px] border border-slate-100 shadow-sm p-8 text-center">
           <div className="w-12 h-12 mx-auto mb-4 bg-teal-50 border border-teal-100 rounded-xl flex items-center justify-center">
             <Calendar size={22} className="text-teal-700" />
           </div>
@@ -38,7 +38,7 @@ export default function BookCallSection() {
               source="book_call"
               href="https://line.me/ti/p/~@covercareTH"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90"
-              style={{ background: "linear-gradient(160deg, #1ED674, #06C755)" }}
+              style={{ background: "var(--line)" }}
             >
               <MessageCircle size={16} />
               Book on LINE

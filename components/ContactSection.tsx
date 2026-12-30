@@ -14,7 +14,7 @@ const channels = [
   },
   {
     href: "https://line.me/ti/p/~@covercareTH",
-    iconStyle: { background: "linear-gradient(160deg, #1ED674, #06C755)" },
+    iconStyle: { background: "var(--line)" },
     icon: Phone,
     label: "LINE",
     value: "@covercareTH",
@@ -33,7 +33,7 @@ const channels = [
     iconStyle: { background: "linear-gradient(160deg, var(--navy-600), var(--navy-900))" },
     icon: Calendar,
     label: "Book a 30-min call",
-    value: "Free · video or in-person · Bangkok",
+    value: "Free, by video or in person in Bangkok",
     external: false,
   },
 ]
@@ -72,7 +72,7 @@ export default function ContactSection() {
                   <>
                     <span
                       className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                      style={{ ...iconStyle, color: "#fff" }}
+                      style={{ ...iconStyle, color: "var(--on-board)" }}
                     >
                       <Icon size={17} strokeWidth={2.25} />
                     </span>

@@ -71,7 +71,7 @@ export default async function ArticlePage({ params }: Props) {
             </div>
           </header>
 
-          <div className="py-10 bg-white">
+          <div className="py-10 bg-cotton">
             <div className="max-w-3xl mx-auto px-4">
               <div
                 className="prose prose-gray prose-headings:font-semibold prose-headings:text-gray-900 prose-a:text-sky-600 prose-a:no-underline hover:prose-a:underline prose-table:text-sm max-w-none"

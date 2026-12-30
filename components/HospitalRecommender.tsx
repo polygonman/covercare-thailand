@@ -140,7 +140,7 @@ function ResultCard({
   const rankColors = ["bg-amber-400", "bg-slate-300", "bg-orange-300"]
 
   return (
-    <div className="bg-white rounded-[8px] border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition p-5">
+    <div className="bg-cotton rounded-[8px] border border-slate-100 shadow-sm hover:shadow-md hover:border-sky-100 transition p-5">
       {/* Rank + badges */}
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex items-center gap-2 flex-wrap">
@@ -323,10 +323,7 @@ export default function HospitalRecommender() {
       <div className="max-w-4xl mx-auto px-4">
         {/* Header */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 bg-sky-50 border border-sky-100 rounded-full px-4 py-1.5 text-sm font-medium text-navy-700 mb-4">
-            <HeartPulse className="w-4 h-4" />
-            Find Your Best Hospital
-          </div>
+          <p className="text-sm font-medium mb-3" style={{ color: "var(--ink-500)" }}>Find Your Best Hospital</p>
           <h2 className="text-3xl md:text-4xl font-semibold text-slate-900 mb-3">
             Which hospital is right for you?
           </h2>
@@ -336,7 +333,7 @@ export default function HospitalRecommender() {
         </div>
 
         {/* Step 1 — Province */}
-        <div className="bg-white rounded-[8px] border border-slate-100 shadow-sm p-6 mb-4">
+        <div className="bg-cotton rounded-[8px] border border-slate-100 shadow-sm p-6 mb-4">
           <div className="flex items-center gap-2 mb-4">
             <div className="w-7 h-7 rounded-full bg-navy-700 text-white flex items-center justify-center text-sm font-semibold">1</div>
             <span className="font-semibold text-slate-800">Where are you in Thailand?</span>
@@ -346,7 +343,7 @@ export default function HospitalRecommender() {
             <select
               value={selectedProvince}
               onChange={(e) => setSelectedProvince(e.target.value)}
-              className="w-full pl-9 pr-4 py-3 border border-slate-200 rounded-xl text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent appearance-none"
+              className="w-full pl-9 pr-4 py-3 border border-slate-200 rounded-xl text-slate-800 bg-cotton focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent appearance-none"
             >
               <option value="">Select your province…</option>
               {allProvinces.map((p) => (
@@ -358,7 +355,7 @@ export default function HospitalRecommender() {
         </div>
 
         {/* Step 2 — Need */}
-        <div className="bg-white rounded-[8px] border border-slate-100 shadow-sm p-6 mb-6">
+        <div className="bg-cotton rounded-[8px] border border-slate-100 shadow-sm p-6 mb-6">
           <div className="flex items-center gap-2 mb-4">
             <div className="w-7 h-7 rounded-full bg-navy-700 text-white flex items-center justify-center text-sm font-semibold">2</div>
             <span className="font-semibold text-slate-800">What do you need?</span>

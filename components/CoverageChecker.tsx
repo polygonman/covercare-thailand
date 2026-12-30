@@ -123,10 +123,7 @@ export default function CoverageChecker() {
       <div className="max-w-2xl mx-auto px-4">
         {/* heading */}
         <div className="text-center mb-6">
-          <span className="inline-flex items-center gap-1.5 bg-sky-50 border border-sky-100 text-navy-700 text-xs font-semibold px-3 py-1 rounded-full mb-3">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            Coverage checker
-          </span>
+          <p className="text-sm font-medium mb-3" style={{ color: "var(--ink-500)" }}>Coverage checker</p>
           <h2 className="text-2xl font-semibold text-slate-900 mb-1">
             Is my hospital covered?
           </h2>
@@ -143,7 +140,7 @@ export default function CoverageChecker() {
             placeholder="Type a hospital name, city, or province…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full pl-12 pr-10 py-4 text-base border-2 border-slate-200 rounded-xl focus:border-sky-500 focus:outline-none transition-colors bg-white text-slate-900 placeholder:text-slate-400 shadow-sm"
+            className="w-full pl-12 pr-10 py-4 text-base border-2 border-slate-200 rounded-xl focus:border-sky-500 focus:outline-none transition-colors bg-cotton text-slate-900 placeholder:text-slate-400 shadow-sm"
           />
           {hasQuery && (
             <button
@@ -158,7 +155,7 @@ export default function CoverageChecker() {
 
         {/* results */}
         {hasQuery && (
-          <div className="mt-2 bg-white border border-slate-100 rounded-xl shadow-sm overflow-hidden">
+          <div className="mt-2 bg-cotton border border-slate-100 rounded-xl shadow-sm overflow-hidden">
             {results.length > 0 ? (
               <>
                 {results.map((h) => (

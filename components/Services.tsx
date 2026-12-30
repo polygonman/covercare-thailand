@@ -31,7 +31,7 @@ export default function Services() {
     <section id="services" className="py-20 md:py-28" style={{ background: "var(--board)", color: "var(--navy-200)" }}>
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <header className="mb-12 max-w-2xl">
-          <h2 className="text-3xl md:text-[2.75rem] mb-3" style={{ color: "#fff" }}>Why covercare</h2>
+          <h2 className="text-3xl md:text-[2.75rem] mb-3" style={{ color: "var(--on-board)" }}>Why covercare</h2>
           <p className="text-lg" style={{ color: "var(--navy-200)" }}>
             The whole journey, in one tab: compare, quote, apply, claim — with one advisor the whole way.
           </p>
@@ -40,7 +40,7 @@ export default function Services() {
         <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-16 gap-y-12">
           <div className="flex flex-col gap-4">
             <p className="text-sm" style={{ color: "var(--navy-300)" }}>Double Care ฿15M, age 35, male</p>
-            <p className="font-semibold leading-[0.85]" style={{ color: "#fff", fontSize: "clamp(3.25rem, 8vw, 6rem)", letterSpacing: "-0.05em" }}>
+            <p className="font-semibold leading-[0.85]" style={{ color: "var(--on-board)", fontSize: "clamp(3.25rem, 8vw, 6rem)", letterSpacing: "-0.05em" }}>
               {thb(SAMPLE_PRICE)}
             </p>
             <p className="text-lg font-medium" style={{ color: "var(--navy-200)" }}>a year, all-in</p>
@@ -58,14 +58,14 @@ export default function Services() {
                 <li key={item.n} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 py-5" style={{ borderTop: "1px solid color-mix(in oklab, #fff 14%, transparent)" }}>
                   <span className="text-sm pt-1" style={{ fontFamily: "var(--font-geist-mono), ui-monospace, monospace", color: "var(--navy-300)" }}>{item.n}</span>
                   <div>
-                    <h3 className="text-lg mb-1" style={{ color: "#fff" }}>{item.title}</h3>
+                    <h3 className="text-lg mb-1" style={{ color: "var(--on-board)" }}>{item.title}</h3>
                     <p className="text-[15px] leading-relaxed" style={{ color: "var(--navy-200)" }}>{item.desc}</p>
                   </div>
                 </li>
               ))}
             </ul>
             <div className="pt-6" style={{ borderTop: "1px solid color-mix(in oklab, #fff 14%, transparent)" }}>
-              <h3 className="text-lg mb-3" style={{ color: "#fff" }}>From first question to first claim</h3>
+              <h3 className="text-lg mb-3" style={{ color: "var(--on-board)" }}>From first question to first claim</h3>
               <ol className="grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[15px]" style={{ color: "var(--navy-200)" }}>
                 {STEPS.map((step, i) => (
                   <li key={i} className="flex gap-3">
@@ -76,7 +76,7 @@ export default function Services() {
               </ol>
               <p className="text-[15px] mt-6" style={{ color: "var(--navy-300)" }}>
                 Licensed Allianz Ayudhya Life Insurance advisor and MDRT member. Honest recommendations, including when a plan isn&apos;t right for you.{" "}
-                <Link href="/hospitals" className="underline" style={{ color: "#fff" }}>Check your hospital</Link>
+                <Link href="/hospitals" className="underline" style={{ color: "var(--on-board)" }}>Check your hospital</Link>
               </p>
             </div>
           </div>

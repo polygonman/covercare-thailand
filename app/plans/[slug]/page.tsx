@@ -125,7 +125,7 @@ export default async function PlanDetail({ params }: { params: Promise<{ slug: s
         <section className="py-12">
           <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
             <div className="rounded-[8px] p-8" style={{ background: "var(--board)" }}>
-              <h2 className="text-2xl md:text-3xl font-semibold mb-2" style={{ color: "#fff", letterSpacing: "-0.02em" }}>A lot to take in? Just ask us.</h2>
+              <h2 className="text-2xl md:text-3xl font-semibold mb-2" style={{ color: "var(--on-board)", letterSpacing: "-0.02em" }}>A lot to take in? Just ask us.</h2>
               <p className="text-sm mb-6 max-w-2xl" style={{ color: "var(--navy-300)" }}>You don&apos;t have to decide alone. Tell us about you and we&apos;ll walk you through whether {p.shortName} is the right fit — on whichever channel you prefer.</p>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <Channel href={wa(`Hi! I have questions about ${p.name}.`)} source="plan_detail_channel" icon={<MessageCircle size={17} />} label="WhatsApp" sub="+66 61 196 5363" />
@@ -164,10 +164,10 @@ function Col({ icon, color, bg, title, items }: { icon: React.ReactNode; color: 
 function Channel({ href, icon, label, sub, source }: { href: string; icon: React.ReactNode; label: string; sub: string; source?: string }) {
   const ext = href.startsWith("http")
   const className = "flex items-center gap-3 p-4 rounded-[8px] transition hover:-translate-y-0.5"
-  const style: React.CSSProperties = { background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)" }
+  const style: React.CSSProperties = { background: "var(--on-board-fill)", border: "1px solid var(--on-board-rule)" }
   const inner = (
     <>
-      <span className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "rgba(255,255,255,0.1)", color: "var(--sky-300)" }}>{icon}</span>
+      <span className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "var(--on-board-fill)", color: "var(--sky-300)" }}>{icon}</span>
       <div className="min-w-0">
         <div className="text-sm font-semibold text-white">{label}</div>
         <div className="text-xs truncate" style={{ color: "var(--navy-300)" }}>{sub}</div>

@@ -37,11 +37,9 @@ export default function AboutPage() {
         <section className="py-16 bg-paper-2">
           <div className="max-w-5xl mx-auto px-4">
             <div className="text-center mb-12">
-              <span className="inline-flex items-center gap-1.5 bg-sky-50 border border-sky-100 text-navy-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">
-                Meet the team
-              </span>
+              <p className="text-sm font-medium mb-3" style={{ color: "var(--ink-500)" }}>Meet the team</p>
               <h1 className="text-4xl md:text-5xl font-semibold text-gray-900 mb-4">
-                The team behind <span className="text-navy-700">every claim.</span>
+                The team behind every claim.
               </h1>
               <p className="text-xl text-gray-600 max-w-2xl mx-auto">
                 A licensed Allianz Ayudhya advisor for foreigners in Thailand — with you from the first question to the claim.
@@ -49,7 +47,7 @@ export default function AboutPage() {
             </div>
 
             {/* Advisor card */}
-            <div className="bg-white rounded-[8px] shadow-sm border border-gray-100 p-6 md:p-8 mb-12 max-w-3xl mx-auto grid md:grid-cols-[auto_1fr] gap-6 items-start">
+            <div className="bg-cotton rounded-[8px] shadow-sm border border-gray-100 p-6 md:p-8 mb-12 max-w-3xl mx-auto grid md:grid-cols-[auto_1fr] gap-6 items-start">
               <div className="w-28 h-28 md:w-36 md:h-36 rounded-[8px] overflow-hidden flex items-center justify-center" style={{ background: "var(--color-board)" }}>
                 {ADVISOR_PHOTO ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -77,7 +75,7 @@ export default function AboutPage() {
                   <WhatsAppLink source="about_card" href={`https://wa.me/66611965363?text=${encodeURIComponent("Hi Tonkla! I have a question about health insurance in Thailand.")}`} className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white" style={{ background: "var(--whatsapp)" }}>
                     <MessageCircle size={15} /> WhatsApp
                   </WhatsAppLink>
-                  <LineLink source="about_card" href="https://line.me/ti/p/~@covercareTH" className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white" style={{ background: "#06C755" }}>
+                  <LineLink source="about_card" href="https://line.me/ti/p/~@covercareTH" className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white" style={{ background: "var(--line)" }}>
                     LINE
                   </LineLink>
                 </div>
@@ -85,7 +83,7 @@ export default function AboutPage() {
             </div>
 
             {/* Origin story */}
-            <div className="bg-white rounded-[8px] shadow-sm border border-gray-100 p-8 mb-12 max-w-3xl mx-auto">
+            <div className="bg-cotton rounded-[8px] shadow-sm border border-gray-100 p-8 mb-12 max-w-3xl mx-auto">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Why we built CoverCare</h2>
               <p className="text-gray-600 leading-relaxed mb-4">
                 CoverCare Thailand started when we noticed how many foreigners — nomads, retirees, long-stay
@@ -106,7 +104,7 @@ export default function AboutPage() {
                 { icon: Heart, title: "Help at the hospital", desc: "Most brokers stop at the signup. We check direct billing before a planned stay and help you with the claim documents." },
                 { icon: Globe, title: "Foreigner-focused", desc: "English-speaking service for foreigners living in Thailand — working, retired or long-stay. Built around how you actually live here." },
               ].map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="bg-white border border-gray-100 rounded-xl p-6 text-center shadow-sm">
+                <div key={title} className="bg-cotton border border-gray-100 rounded-xl p-6 text-center shadow-sm">
                   <div className="bg-sky-50 w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-4">
                     <Icon size={22} className="text-sky-600" />
                   </div>

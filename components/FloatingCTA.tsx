@@ -14,7 +14,7 @@ export default function FloatingCTA() {
     >
       <span
         className="flex items-center justify-center w-7 h-7 rounded-full flex-shrink-0"
-        style={{ background: "var(--whatsapp)", color: "#06301A" }}
+        style={{ background: "var(--whatsapp)", color: "var(--whatsapp-ink)" }}
       >
         <MessageCircle size={15} strokeWidth={1.75} aria-hidden />
       </span>

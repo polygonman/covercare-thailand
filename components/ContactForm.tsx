@@ -46,7 +46,7 @@ const inputBase: React.CSSProperties = {
   padding: "10px 14px",
   fontSize: 14,
   outline: "none",
-  background: "rgba(255,255,255,0.7)",
+  background: "var(--cotton)",
   color: "var(--navy-900)",
   transition: "border-color 150ms, box-shadow 150ms",
 }
@@ -191,7 +191,7 @@ export default function ContactForm() {
                 className="p-4 rounded-[8px] text-left text-sm font-medium transition duration-150 cursor-pointer border-2"
                 style={{
                   borderColor: selectedSegment === value ? "var(--sky-500)" : "var(--ink-200)",
-                  background: selectedSegment === value ? "var(--sky-50)" : "rgba(255,255,255,0.5)",
+                  background: selectedSegment === value ? "var(--sky-50)" : "var(--cotton)",
                   color: "var(--navy-900)",
                   ...(arr.length % 2 !== 0 && i === arr.length - 1 ? { gridColumn: "span 2" } : {}),
                 }}
@@ -201,7 +201,7 @@ export default function ContactForm() {
             ))}
           </div>
           {errors.segment && (
-            <p className="text-sm mt-2" style={{ color: "#D14343" }}>{errors.segment.message}</p>
+            <p className="text-sm mt-2" style={{ color: "var(--color-error)" }}>{errors.segment.message}</p>
           )}
           <button
             type="button"
@@ -209,7 +209,7 @@ export default function ContactForm() {
             className="mt-6 w-full py-3 rounded-full text-sm font-semibold text-white transition duration-150 hover:opacity-90"
             style={{ background: "var(--sky-500)", boxShadow: "var(--glow-sky-soft)" }}
           >
-            Continue →
+            Continue
           </button>
         </div>
       )}
@@ -228,7 +228,7 @@ export default function ContactForm() {
                   className="flex items-center gap-3 p-3 rounded-xl cursor-pointer transition duration-150 border-2"
                   style={{
                     borderColor: checked ? "var(--sky-500)" : "var(--ink-200)",
-                    background: checked ? "var(--sky-50)" : "rgba(255,255,255,0.5)",
+                    background: checked ? "var(--sky-50)" : "var(--cotton)",
                   }}
                 >
                   <input
@@ -250,7 +250,7 @@ export default function ContactForm() {
             })}
           </div>
           {errors.needs && (
-            <p className="text-sm mt-2" style={{ color: "#D14343" }}>{errors.needs.message}</p>
+            <p className="text-sm mt-2" style={{ color: "var(--color-error)" }}>{errors.needs.message}</p>
           )}
           <div className="flex gap-3 mt-6">
             <button
@@ -267,7 +267,7 @@ export default function ContactForm() {
               className="flex-1 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90"
               style={{ background: "var(--sky-500)" }}
             >
-              Continue →
+              Continue
             </button>
           </div>
         </div>
@@ -287,7 +287,7 @@ export default function ContactForm() {
                 onFocus={(e) => { e.target.style.borderColor = "var(--sky-500)"; e.target.style.boxShadow = "var(--glow-sky)"; }}
                 onBlur={(e) => { e.target.style.borderColor = "var(--ink-200)"; e.target.style.boxShadow = "none"; }}
               />
-              {errors.name && <p className="text-xs mt-1" style={{ color: "#D14343" }}>{errors.name.message}</p>}
+              {errors.name && <p className="text-xs mt-1" style={{ color: "var(--color-error)" }}>{errors.name.message}</p>}
             </div>
             <div>
               <label className="block text-sm font-medium mb-1 text-navy-700">Email</label>
@@ -299,7 +299,7 @@ export default function ContactForm() {
                 onFocus={(e) => { e.target.style.borderColor = "var(--sky-500)"; e.target.style.boxShadow = "var(--glow-sky)"; }}
                 onBlur={(e) => { e.target.style.borderColor = "var(--ink-200)"; e.target.style.boxShadow = "none"; }}
               />
-              {errors.email && <p className="text-xs mt-1" style={{ color: "#D14343" }}>{errors.email.message}</p>}
+              {errors.email && <p className="text-xs mt-1" style={{ color: "var(--color-error)" }}>{errors.email.message}</p>}
             </div>
             <div>
               <label className="block text-sm font-medium mb-1 text-navy-700">WhatsApp Number</label>
@@ -310,7 +310,7 @@ export default function ContactForm() {
                 onFocus={(e) => { e.target.style.borderColor = "var(--sky-500)"; e.target.style.boxShadow = "var(--glow-sky)"; }}
                 onBlur={(e) => { e.target.style.borderColor = "var(--ink-200)"; e.target.style.boxShadow = "none"; }}
               />
-              {errors.whatsapp && <p className="text-xs mt-1" style={{ color: "#D14343" }}>{errors.whatsapp.message}</p>}
+              {errors.whatsapp && <p className="text-xs mt-1" style={{ color: "var(--color-error)" }}>{errors.whatsapp.message}</p>}
             </div>
             <div>
               <label className="block text-sm font-medium mb-1 text-navy-700">
@@ -330,7 +330,7 @@ export default function ContactForm() {
             <div
               role="alert"
               className="mt-4 rounded-xl px-4 py-3 text-sm"
-              style={{ background: "#FDECEC", border: "1px solid #F5C2C2", color: "#8A1C1C", lineHeight: 1.5 }}
+              style={{ background: "var(--coral-100)", border: "1px solid #F5C2C2", color: "var(--color-error)", lineHeight: 1.5 }}
             >
               <p className="font-semibold mb-1">Your request was not sent</p>
               <p className="mb-3">{error}</p>

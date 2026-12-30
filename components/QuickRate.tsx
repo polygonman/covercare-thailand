@@ -110,7 +110,7 @@ export default function QuickRate({ compact = false }: { compact?: boolean }) {
       {/* OPD */}
       <div className="flex flex-col gap-2">
         <button type="button" aria-pressed={opd} onClick={() => setOpd(!opd)} className="flex items-center gap-3 py-1 border-0 bg-transparent cursor-pointer text-left">
-          <span className="w-5 h-5 rounded-[5px] flex items-center justify-center shrink-0" style={opd ? { background: "var(--board)", color: "#fff" } : { boxShadow: "var(--press-groove)", background: "var(--paper-2)", color: "transparent" }}>
+          <span className="w-5 h-5 rounded-[5px] flex items-center justify-center shrink-0" style={opd ? { background: "var(--board)", color: "var(--on-board)" } : { boxShadow: "var(--press-groove)", background: "var(--paper-2)", color: "transparent" }}>
             <Check size={13} strokeWidth={2.5} aria-hidden />
           </span>
           <span>
@@ -139,7 +139,7 @@ export default function QuickRate({ compact = false }: { compact?: boolean }) {
           <span className={label} style={labelStyle}>Optional riders (we&apos;ll price these for you)</span>
           <div className="flex flex-wrap gap-2">
             {RIDERS.map((r) => (
-              <button key={r} type="button" aria-pressed={riders.includes(r)} onClick={() => toggleRider(r)} className="min-h-[36px] px-3 text-[13px] rounded-[8px] font-medium border-0 cursor-pointer" style={riders.includes(r) ? { background: "var(--board)", color: "#fff" } : { background: "var(--cotton)", color: "var(--navy-900)", boxShadow: "var(--edge-stock)" }}>
+              <button key={r} type="button" aria-pressed={riders.includes(r)} onClick={() => toggleRider(r)} className="min-h-[36px] px-3 text-[13px] rounded-[8px] font-medium border-0 cursor-pointer" style={riders.includes(r) ? { background: "var(--board)", color: "var(--on-board)" } : { background: "var(--cotton)", color: "var(--navy-900)", boxShadow: "var(--edge-stock)" }}>
                 {riders.includes(r) ? "Added: " : "Add "}{r}
               </button>
             ))}
@@ -163,7 +163,7 @@ export default function QuickRate({ compact = false }: { compact?: boolean }) {
 
       {/* CTAs */}
       <div className="flex flex-col gap-2">
-        <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 w-full min-h-[48px] rounded-[8px] text-sm font-medium transition-[transform,box-shadow] duration-200 hover:-translate-y-px" style={{ background: "var(--whatsapp)", boxShadow: "var(--cast-stock)", color: "#06301A" }}>
+        <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 w-full min-h-[48px] rounded-[8px] text-sm font-medium transition-[transform,box-shadow] duration-200 hover:-translate-y-px" style={{ background: "var(--whatsapp)", boxShadow: "var(--cast-stock)", color: "var(--whatsapp-ink)" }}>
           <MessageCircle size={16} strokeWidth={1.75} aria-hidden /> Send my plan &amp; get a real quote
         </a>
         {!compact && (

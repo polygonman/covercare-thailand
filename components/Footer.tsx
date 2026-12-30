@@ -72,7 +72,7 @@ export default function Footer() {
 
         <div
           className="pt-6 flex flex-col md:flex-row justify-between items-center gap-2 text-xs"
-          style={{ borderTop: "1px solid rgba(255,255,255,0.06)", color: "var(--ink-500)" }}
+          style={{ borderTop: "1px solid var(--on-board-rule)", color: "var(--ink-500)" }}
         >
           <p>© {new Date().getFullYear()} CoverCare Thailand. All rights reserved.</p>
           <p style={{ color: "var(--navy-400)" }}>Allianz Ayudhya · Authorised advisor{credentialLine() ? ` · ${credentialLine()}` : ""}</p>

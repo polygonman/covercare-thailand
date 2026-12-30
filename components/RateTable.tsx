@@ -21,7 +21,7 @@ export default function RateTable({ engineId }: { engineId: string }) {
         </thead>
         <tbody>
           {AGES.map((age, i) => (
-            <tr key={age} style={{ borderTop: "1px solid var(--glass-border)", background: i % 2 ? "transparent" : "rgba(0,30,77,0.015)" }}>
+            <tr key={age} style={{ borderTop: "1px solid var(--glass-border)", background: i % 2 ? "transparent" : "var(--paper-2)" }}>
               <td className="px-5 py-2.5 font-medium text-navy-800">{age}</td>
               <td className="px-5 py-2.5 text-right text-ink-700" style={{ fontFamily: "var(--font-geist-mono)" }}>{thb(allIn(engineId, age, "m"))}</td>
               <td className="px-5 py-2.5 text-right text-ink-700" style={{ fontFamily: "var(--font-geist-mono)" }}>{thb(allIn(engineId, age, "f"))}</td>

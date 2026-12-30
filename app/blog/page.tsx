@@ -39,7 +39,7 @@ export default function BlogPage() {
           </div>
         </section>
 
-        <section className="py-12 bg-white">
+        <section className="py-12 bg-cotton">
           <div className="max-w-4xl mx-auto px-4">
             <div className="flex flex-col gap-6">
               {articles.map(({ slug, title, excerpt, date, readTime, tag }) => (
