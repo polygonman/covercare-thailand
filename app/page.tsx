@@ -29,7 +29,7 @@ export default function Home() {
         <GuideBanner />
         {/* Reviews hidden until their source is confirmed (Dec 2026) */}
         <FAQ />
-        <ContactSection />
+        <ContactSection home />
       </main>
       <Footer />
       <FloatingCTA />
