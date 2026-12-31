@@ -20,7 +20,11 @@ export default function QaSheet() {
     setCfg({ p: q.get("p") ?? "/", w: num("w", 390), y: num("y", 0), n: num("n", 4), s: num("s", 1), h: num("h", 940), open: q.get("open") === "1", click: q.get("click") ?? "" })
   }, [])
 
-  if (!cfg) return null
+  // The frames wait a moment, so a page snapshot taken on load stays small.
+  const [ready, setReady] = useState(false)
+  useEffect(() => { const t = setTimeout(() => setReady(true), 3500); return () => clearTimeout(t) }, [])
+
+  if (!cfg || !ready) return <p>waiting</p>
 
   function loaded(i: number, f: HTMLIFrameElement) {
     setTimeout(() => {
