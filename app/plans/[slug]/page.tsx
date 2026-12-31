@@ -41,7 +41,7 @@ export default async function PlanDetail({ params }: { params: Promise<{ slug: s
     return (
       <>
         <Navbar />
-        <main>
+        <main className="fit-wide">
           <VisualPlanPage p={p} v={visual} />
         </main>
         <Footer />

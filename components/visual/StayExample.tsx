@@ -63,15 +63,15 @@ export default function StayExample({ roomPerDay, doctorPerDay }: { roomPerDay: 
         </ul>
       </div>
 
-      <div className="rounded-3xl p-5 sm:p-6 flex flex-col justify-center gap-4" aria-live="polite" style={{ background: "var(--navy-900)" }}>
-        <p className="text-sm" style={{ color: "var(--navy-200)" }}>Total bill {thb(s.bill)}</p>
+      <div className="rounded-3xl p-5 sm:p-6 flex flex-col justify-center gap-4 lg:gap-6 lg:p-9" aria-live="polite" style={{ background: "var(--navy-900)" }}>
+        <p className="text-sm lg:text-base" style={{ color: "var(--navy-200)" }}>Total bill {thb(s.bill)}</p>
         <div>
           <p className="flex items-center gap-2 text-sm font-semibold" style={{ color: "#fff" }}><span className="w-3 h-3 rounded-sm" aria-hidden style={{ background: "var(--sky-400)" }} /> The plan pays</p>
-          <p className="text-3xl font-black" style={{ color: "#fff", letterSpacing: "-0.02em" }}>{thb(s.plan)}</p>
+          <p className="text-3xl lg:text-5xl font-black" style={{ color: "#fff", letterSpacing: "-0.02em" }}>{thb(s.plan)}</p>
         </div>
         <div>
           <p className="flex items-center gap-2 text-sm font-semibold" style={{ color: "#fff" }}><span className="w-3 h-3 rounded-sm" aria-hidden style={{ background: YOU }} /> You pay</p>
-          <p className="text-3xl font-black" style={{ color: "#fff", letterSpacing: "-0.02em" }}>{thb(s.you)}</p>
+          <p className="text-3xl lg:text-5xl font-black" style={{ color: "#fff", letterSpacing: "-0.02em" }}>{thb(s.you)}</p>
         </div>
         <span className="flex gap-0.5 h-4" aria-hidden>
           <span style={{ flex: s.plan, background: "var(--sky-400)", borderRadius: s.you ? "4px 0 0 4px" : 4 }} />

@@ -59,7 +59,7 @@ export default function ContactSection() {
         }}
       />
 
-      <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6">
+      <div className="relative z-10 max-w-[75rem] mx-auto px-4 sm:px-6">
         <div className="grid md:grid-cols-2 gap-8 md:gap-14 items-start">
           {/* Left: channels */}
           <div>

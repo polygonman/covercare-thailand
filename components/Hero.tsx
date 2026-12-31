@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowRight, CalendarClock, MessageCircle } from "lucide-react"
+import { ArrowRight, CalendarClock, Check, MessageCircle } from "lucide-react"
 import QuickRate from "@/components/QuickRate"
 import WhatsAppLink from "./WhatsAppLink"
 import LineLink from "./LineLink"
@@ -10,7 +10,12 @@ import AgeSexPicker from "./visual/AgeSexPicker"
 import PlanLadder from "./visual/PlanLadder"
 import { Fold, waLink } from "./visual/bits"
 
-export default function Hero() {
+export default function Hero({ direct, network }: { direct: number; network: number }) {
+  const points = [
+    "Real Allianz Ayudhya prices, before you talk to anyone",
+    `${direct} of ${network} network hospitals bill Allianz Ayudhya directly for hospital stays`,
+    "One advisor for your application, hospital visits and claims",
+  ]
   return (
     <section className="relative pt-28 md:pt-36 pb-12 md:pb-20 overflow-hidden">
       <div className="orbs" aria-hidden="true">
@@ -20,16 +25,25 @@ export default function Hero() {
       </div>
 
       <PickProvider>
-        <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 grid lg:grid-cols-[0.85fr_1fr] gap-x-14 gap-y-7 items-center">
-          <div>
-            <h1 className="text-4xl md:text-5xl font-black mb-4 leading-[1.05]" style={{ color: "var(--navy-950)", letterSpacing: "-0.04em" }}>
+        <div className="relative z-10 max-w-[75rem] mx-auto px-4 sm:px-6 grid lg:grid-cols-[0.9fr_1.1fr] gap-x-10 xl:gap-x-14 gap-y-7 items-center">
+          <div className="md:max-lg:flex md:max-lg:items-end md:max-lg:justify-between md:max-lg:gap-6">
+            <div>
+            <h1 className="text-4xl md:text-5xl lg:text-[2.6rem] xl:text-5xl font-black mb-4 leading-[1.05]" style={{ color: "var(--navy-950)", letterSpacing: "-0.04em" }}>
               Health insurance for<br />
               <span className="gradient-text">foreigners in Thailand.</span>
             </h1>
             <p className="text-lg leading-relaxed max-w-md" style={{ color: "var(--ink-600)" }}>
               Allianz Ayudhya plans, explained in English by a licensed advisor.
             </p>
-            <div className="hidden lg:block mt-8"><Ask /></div>
+            <ul className="hidden lg:grid gap-3 mt-7">
+              {points.map((t) => (
+                <li key={t} className="flex gap-3 text-base xl:text-lg leading-snug" style={{ color: "var(--navy-900)" }}>
+                  <Check size={22} strokeWidth={3} aria-hidden className="shrink-0" style={{ color: "#15803D" }} />{t}
+                </li>
+              ))}
+            </ul>
+            </div>
+            <div className="hidden md:block md:max-lg:max-w-[17rem] lg:mt-8"><Ask /></div>
           </div>
 
           <div className="rounded-[28px] p-4 sm:p-6" style={{ background: "var(--glass-bg-strong)", backdropFilter: "var(--blur-lg)", WebkitBackdropFilter: "var(--blur-lg)", border: "1px solid var(--glass-border)", boxShadow: "var(--glass-shadow-lg)" }}>
@@ -47,7 +61,7 @@ export default function Hero() {
             </Fold>
           </div>
 
-          <div className="lg:hidden"><Ask /></div>
+          <div className="md:hidden"><Ask /></div>
         </div>
       </PickProvider>
     </section>

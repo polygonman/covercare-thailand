@@ -25,7 +25,7 @@ function Lane({ title, tone, steps }: { title: string; tone: string; steps: Step
         {steps.map((s, i) => (
           <li key={i} className="relative flex flex-col items-center text-center px-1">
             <span className="w-12 h-12 rounded-full flex items-center justify-center" style={{ background: tone, color: "#fff", boxShadow: "0 0 0 4px #fff" }}><s.icon size={22} strokeWidth={1.75} aria-hidden /></span>
-            <span className="text-[13px] sm:text-sm leading-snug mt-2.5" style={{ color: "var(--ink-700)" }}>{s.text}</span>
+            <span className="text-[13px] sm:text-sm lg:text-base lg:leading-snug leading-snug mt-2.5" style={{ color: "var(--ink-700)" }}>{s.text}</span>
           </li>
         ))}
       </ol>
@@ -33,10 +33,10 @@ function Lane({ title, tone, steps }: { title: string; tone: string; steps: Step
   )
 }
 
-export default function ClaimPaths() {
+export default function ClaimPaths({ stacked }: { stacked?: boolean }) {
   return (
     <div>
-      <div className="grid md:grid-cols-2 gap-4">
+      <div className={`grid md:grid-cols-2 gap-4 ${stacked ? "lg:grid-cols-1" : ""}`}>
         <Lane title="Hospital with direct billing" tone="var(--navy-700)" steps={DIRECT} />
         <Lane title="Any other hospital in Thailand" tone="var(--sky-700)" steps={BACK} />
       </div>

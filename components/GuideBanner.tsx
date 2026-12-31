@@ -17,7 +17,7 @@ export default function GuideBanner() {
           filter: "blur(60px)",
         }}
       />
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+      <div className="relative z-10 max-w-[75rem] mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
         <div className="flex items-start gap-5">
           <div
             className="hidden md:flex w-12 h-12 rounded-xl items-center justify-center flex-shrink-0"
@@ -29,7 +29,7 @@ export default function GuideBanner() {
             <p className="text-xs font-semibold mb-1.5 uppercase tracking-wider" style={{ color: "var(--sky-300)" }}>
               Free PDF
             </p>
-            <h2 className="text-2xl font-black" style={{ color: "#fff", letterSpacing: "-0.02em" }}>
+            <h2 className="text-2xl lg:text-3xl font-black" style={{ color: "#fff", letterSpacing: "-0.02em" }}>
               The Expat&apos;s Complete Guide to Health Insurance in Thailand
             </h2>
           </div>

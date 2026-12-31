@@ -299,3 +299,16 @@ input[type="range"].slider::-moz-range-thumb {
   border: 2px solid var(--sky-500);
   cursor: pointer;
 }
+
+/* Pages marked .fit-wide grow with a big desktop screen, so text and pictures keep their
+   proportions on a 27-inch display instead of sitting small in the middle. Their widths are in rem. */
+@media (min-width: 1800px) {
+  html:has(.fit-wide) { font-size: 112.5%; }
+}
+@media (min-width: 2300px) {
+  html:has(.fit-wide) { font-size: 125%; }
+}
+@media (min-width: 1800px) {
+  html:has(.fit-wide) nav[aria-label="Primary"] { width: min(75rem, calc(100vw - 32px)) !important; }
+  html:has(.fit-wide) footer > div { max-width: 75rem; }
+}

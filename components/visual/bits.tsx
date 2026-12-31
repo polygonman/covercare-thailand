@@ -1,15 +1,15 @@
 // Small shared pieces for the "show, don't tell" pages. Same colours, fonts and cards as the site.
 import { ChevronDown } from "lucide-react"
 
-export const WRAP = "max-w-[1100px] mx-auto px-4 sm:px-6"
+export const WRAP = "max-w-[75rem] mx-auto px-4 sm:px-6"
 export const CARD: React.CSSProperties = { background: "#fff", border: "1px solid var(--ink-200)" }
 export const waLink = (t: string) => `https://wa.me/66611965363?text=${encodeURIComponent(t)}`
 
 export function Heading({ children, sub }: { children: React.ReactNode; sub?: React.ReactNode }) {
   return (
-    <header className="mb-5">
-      <h2 className="font-black" style={{ color: "var(--navy-950)", fontSize: "clamp(1.55rem,3.5vw,2.1rem)", letterSpacing: "-0.03em", lineHeight: 1.12 }}>{children}</h2>
-      {sub && <p className="text-base mt-1.5" style={{ color: "var(--ink-600)" }}>{sub}</p>}
+    <header className="mb-5 md:mb-7">
+      <h2 className="font-black" style={{ color: "var(--navy-950)", fontSize: "clamp(1.55rem,3.5vw,2.5rem)", letterSpacing: "-0.03em", lineHeight: 1.12 }}>{children}</h2>
+      {sub && <p className="text-base lg:text-lg mt-1.5" style={{ color: "var(--ink-600)" }}>{sub}</p>}
     </header>
   )
 }

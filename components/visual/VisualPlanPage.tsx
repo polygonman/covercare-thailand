@@ -2,7 +2,7 @@
 // bill, the four plans and the claim steps as pictures, with the full wording folded underneath.
 // Used for plans that have an entry in lib/planVisuals.ts; the others keep the text layout.
 import Link from "next/link"
-import { ArrowLeft, ArrowRight, CalendarClock, FileDown, FileText, HeartPulse, Mail, MapPin, MessageCircle, UserRound } from "lucide-react"
+import { ArrowLeft, ArrowRight, CalendarClock, Check, FileDown, FileText, HeartPulse, Mail, MapPin, MessageCircle, UserRound } from "lucide-react"
 import RateTable from "@/components/RateTable"
 import CoverageChecker from "@/components/CoverageChecker"
 import WhatsAppLink from "@/components/WhatsAppLink"
@@ -10,6 +10,9 @@ import LineLink from "@/components/LineLink"
 import { CompareTable } from "@/components/PlanSections"
 import { PLAN_IMAGE_SHADE, brochureEnNote, type PlanContent } from "@/lib/planContent"
 import type { PlanVisual } from "@/lib/planVisuals"
+import { PLAN_FIT } from "@/lib/planFacts"
+import { planEstimate } from "@/lib/planReply"
+import { thb } from "@/lib/quickRates"
 import { PickProvider } from "./pick"
 import { CARD, Fold, Heading, WRAP, waLink } from "./bits"
 import PriceByAge from "./PriceByAge"
@@ -33,11 +36,19 @@ const APPLY = [
 ]
 
 export default function VisualPlanPage({ p, v }: { p: PlanContent; v: PlanVisual }) {
+  const at35 = planEstimate({ planId: p.engineId, age: 35, gender: "m" })
+  const facts = [
+    { big: `฿${v.limit.base}M`, small: "a year for hospital care" },
+    { big: `฿${v.limit.doubled}M`, small: "a year after one of 10 serious illnesses" },
+    { big: thb(v.roomPerDay), small: "a day for your room" },
+    ...(at35 == null ? [] : [{ big: thb(at35), small: "a year for a healthy man of 35, estimate" }]),
+  ]
   return (
     <PickProvider>
       <section className="relative pt-24 md:pt-28">
         <div style={{ backgroundImage: `${PLAN_IMAGE_SHADE}, ${p.accent}, url(${p.image})`, backgroundSize: "cover", backgroundPosition: "right center" }}>
-          <div className={`${WRAP} py-8 md:py-14`}>
+          <div className={`${WRAP} py-8 md:py-14 lg:py-16 lg:grid lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:items-center`}>
+            <div>
             <Link href="/plans" className="inline-flex items-center gap-1.5 text-sm mb-4 py-1" style={{ color: "rgba(255,255,255,0.85)" }}>
               <ArrowLeft size={15} aria-hidden /> All plans
             </Link>
@@ -46,6 +57,18 @@ export default function VisualPlanPage({ p, v }: { p: PlanContent; v: PlanVisual
             <a href="#price" className="inline-flex items-center gap-2 min-h-12 mt-6 px-6 rounded-full text-base font-semibold" style={{ background: "#fff", color: "var(--navy-900)" }}>
               See my price <ArrowRight size={17} aria-hidden />
             </a>
+            </div>
+            {/* Tablet and up: the pitch in four numbers and who it suits. A phone shows the same facts further down. */}
+            <div className="hidden md:block mt-9 lg:mt-0">
+              <dl className="grid grid-cols-4 lg:grid-cols-2 gap-3">
+                {facts.map((f) => (
+                  <div key={f.small} className="flex flex-col-reverse justify-end rounded-2xl p-4 lg:p-5" style={{ background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.2)" }}>
+                    <dt className="text-sm leading-snug mt-1" style={{ color: "rgba(255,255,255,0.85)" }}>{f.small}</dt>
+                    <dd className="text-2xl lg:text-4xl font-black" style={{ color: "#fff", letterSpacing: "-0.03em" }}>{f.big}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </div>
       </section>
@@ -54,6 +77,7 @@ export default function VisualPlanPage({ p, v }: { p: PlanContent; v: PlanVisual
         <div className={WRAP}>
           <Heading>What you&apos;d pay</Heading>
           <PriceByAge engineId={p.engineId} source="plan_detail_top" />
+          <div className="md:grid md:grid-cols-2 md:gap-6 md:items-start">
           <Fold label="Prices for every age, men and women" className="mt-4">
             <RateTable engineId={p.engineId} />
           </Fold>
@@ -66,11 +90,24 @@ export default function VisualPlanPage({ p, v }: { p: PlanContent; v: PlanVisual
               </span>
             </p>
           )}
+          </div>
         </div>
       </section>
 
       <section className="py-9 md:py-12" style={WHITE}>
         <div className={WRAP}>
+          {PLAN_FIT[p.slug] && (
+            <div className="hidden md:block mb-14">
+              <Heading>A good fit if</Heading>
+              <ul className="grid grid-cols-3 gap-4">
+                {PLAN_FIT[p.slug].yes.map((t) => (
+                  <li key={t} className="flex gap-3 rounded-3xl p-5 text-base leading-snug" style={{ background: "var(--sky-50)", color: "var(--navy-950)" }}>
+                    <Check size={22} strokeWidth={3} aria-hidden className="shrink-0" style={{ color: "#15803D" }} />{t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <Heading>What the plan pays for</Heading>
           <CoverGrid v={v} />
         </div>
@@ -93,7 +130,7 @@ export default function VisualPlanPage({ p, v }: { p: PlanContent; v: PlanVisual
       <section className="py-9 md:py-12" style={GREY}>
         <div className={WRAP}>
           <Heading sub="Prices are estimates for the age and sex you picked above.">Or is another plan a better fit?</Heading>
-          <PlanLadder current={p.slug} />
+          <PlanLadder current={p.slug} across />
           <Fold label="Compare every detail in a table" className="mt-4">
             <CompareTable slug={p.slug} />
           </Fold>
@@ -103,9 +140,11 @@ export default function VisualPlanPage({ p, v }: { p: PlanContent; v: PlanVisual
       <section className="py-9 md:py-12" style={WHITE}>
         <div className={WRAP}>
           <Heading>How the hospital gets paid</Heading>
-          <ClaimPaths />
-          <div className="rounded-3xl overflow-hidden mt-5" style={CARD}>
-            <CoverageChecker />
+          <div className="lg:grid lg:grid-cols-2 lg:gap-6">
+            <ClaimPaths stacked />
+            <div className="rounded-3xl overflow-hidden mt-5 lg:mt-0 lg:flex lg:flex-col lg:justify-center lg:bg-slate-50" style={{ border: CARD.border }}>
+              <CoverageChecker />
+            </div>
           </div>
         </div>
       </section>
@@ -147,10 +186,13 @@ export default function VisualPlanPage({ p, v }: { p: PlanContent; v: PlanVisual
 
       <section className="py-10 md:py-14" style={WHITE}>
         <div className={WRAP}>
-          <div className="rounded-3xl p-6 sm:p-9" style={{ background: "linear-gradient(135deg, var(--navy-800), var(--navy-950))" }}>
-            <h2 className="text-2xl md:text-3xl font-black" style={{ color: "#fff", letterSpacing: "-0.02em" }}>Still have a question?</h2>
+          <div className="rounded-3xl p-6 sm:p-9 lg:px-12 md:flex md:items-center md:justify-between md:gap-10" style={{ background: "linear-gradient(135deg, var(--navy-800), var(--navy-950))" }}>
+            <div>
+            <h2 className="text-2xl md:text-4xl font-black" style={{ color: "#fff", letterSpacing: "-0.02em" }}>Still have a question?</h2>
             <p className="text-base mt-1.5" style={{ color: "var(--navy-200)" }}>Ask a licensed advisor, in English.</p>
-            <div className="flex flex-col sm:flex-row flex-wrap gap-3 mt-5">
+            </div>
+            <div className="shrink-0">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3 mt-5 md:mt-0">
               <WhatsAppLink source="plan_detail_channel" href={waLink(`Hi! I have questions about ${p.name}.`)} className={WA_BTN} style={WA_GREEN}><MessageCircle size={18} aria-hidden /> WhatsApp</WhatsAppLink>
               <LineLink source="plan_detail_channel" href="https://line.me/ti/p/~@covercareTH" className={WA_BTN} style={{ background: "#fff", color: "var(--navy-900)" }}><MessageCircle size={18} aria-hidden style={{ color: "#06C755" }} /> LINE</LineLink>
             </div>
@@ -158,6 +200,7 @@ export default function VisualPlanPage({ p, v }: { p: PlanContent; v: PlanVisual
               <a href="mailto:covercareTH@gmail.com" className="inline-flex items-center gap-1.5 min-h-11 underline"><Mail size={15} aria-hidden /> covercareTH@gmail.com</a>
               <Link href="/#contact" className="inline-flex items-center min-h-11 underline">Contact form</Link>
             </p>
+            </div>
           </div>
         </div>
       </section>

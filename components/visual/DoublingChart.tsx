@@ -9,7 +9,7 @@ const UNIT = 84 // height of the normal limit, px
 export default function DoublingChart({ limit }: { limit: PlanVisual["limit"] }) {
   const { base, doubled } = limit
   return (
-    <div className="grid md:grid-cols-[1.4fr_1fr] gap-4 items-start">
+    <div className="grid md:grid-cols-[1.4fr_1fr] gap-4 items-stretch">
       <figure className="rounded-3xl p-4 sm:p-6 m-0" style={CARD}>
         <div
           role="img"
@@ -43,8 +43,8 @@ export default function DoublingChart({ limit }: { limit: PlanVisual["limit"] })
         </div>
         <figcaption className="sr-only">Example of the doubled limit over six policy years</figcaption>
       </figure>
-      <div className="flex flex-col gap-3">
-        <ul className="text-base space-y-3" style={{ color: "var(--ink-700)" }}>
+      <div className="flex flex-col gap-3 md:gap-5 md:rounded-3xl md:p-6 md:bg-white md:border md:border-[var(--ink-200)]">
+        <ul className="text-base lg:text-lg space-y-3 md:flex-1 md:flex md:flex-col md:justify-center md:gap-2" style={{ color: "var(--ink-700)" }}>
           <li><strong style={{ color: "var(--navy-950)" }}>From the day it&apos;s found,</strong> and for the next 4 policy years.</li>
           <li><strong style={{ color: "var(--navy-950)" }}>Once for each illness</strong> on the list.</li>
           <li><strong style={{ color: "var(--navy-950)" }}>Daily limits stay the same,</strong> such as the room.</li>

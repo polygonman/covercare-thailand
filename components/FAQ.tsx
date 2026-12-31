@@ -39,11 +39,12 @@ export default function FAQ() {
 
   return (
     <section id="faq" className="py-10 md:py-16 relative scroll-mt-20">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6">
-        <header className="text-center mb-7 md:mb-10">
+      <div className="max-w-3xl lg:max-w-[75rem] mx-auto px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_1.7fr] lg:gap-16 lg:items-start">
+        <header className="text-center lg:text-left mb-7 md:mb-10 lg:mb-0">
           <h2 className="text-3xl md:text-4xl font-black" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>
             Common questions
           </h2>
+          <p className="hidden lg:block text-lg mt-1.5" style={{ color: "var(--ink-600)" }}>Tap one to read the answer.</p>
         </header>
 
         <div className="flex flex-col gap-3">
@@ -72,7 +73,7 @@ export default function FAQ() {
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-sm leading-snug">{q}</span>
+                  <span className="text-sm lg:text-base leading-snug">{q}</span>
                 </span>
                 <ChevronDown
                   size={18}
@@ -83,7 +84,7 @@ export default function FAQ() {
               {/* Always in the HTML, so search engines can read the answer too. */}
               <div
                 hidden={open !== i}
-                className="px-6 pb-5 text-sm leading-relaxed"
+                className="px-6 pb-5 text-sm lg:text-base leading-relaxed"
                 style={{
                   color: "var(--ink-600)",
                   borderTop: "1px solid var(--glass-border)",
