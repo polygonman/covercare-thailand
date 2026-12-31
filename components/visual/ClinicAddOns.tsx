@@ -23,9 +23,9 @@ export default function ClinicAddOns({ engineId, planName }: { engineId: string;
   ]
   return (
     <div>
-      <ul className="grid gap-3 md:gap-4 lg:grid-cols-3">
+      <ul className="grid gap-3 lg:gap-4 md:grid-cols-3">
         {options.map((o, i) => (
-          <li key={o.name} className="rounded-3xl p-5 sm:p-6 flex flex-col" style={CARD}>
+          <li key={o.name} className="rounded-3xl p-5 lg:p-6 flex flex-col" style={CARD}>
             <h3 className="text-base sm:text-lg font-bold" style={{ color: "var(--navy-950)" }}>{o.name}</h3>
             {o.price != null ? (
               <p className="mt-1"><strong className="text-2xl lg:text-3xl font-black" style={{ color: "var(--navy-900)", letterSpacing: "-0.02em" }}>{thb(o.price)}</strong> <span className="text-sm" style={{ color: "var(--ink-600)" }}>a year</span></p>
