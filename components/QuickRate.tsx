@@ -172,7 +172,7 @@ export default function QuickRate({ compact = false }: { compact?: boolean }) {
       {/* CTAs */}
       <div className="flex flex-col gap-2">
         <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 w-full py-3 rounded-full text-sm font-semibold text-white transition-all hover:opacity-90" style={{ background: "linear-gradient(160deg, #2EDF74, #25D366)" }}>
-          <MessageCircle size={15} strokeWidth={2.5} /> Send my plan &amp; get a real quote
+          <MessageCircle size={15} strokeWidth={2.5} /> Get a real quote
         </a>
         {!compact && (
           <Link href="/#contact" className="flex items-center justify-center gap-2 w-full py-2.5 rounded-full text-sm font-semibold text-navy-800 transition-all hover:opacity-90" style={{ background: "var(--ink-100)" }}>
