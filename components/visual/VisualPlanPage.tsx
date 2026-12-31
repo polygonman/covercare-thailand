@@ -156,7 +156,7 @@ export default function VisualPlanPage({ p, v }: { p: PlanContent; v: PlanVisual
             </div>
             <p className="flex flex-wrap gap-x-6 text-sm mt-4" style={{ color: "var(--navy-200)" }}>
               <a href="mailto:covercareTH@gmail.com" className="inline-flex items-center gap-1.5 min-h-11 underline"><Mail size={15} aria-hidden /> covercareTH@gmail.com</a>
-              <a href="/#contact" className="inline-flex items-center min-h-11 underline">Contact form</a>
+              <Link href="/#contact" className="inline-flex items-center min-h-11 underline">Contact form</Link>
             </p>
           </div>
         </div>
