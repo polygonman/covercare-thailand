@@ -311,4 +311,10 @@ input[type="range"].slider::-moz-range-thumb {
 @media (min-width: 1800px) {
   html:has(.fit-wide) nav[aria-label="Primary"] { width: min(75rem, calc(100vw - 32px)) !important; }
   html:has(.fit-wide) footer > div { max-width: 75rem; }
+  html:has(.fit-wide) nav[aria-label="Primary"] img { width: 7.25rem; height: auto; }
+  /* Icons have pixel sizes, so they are scaled to match the larger text. */
+  .fit-wide svg.lucide { scale: 1.12; }
+}
+@media (min-width: 2300px) {
+  .fit-wide svg.lucide { scale: 1.25; }
 }
