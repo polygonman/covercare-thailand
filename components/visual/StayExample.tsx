@@ -18,14 +18,14 @@ function Bar({ bill, you }: { bill: number; you: number }) {
   )
 }
 
-export default function StayExample({ roomPerDay, doctorPerDay }: { roomPerDay: number; doctorPerDay: number }) {
-  const [room, setRoom] = useState(8000)
+export default function StayExample({ roomPerDay, doctorPerDay, roomChoices }: { roomPerDay: number; doctorPerDay: number | null; roomChoices: number[] }) {
+  const [room, setRoom] = useState(roomChoices[1])
   const s = splitStay(room, { roomPerDay, doctorPerDay })
   const n = EXAMPLE_STAY.nights
   const lines = [
-    { icon: BedDouble, label: `Room, ${n} nights at ${thb(room)}`, ...s.room },
-    { icon: Stethoscope, label: `Doctor visits, ${n} days at ${thb(EXAMPLE_STAY.doctorPerDay)}`, ...s.doctor },
-    { icon: Scissors, label: "Surgery, medicine and tests", ...s.care },
+    { icon: BedDouble, label: `Room, ${n} nights at ${thb(room)}`, cap: `${thb(roomPerDay)} a night`, ...s.room },
+    { icon: Stethoscope, label: `Doctor visits, ${n} days at ${thb(EXAMPLE_STAY.doctorPerDay)}`, cap: `${thb(doctorPerDay ?? 0)} a day`, ...s.doctor },
+    { icon: Scissors, label: "Surgery, medicine and tests", cap: "", ...s.care },
   ]
 
   return (
@@ -34,7 +34,7 @@ export default function StayExample({ roomPerDay, doctorPerDay }: { roomPerDay: 
         <fieldset>
           <legend className="text-sm font-semibold text-navy-800 mb-2">Pick a room price a night</legend>
           <div className="grid grid-cols-3 gap-2">
-            {EXAMPLE_STAY.roomChoices.map((r) => (
+            {roomChoices.map((r) => (
               <button
                 key={r}
                 type="button"
@@ -57,7 +57,7 @@ export default function StayExample({ roomPerDay, doctorPerDay }: { roomPerDay: 
                 <strong>{thb(l.bill)}</strong>
               </span>
               <Bar bill={l.bill} you={l.you} />
-              {l.you > 0 && <span className="block text-sm mt-1.5" style={{ color: "var(--ink-700)" }}>You pay {thb(l.you)}: the plan covers {thb(roomPerDay)} a night.</span>}
+              {l.you > 0 && <span className="block text-sm mt-1.5" style={{ color: "var(--ink-700)" }}>You pay {thb(l.you)}: the plan covers {l.cap}.</span>}
             </li>
           ))}
         </ul>

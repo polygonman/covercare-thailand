@@ -22,14 +22,17 @@ import StayExample from "./StayExample"
 import PlanLadder from "./PlanLadder"
 import ClaimPaths from "./ClaimPaths"
 import CoverStarts from "./CoverStarts"
+import Deductible from "./Deductible"
+import ClinicAddOns from "./ClinicAddOns"
+import EverydayCare from "./EverydayCare"
 
 const WHITE = { background: "#fff" }
 const GREY = { background: "var(--ink-50)" }
 const WA_BTN = "inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 rounded-full text-base font-semibold text-white"
 const WA_GREEN = { background: "#15803D" }
 
-const APPLY = [
-  { icon: UserRound, title: "Age 11 to 70", text: "Then renew each year to 89" },
+const applyCards = (renewTo: number) => [
+  { icon: UserRound, title: "Age 11 to 70", text: `Then renew each year to ${renewTo}` },
   { icon: MapPin, title: "In Thailand now", text: "Valid visa or work permit, and a Thai phone number" },
   { icon: HeartPulse, title: "Tell us every health condition", text: "Leave one out and a claim can be refused" },
   { icon: FileText, title: "Comes with a life policy", text: "A small Whole Life A99/20, already in our prices" },
@@ -39,7 +42,7 @@ export default function VisualPlanPage({ p, v }: { p: PlanContent; v: PlanVisual
   const at35 = planEstimate({ planId: p.engineId, age: 35, gender: "m" })
   const facts = [
     { big: `฿${v.limit.base}M`, small: "a year for hospital care" },
-    { big: `฿${v.limit.doubled}M`, small: "a year after one of 10 serious illnesses" },
+    v.second,
     { big: thb(v.roomPerDay), small: "a day for your room" },
     ...(at35 == null ? [] : [{ big: thb(at35), small: "a year for a healthy man of 35, estimate" }]),
   ]
@@ -93,7 +96,7 @@ export default function VisualPlanPage({ p, v }: { p: PlanContent; v: PlanVisual
           <Heading>What you&apos;d pay</Heading>
           <PriceByAge engineId={p.engineId} source="plan_detail_top" />
           <div className="md:grid md:grid-cols-2 md:gap-6 md:items-start">
-          <Fold label="Prices for every age, men and women" className="mt-4">
+          <Fold label="Prices for every age, men and women" className={`mt-4 ${p.notice ? "" : "md:col-span-2"}`}>
             <RateTable engineId={p.engineId} />
           </Fold>
           {p.notice && (
@@ -106,6 +109,7 @@ export default function VisualPlanPage({ p, v }: { p: PlanContent; v: PlanVisual
             </p>
           )}
           </div>
+          {v.deductible && <Deductible d={v.deductible} />}
         </div>
       </section>
 
@@ -118,15 +122,31 @@ export default function VisualPlanPage({ p, v }: { p: PlanContent; v: PlanVisual
 
       <section className="py-9 md:py-12" style={GREY}>
         <div className={WRAP}>
-          <Heading sub="If you get one of 10 serious illnesses, your yearly limit doubles.">฿{v.limit.base}M becomes ฿{v.limit.doubled}M</Heading>
-          <DoublingChart limit={v.limit} />
+          {v.limit.doubled && (
+            <>
+              <Heading sub="If you get one of 10 serious illnesses, your yearly limit doubles.">฿{v.limit.base}M becomes ฿{v.limit.doubled}M</Heading>
+              <DoublingChart limit={{ base: v.limit.base, doubled: v.limit.doubled }} />
+            </>
+          )}
+          {v.clinicAddOn && (
+            <>
+              <Heading sub="Start with hospital care. Add clinic visits only if you'll use them.">Hospital only, or clinic visits too?</Heading>
+              <ClinicAddOns engineId={p.engineId} planName={p.shortName} />
+            </>
+          )}
+          {v.everyday && (
+            <>
+              <Heading sub="On our other plans these are smaller, an add-on, or not offered.">Everyday care is already in</Heading>
+              <EverydayCare items={v.everyday} />
+            </>
+          )}
         </div>
       </section>
 
       <section className="py-9 md:py-12" style={WHITE}>
         <div className={WRAP}>
           <Heading sub="Five nights in hospital with surgery.">Who pays what</Heading>
-          <StayExample roomPerDay={v.roomPerDay} doctorPerDay={v.doctorPerDay} />
+          <StayExample roomPerDay={v.roomPerDay} doctorPerDay={v.doctorPerDay} roomChoices={v.roomChoices} />
         </div>
       </section>
 
@@ -156,7 +176,7 @@ export default function VisualPlanPage({ p, v }: { p: PlanContent; v: PlanVisual
         <div className={WRAP}>
           <Heading>Before you apply</Heading>
           <ul className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 md:gap-4">
-            {APPLY.map((a) => (
+            {applyCards(v.renewTo).map((a) => (
               <li key={a.title} className="rounded-3xl p-4 sm:p-5" style={CARD}>
                 <a.icon size={24} strokeWidth={1.75} aria-hidden style={{ color: "var(--navy-700)" }} />
                 <strong className="block text-[15px] leading-snug mt-2.5" style={{ color: "var(--navy-950)" }}>{a.title}</strong>

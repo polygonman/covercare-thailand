@@ -6,7 +6,7 @@ import { CARD, Fold } from "./bits"
 const YEARS = [1, 2, 3, 4, 5, 6]
 const UNIT = 84 // height of the normal limit, px
 
-export default function DoublingChart({ limit }: { limit: PlanVisual["limit"] }) {
+export default function DoublingChart({ limit }: { limit: Required<PlanVisual["limit"]> }) {
   const { base, doubled } = limit
   return (
     <div className="grid md:grid-cols-[1.4fr_1fr] gap-4 items-stretch">

@@ -41,7 +41,7 @@ export const PLAN_FIT: Record<string, { yes: string[]; no: string[] }> = {
     no: [
       "You see a doctor often and want out-patient visits included (here it's an add-on).",
       "You want a room allowance above ฿3,000 a day.",
-      "You want check-ups and vaccinations covered (First Class Ultra includes them).",
+      "You want larger check-up and vaccination cover (here ฿1,000 a year after 12 months; First Class Ultra ฿100M includes far more).",
     ],
   },
   "my-double-care-15m": {

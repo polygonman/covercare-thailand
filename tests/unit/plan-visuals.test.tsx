@@ -2,7 +2,8 @@ import { describe, it, expect } from "vitest"
 import { fireEvent, render, screen } from "@testing-library/react"
 import { LADDER, PLAN_VISUALS, TEN_ILLNESSES, splitStay } from "@/lib/planVisuals"
 import { COMPARE } from "@/lib/planFacts"
-import { PLANS } from "@/lib/quickRates"
+import { PLANS, annualPremium, opdPremium } from "@/lib/quickRates"
+import { planEstimate } from "@/lib/planReply"
 import StayExample from "@/components/visual/StayExample"
 
 const v = PLAN_VISUALS["my-double-care-15m"]
@@ -27,8 +28,31 @@ describe("plan pictures", () => {
     expect(TEN_ILLNESSES).toHaveLength(10)
   })
 
+  it("uses each plan's own limits in the pictures", () => {
+    LADDER.forEach((p) => {
+      const x = PLAN_VISUALS[p.slug]
+      expect(x.limit).toEqual({ base: p.limit, ...(p.doubled ? { doubled: p.doubled } : {}) })
+      expect(`฿${x.roomPerDay.toLocaleString("en-US")}`).toBe(p.room)
+      expect(x.capped[0].value).toBe(p.room)
+    })
+    // 8M: the room and the doctor are both over the daily limit. First Class Ultra has no doctor limit.
+    expect(splitStay(8000, PLAN_VISUALS["my-double-care-8m"])).toMatchObject({ bill: 355000, you: 30000 })
+    expect(splitStay(12000, PLAN_VISUALS["first-class-ultra-80m"])).toMatchObject({ bill: 375000, you: 10000 })
+    expect(splitStay(12000, PLAN_VISUALS["first-class-ultra-100m"])).toMatchObject({ bill: 375000, you: 0 })
+  })
+
+  it("matches the prices printed in the brochures", () => {
+    // Double Care page 5, man of 35, health plan only. First Class Ultra page 6, with the life policy.
+    expect(annualPremium("mdc8", 35, "m")).toBe(PLAN_VISUALS["my-double-care-8m"].deductible!.without)
+    const fc80 = PLANS.find((x) => x.id === "fc80")!
+    expect(planEstimate({ planId: "fc80", age: 35, gender: "m" })).toBe(48159)
+    expect(48159 + opdPremium(fc80, 35, "m")!).toBe(75506)
+    expect(planEstimate({ planId: "fc100", age: 35, gender: "m" })).toBe(108093)
+    expect(planEstimate({ planId: "fc100", age: 50, gender: "f" })).toBe(195922)
+  })
+
   it("labels the bill as an example and updates it with the room price", () => {
-    render(<StayExample roomPerDay={v.roomPerDay} doctorPerDay={v.doctorPerDay} />)
+    render(<StayExample roomPerDay={v.roomPerDay} doctorPerDay={v.doctorPerDay} roomChoices={v.roomChoices} />)
     expect(screen.getByText(/Example only/)).toBeInTheDocument()
     fireEvent.click(screen.getByRole("button", { name: "฿12,000" }))
     expect(screen.getByText("฿30,000")).toBeInTheDocument()
