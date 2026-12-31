@@ -109,7 +109,7 @@ export default function VisualPlanPage({ p, v }: { p: PlanContent; v: PlanVisual
             </p>
           )}
           </div>
-          {v.deductible && <Deductible d={v.deductible} />}
+          {v.deductible && <Deductible engineId={p.engineId} d={v.deductible} />}
         </div>
       </section>
 
