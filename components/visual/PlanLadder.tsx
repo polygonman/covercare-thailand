@@ -37,8 +37,9 @@ export default function PlanLadder({ current }: { current?: string }) {
                   <span style={{ width: `${(p.limit / TOP) * 100}%`, background: "var(--navy-700)", borderRadius: p.doubled ? "4px 0 0 4px" : 4 }} />
                   {p.doubled && <span style={{ width: `${((p.doubled - p.limit) / TOP) * 100}%`, background: "var(--sky-300)", borderRadius: "0 4px 4px 0" }} />}
                 </span>
-                <span className="text-[13px] font-semibold shrink-0" style={{ color: "var(--navy-900)" }}>
-                  ฿{p.limit}M{p.doubled ? <> <span className="font-normal" style={{ color: "var(--ink-600)" }}>doubles to</span> ฿{p.doubled}M</> : null}
+                {/* One width for every plan, so the bars share a scale. */}
+                <span className="text-[13px] font-semibold shrink-0 w-24 whitespace-nowrap" style={{ color: "var(--navy-900)" }}>
+                  ฿{p.limit}M{p.doubled ? <><span className="sr-only"> doubles to </span><span aria-hidden className="font-normal" style={{ color: "var(--ink-600)" }}> → </span>฿{p.doubled}M</> : null}
                 </span>
               </span>
               <span className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-[13px]" style={{ color: "var(--ink-700)" }}>
