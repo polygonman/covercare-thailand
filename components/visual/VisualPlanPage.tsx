@@ -73,6 +73,21 @@ export default function VisualPlanPage({ p, v }: { p: PlanContent; v: PlanVisual
         </div>
       </section>
 
+      {PLAN_FIT[p.slug] && (
+        <section className="hidden md:block py-12" style={WHITE}>
+          <div className={WRAP}>
+              <Heading>A good fit if</Heading>
+              <ul className="grid grid-cols-3 gap-4">
+                {PLAN_FIT[p.slug].yes.map((t) => (
+                  <li key={t} className="flex gap-3 rounded-3xl p-5 text-base leading-snug" style={{ background: "var(--sky-50)", color: "var(--navy-950)" }}>
+                    <Check size={22} strokeWidth={3} aria-hidden className="shrink-0" style={{ color: "#15803D" }} />{t}
+                  </li>
+                ))}
+              </ul>
+          </div>
+        </section>
+      )}
+
       <section className="py-9 md:py-12 scroll-mt-20" id="price" style={GREY}>
         <div className={WRAP}>
           <Heading>What you&apos;d pay</Heading>
@@ -96,18 +111,6 @@ export default function VisualPlanPage({ p, v }: { p: PlanContent; v: PlanVisual
 
       <section className="py-9 md:py-12" style={WHITE}>
         <div className={WRAP}>
-          {PLAN_FIT[p.slug] && (
-            <div className="hidden md:block mb-14">
-              <Heading>A good fit if</Heading>
-              <ul className="grid grid-cols-3 gap-4">
-                {PLAN_FIT[p.slug].yes.map((t) => (
-                  <li key={t} className="flex gap-3 rounded-3xl p-5 text-base leading-snug" style={{ background: "var(--sky-50)", color: "var(--navy-950)" }}>
-                    <Check size={22} strokeWidth={3} aria-hidden className="shrink-0" style={{ color: "#15803D" }} />{t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
           <Heading>What the plan pays for</Heading>
           <CoverGrid v={v} />
         </div>

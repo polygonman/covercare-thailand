@@ -44,7 +44,7 @@ export default function PlanLadder({ current, across }: { current?: string; acro
                 </span>
               </span>
               <span className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-[13px] md:flex-col md:gap-y-1.5 md:mt-3 md:text-sm" style={{ color: "var(--ink-700)" }}>
-                <span className="flex items-center gap-1.5"><BedDouble size={15} aria-hidden style={{ color: "var(--sky-700)" }} /><span className="sr-only">Room: </span>{p.room} a day</span>
+                <span className="flex items-center gap-1.5"><BedDouble size={15} aria-hidden style={{ color: "var(--sky-700)" }} /><span className="sr-only md:not-sr-only">Room: </span>{p.room} a day</span>
                 <span className="flex items-center gap-1.5"><Stethoscope size={15} aria-hidden style={{ color: "var(--sky-700)" }} />Clinic visits: {p.clinicIn ? <strong>{p.clinic.toLowerCase()}</strong> : p.clinic.toLowerCase()}</span>
               </span>
             </>

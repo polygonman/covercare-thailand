@@ -1,7 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown } from "lucide-react"
+import { ChevronDown, MessageCircle } from "lucide-react"
+import WhatsAppLink from "./WhatsAppLink"
 import { annualPremium, mainContract, thb } from "@/lib/quickRates"
 
 // All-in yearly price for a healthy 35-year-old man, from the rate engine.
@@ -44,7 +45,10 @@ export default function FAQ() {
           <h2 className="text-3xl md:text-4xl font-black" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>
             Common questions
           </h2>
-          <p className="hidden lg:block text-lg mt-1.5" style={{ color: "var(--ink-600)" }}>Tap one to read the answer.</p>
+          <p className="hidden lg:block text-lg mt-1.5" style={{ color: "var(--ink-600)" }}>Yours isn&apos;t here? Ask us, in English.</p>
+          <WhatsAppLink source="faq" href={`https://wa.me/66611965363?text=${encodeURIComponent("Hi! I have a question about health insurance in Thailand.")}`} className="hidden lg:inline-flex items-center gap-2 min-h-12 px-6 mt-6 rounded-full text-base font-semibold text-white" style={{ background: "#15803D" }}>
+            <MessageCircle size={18} aria-hidden /> Ask a question
+          </WhatsAppLink>
         </header>
 
         <div className="flex flex-col gap-3">
