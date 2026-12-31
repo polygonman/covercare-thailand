@@ -38,16 +38,12 @@ export default function FAQ() {
   const [open, setOpen] = useState<number | null>(null)
 
   return (
-    <section id="faq" className="py-20 relative">
+    <section id="faq" className="py-10 md:py-16 relative scroll-mt-20">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
-        <header className="text-center mb-14">
-          <span className="eyebrow">/ FAQ</span>
-          <h2 className="text-3xl md:text-4xl font-black mt-3 mb-4" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>
-            Everything before you commit.
+        <header className="text-center mb-7 md:mb-10">
+          <h2 className="text-3xl md:text-4xl font-black" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>
+            Common questions
           </h2>
-          <p className="text-lg" style={{ color: "var(--ink-600)" }}>
-            Every question you should ask before getting covered.
-          </p>
         </header>
 
         <div className="flex flex-col gap-3">
@@ -84,19 +80,19 @@ export default function FAQ() {
                   style={{ color: "var(--sky-500)" }}
                 />
               </button>
-              {open === i && (
-                <div
-                  className="px-6 pb-5 text-sm leading-relaxed"
-                  style={{
-                    color: "var(--ink-600)",
-                    borderTop: "1px solid var(--glass-border)",
-                    paddingTop: 16,
-                    marginLeft: 24,
-                  }}
-                >
-                  {a}
-                </div>
-              )}
+              {/* Always in the HTML, so search engines can read the answer too. */}
+              <div
+                hidden={open !== i}
+                className="px-6 pb-5 text-sm leading-relaxed"
+                style={{
+                  color: "var(--ink-600)",
+                  borderTop: "1px solid var(--glass-border)",
+                  paddingTop: 16,
+                  marginLeft: 24,
+                }}
+              >
+                {a}
+              </div>
             </div>
           ))}
         </div>

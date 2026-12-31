@@ -78,40 +78,46 @@ export function PlanAtAGlance({ p }: { p: PlanContent }) {
 }
 
 export function PlanCompare({ slug }: { slug: string }) {
-  const col = COMPARE.cols.findIndex((c) => c.slug === slug)
   return (
     <section className="py-10" style={{ background: "var(--ink-50)" }}>
       <div className={wrap}>
         <H2>Side by side</H2>
         <p className="text-sm mb-5" style={{ color: "var(--ink-700)" }}>The four plans we recommend most, from each plan&apos;s Allianz Ayudhya brochure. Swipe the table sideways on a phone.</p>
-        <div className="overflow-x-auto rounded-3xl" style={card}>
-          <table className="w-full text-sm" style={{ minWidth: 640 }}>
-            <thead>
-              <tr>
-                <th className="text-left px-4 py-3" />
-                {COMPARE.cols.map((c, i) => (
-                  <th key={c.slug} className="text-left px-4 py-3 font-bold" style={{ color: i === col ? "#fff" : "var(--navy-950)", background: i === col ? "var(--navy-800)" : undefined }}>
-                    {i === col ? c.name : <Link href={`/plans/${c.slug}`} className="hover:underline">{c.name}</Link>}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {COMPARE.rows.map((row) => (
-                <tr key={row.label} style={{ borderTop: "1px solid var(--ink-200)" }}>
-                  <td className="px-4 py-3 font-semibold" style={{ color: "var(--navy-950)" }}>{row.label}</td>
-                  {row.v.map((v, i) => (
-                    <td key={i} className="px-4 py-3" style={{ color: v === false ? "var(--ink-500)" : "var(--ink-700)", background: i === col ? "var(--sky-50)" : undefined, fontWeight: i === col ? 600 : 400 }}>
-                      {v === false ? "Not offered" : v}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <CompareTable slug={slug} />
       </div>
     </section>
+  )
+}
+
+export function CompareTable({ slug }: { slug: string }) {
+  const col = COMPARE.cols.findIndex((c) => c.slug === slug)
+  return (
+    <div className="overflow-x-auto rounded-3xl" style={card}>
+      <table className="w-full text-sm" style={{ minWidth: 640 }}>
+        <thead>
+          <tr>
+            <th className="text-left px-4 py-3" />
+            {COMPARE.cols.map((c, i) => (
+              <th key={c.slug} className="text-left px-4 py-3 font-bold" style={{ color: i === col ? "#fff" : "var(--navy-950)", background: i === col ? "var(--navy-800)" : undefined }}>
+                {i === col ? c.name : <Link href={`/plans/${c.slug}`} className="hover:underline">{c.name}</Link>}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {COMPARE.rows.map((row) => (
+            <tr key={row.label} style={{ borderTop: "1px solid var(--ink-200)" }}>
+              <td className="px-4 py-3 font-semibold" style={{ color: "var(--navy-950)" }}>{row.label}</td>
+              {row.v.map((v, i) => (
+                <td key={i} className="px-4 py-3" style={{ color: v === false ? "var(--ink-500)" : "var(--ink-700)", background: i === col ? "var(--sky-50)" : undefined, fontWeight: i === col ? 600 : 400 }}>
+                  {v === false ? "Not offered" : v}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 

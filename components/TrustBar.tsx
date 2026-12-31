@@ -1,37 +1,27 @@
-import { Award, Building2, Globe, Zap, FileCheck } from "lucide-react"
+import { BadgeCheck, Building2, MessageCircle, Trophy } from "lucide-react"
+import { credentials } from "@/lib/credentials"
 
 const items = [
-  { icon: Award,     label: "Allianz Authorised" },
-  { icon: Building2, label: "343 network hospitals" },
-  { icon: Globe,     label: "English Support" },
-  { icon: Zap,       label: "WhatsApp & LINE" },
-  { icon: FileCheck, label: "Direct billing at network hospitals" },
+  { icon: BadgeCheck, label: "Licensed advisor", sub: `OIC no. ${credentials.lifeAgentLicence}` },
+  { icon: Trophy, label: "MDRT member", sub: `No. ${credentials.mdrt}` },
+  { icon: Building2, label: "343 hospitals", sub: "in the network" },
+  { icon: MessageCircle, label: "In English", sub: "on WhatsApp and LINE" },
 ]
 
 export default function TrustBar() {
   return (
-    <section
-      style={{
-        background: "var(--glass-bg-tinted)",
-        backdropFilter: "var(--blur-md)",
-        WebkitBackdropFilter: "var(--blur-md)",
-        borderTop: "1px solid var(--glass-border)",
-        borderBottom: "1px solid var(--glass-border)",
-      }}
-    >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-3.5">
-        <div className="flex flex-wrap justify-center gap-x-8 gap-y-2">
-          {items.map(({ icon: Icon, label }) => (
-            <span
-              key={label}
-              className="flex items-center gap-1.5 text-sm font-medium whitespace-nowrap text-navy-700"
-            >
-              <Icon size={13} style={{ color: "var(--sky-500)", flexShrink: 0 }} />
-              {label}
+    <section style={{ background: "var(--glass-bg-tinted)", borderTop: "1px solid var(--glass-border)", borderBottom: "1px solid var(--glass-border)" }}>
+      <ul className="max-w-[1100px] mx-auto px-4 sm:px-6 py-4 grid grid-cols-2 md:grid-cols-4 gap-x-3 gap-y-3.5">
+        {items.map(({ icon: Icon, label, sub }) => (
+          <li key={label} className="flex items-center gap-2.5 min-w-0">
+            <Icon size={22} strokeWidth={1.75} aria-hidden className="shrink-0" style={{ color: "var(--sky-700)" }} />
+            <span className="leading-tight min-w-0">
+              <strong className="block text-sm" style={{ color: "var(--navy-900)" }}>{label}</strong>
+              <span className="block text-xs mt-0.5" style={{ color: "var(--ink-600)" }}>{sub}</span>
             </span>
-          ))}
-        </div>
-      </div>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

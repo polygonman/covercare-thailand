@@ -1,127 +1,77 @@
 "use client"
 
 import Link from "next/link"
-import { Award, BadgeCheck, Building2, Clock, ArrowRight, MessageCircle, Trophy } from "lucide-react"
+import { ArrowRight, CalendarClock, MessageCircle } from "lucide-react"
 import QuickRate from "@/components/QuickRate"
 import WhatsAppLink from "./WhatsAppLink"
 import LineLink from "./LineLink"
-import { credentials } from "@/lib/credentials"
-
-const trustStats = [
-  { icon: Award, label: "Allianz Ayudhya Authorised" },
-  ...(credentials.lifeAgentLicence
-    ? [{ icon: BadgeCheck, label: `OIC licence no. ${credentials.lifeAgentLicence}` }]
-    : []),
-  ...(credentials.mdrt ? [{ icon: Trophy, label: "MDRT member" }] : []),
-  { icon: Building2, label: "343 network hospitals" },
-  { icon: Clock, label: "Direct billing at network hospitals" },
-]
+import { PickProvider, usePick } from "./visual/pick"
+import AgeSexPicker from "./visual/AgeSexPicker"
+import PlanLadder from "./visual/PlanLadder"
+import { Fold, waLink } from "./visual/bits"
 
 export default function Hero() {
   return (
-    <section className="relative pt-36 pb-24 overflow-hidden">
+    <section className="relative pt-28 md:pt-36 pb-12 md:pb-20 overflow-hidden">
       <div className="orbs" aria-hidden="true">
         <span className="orb a" />
         <span className="orb b" />
         <span className="orb c" />
       </div>
 
-      <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6">
-        {/* On phones the price tool comes right after the headline, so a real price shows on the first screen. */}
-        <div className="grid md:grid-cols-2 gap-x-14 gap-y-8 md:gap-y-0 items-center">
-          {/* Left: copy */}
-          <div className="md:col-start-1 md:row-start-1 md:self-end">
-            <div
-              className="inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-full mb-6 uppercase tracking-widest"
-              style={{ background: "var(--navy-100)", color: "var(--navy-700)", border: "1px solid var(--navy-200)" }}
-            >
-              <Award size={11} /> Allianz Ayudhya · Authorised
-            </div>
-
-            <h1 className="text-4xl md:text-5xl font-black mb-5 leading-[1.05]" style={{ color: "var(--navy-950)", letterSpacing: "-0.04em" }}>
+      <PickProvider>
+        <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 grid lg:grid-cols-[0.85fr_1fr] gap-x-14 gap-y-7 items-center">
+          <div>
+            <h1 className="text-4xl md:text-5xl font-black mb-4 leading-[1.05]" style={{ color: "var(--navy-950)", letterSpacing: "-0.04em" }}>
               Health insurance for<br />
               <span className="gradient-text">foreigners in Thailand.</span>
             </h1>
-
-            <p className="text-lg leading-relaxed md:mb-8 max-w-lg" style={{ color: "var(--ink-600)" }}>
-              A licensed Allianz Ayudhya advisor who speaks English. We help you pick the right plan with real prices, then stay with you for hospital visits and claims.
+            <p className="text-lg leading-relaxed max-w-md" style={{ color: "var(--ink-600)" }}>
+              Allianz Ayudhya plans, explained in English by a licensed advisor.
             </p>
+            <div className="hidden lg:block mt-8"><Ask /></div>
           </div>
 
-          {/* Right: real quick rate */}
-          <div className="md:col-start-2 md:row-start-1 md:row-span-2">
-            <QuickRate compact />
+          <div className="rounded-[28px] p-4 sm:p-6" style={{ background: "var(--glass-bg-strong)", backdropFilter: "var(--blur-lg)", WebkitBackdropFilter: "var(--blur-lg)", border: "1px solid var(--glass-border)", boxShadow: "var(--glass-shadow-lg)" }}>
+            <h2 className="text-lg font-bold mb-3" style={{ color: "var(--navy-950)" }}>See your price</h2>
+            <AgeSexPicker />
+            <div className="mt-3"><PlanLadder /></div>
+            <p className="flex items-start gap-2 text-sm mt-3" style={{ color: "#9A3412" }}>
+              <CalendarClock size={16} aria-hidden className="shrink-0 mt-0.5" /> Double Care is open to new applicants until April 2027. Health can change, so start early.
+            </p>
+            <p className="text-xs mt-2" style={{ color: "var(--ink-600)", lineHeight: 1.5 }}>
+              Estimates for a healthy person in a standard job, with the required Whole Life A99/20 policy included. Allianz Ayudhya sets the final price after it reviews your health.
+            </p>
+            <Fold label="More plan sizes, and clinic visits" className="mt-3">
+              <QuickRate compact />
+            </Fold>
           </div>
 
-          <div className="md:col-start-1 md:row-start-2 md:self-start">
-            <div className="flex flex-wrap gap-3 mb-10">
-              <Link
-                href="/plans"
-                className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-all duration-150 hover:opacity-90"
-                style={{ background: "var(--sky-500)", boxShadow: "var(--glow-sky-soft)" }}
-              >
-                See plans &amp; rates <ArrowRight size={14} strokeWidth={2.5} />
-              </Link>
-              <WhatsAppLink
-                source="hero"
-                href={`https://wa.me/66611965363?text=${encodeURIComponent("Hi! I'm interested in health insurance for foreigners in Thailand.")}`}
-                className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-all duration-150 text-navy-800"
-                style={{
-                  background: "var(--glass-bg)",
-                  backdropFilter: "var(--blur-md)",
-                  WebkitBackdropFilter: "var(--blur-md)",
-                  border: "1px solid var(--glass-border)",
-                  boxShadow: "var(--glass-shadow)",
-                }}
-              >
-                <MessageCircle size={15} /> WhatsApp Now
-              </WhatsAppLink>
-              <LineLink
-                source="hero"
-                href="https://line.me/ti/p/~@covercareTH"
-                className="flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-all duration-150 text-navy-800"
-                style={{
-                  background: "var(--glass-bg)",
-                  backdropFilter: "var(--blur-md)",
-                  WebkitBackdropFilter: "var(--blur-md)",
-                  border: "1px solid var(--glass-border)",
-                  boxShadow: "var(--glass-shadow)",
-                }}
-              >
-                <MessageCircle size={15} style={{ color: "#06C755" }} /> LINE
-              </LineLink>
-            </div>
-
-            <div className="flex flex-wrap gap-5">
-              {trustStats.map(({ icon: Icon, label }) => (
-                <div key={label} className="flex items-center gap-1.5 text-sm text-ink-600">
-                  <Icon size={14} style={{ color: "var(--sky-500)", flexShrink: 0 }} />
-                  <span>{label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+          <div className="lg:hidden"><Ask /></div>
         </div>
-
-        {/* Meta pills */}
-        <div className="flex flex-wrap gap-3 mt-10 justify-center md:justify-start">
-          {["Real Allianz Ayudhya rates", "343 network hospitals", "Help with every claim"].map((label, i) => (
-            <span
-              key={i}
-              className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full text-ink-700"
-              style={{
-                background: "var(--glass-bg)",
-                backdropFilter: "var(--blur-md)",
-                WebkitBackdropFilter: "var(--blur-md)",
-                border: "1px solid var(--glass-border)",
-              }}
-            >
-              {i === 0 && <span className="dot-live" />}
-              {label}
-            </span>
-          ))}
-        </div>
-      </div>
+      </PickProvider>
     </section>
+  )
+}
+
+function Ask() {
+  const { pick } = usePick()
+  return (
+    <div className="flex flex-wrap gap-3">
+      <WhatsAppLink
+        source="hero"
+        href={waLink(`Hi! I'm ${pick.age}, ${pick.gender === "m" ? "male" : "female"}, and living in Thailand. Which Allianz health plan would fit me?`)}
+        className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-full text-base font-semibold text-white whitespace-nowrap"
+        style={{ background: "#15803D" }}
+      >
+        <MessageCircle size={18} aria-hidden /> Which one fits me?
+      </WhatsAppLink>
+      <LineLink source="hero" href="https://line.me/ti/p/~@covercareTH" className="inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-full text-base font-semibold text-navy-800" style={{ background: "#fff", border: "1px solid var(--ink-200)" }}>
+        <MessageCircle size={18} aria-hidden style={{ color: "#06C755" }} /> LINE
+      </LineLink>
+      <Link href="/plans" className="inline-flex items-center gap-1.5 min-h-12 px-2 text-base font-semibold" style={{ color: "var(--navy-700)" }}>
+        All plans <ArrowRight size={16} aria-hidden />
+      </Link>
+    </div>
   )
 }

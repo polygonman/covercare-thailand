@@ -48,7 +48,7 @@ const glassTile: React.CSSProperties = {
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="py-20 relative overflow-hidden">
+    <section id="contact" className="py-10 md:py-16 relative overflow-hidden">
       <div
         className="absolute pointer-events-none"
         aria-hidden="true"
@@ -60,18 +60,17 @@ export default function ContactSection() {
       />
 
       <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6">
-        <div className="grid md:grid-cols-2 gap-14 items-start">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-14 items-start">
           {/* Left: channels */}
           <div>
-            <span className="eyebrow">/ Talk to us</span>
             <h2
-              className="text-3xl md:text-4xl font-black mt-3 mb-4 leading-tight"
+              className="text-3xl md:text-4xl font-black mb-3 leading-tight"
               style={{ color: "var(--navy-900)", letterSpacing: "-0.04em" }}
             >
               Talk to a <span className="gradient-text">real human.</span>
             </h2>
-            <p className="text-lg leading-relaxed mb-8 max-w-md" style={{ color: "var(--ink-600)" }}>
-              No obligations, no jargon. Just an honest conversation about the best plan for your situation in Thailand.
+            <p className="text-lg leading-relaxed mb-5 max-w-md" style={{ color: "var(--ink-600)" }}>
+              No obligation. Ask in English, on the channel you like.
             </p>
 
             <div className="flex flex-col gap-3">
@@ -131,7 +130,7 @@ export default function ContactSection() {
           </div>
 
           {/* Right: form card */}
-          <div className="rounded-3xl p-8" style={glassTile}>
+          <div className="rounded-3xl p-5 sm:p-8" style={glassTile}>
             <ContactForm />
           </div>
         </div>

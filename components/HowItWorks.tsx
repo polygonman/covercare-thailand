@@ -1,68 +1,29 @@
+import { FileCheck2, ListChecks, MessageCircle } from "lucide-react"
+import { Heading, WRAP } from "./visual/bits"
+
 const steps = [
-  {
-    n: "01", est: "Step 1",
-    title: "Tell Me Your Situation",
-    desc: "Fill in the quick form or WhatsApp me directly. I'll ask a few questions to understand your needs, visa type, and budget.",
-  },
-  {
-    n: "02", est: "Step 2",
-    title: "Get Your Personalised Plan",
-    desc: "I compare relevant Allianz Ayudhya options and present the best fit with a clear breakdown — no insurance jargon.",
-  },
-  {
-    n: "03", est: "Step 3",
-    title: "Sign & Stay Supported",
-    desc: "You apply, and Allianz Ayudhya reviews your health answers. Once you're covered, we help with hospital visits, direct billing and claims.",
-  },
+  { icon: MessageCircle, title: "Tell us about you", desc: "Age, visa and budget" },
+  { icon: ListChecks, title: "Compare plans", desc: "Real prices, plain English" },
+  { icon: FileCheck2, title: "Apply", desc: "Allianz Ayudhya reviews your health answers" },
 ]
 
 export default function HowItWorks() {
   return (
-    <section className="py-20 relative">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <header className="text-center mb-14">
-          <span className="eyebrow">/ How it works</span>
-          <h2 className="text-3xl md:text-4xl font-black mt-3 mb-4" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>
-            Three steps. <span className="gradient-text">One advisor.</span>
-          </h2>
-          <p className="text-lg" style={{ color: "var(--ink-600)" }}>Simple process, personal service.</p>
-        </header>
-
-        <div className="grid md:grid-cols-3 gap-5">
-          {steps.map((s) => (
-            <div
-              key={s.n}
-              className="rounded-3xl p-7 flex flex-col gap-4 transition-all duration-200 hover:-translate-y-1"
-              style={{
-                background: "var(--glass-bg)",
-                backdropFilter: "var(--blur-md)",
-                WebkitBackdropFilter: "var(--blur-md)",
-                border: "1px solid var(--glass-border)",
-                boxShadow: "var(--glass-shadow)",
-              }}
-            >
-              <div className="flex items-start justify-between">
-                <div className="flex flex-col gap-0.5">
-                  <span
-                    className="text-4xl font-black"
-                    style={{ fontFamily: "var(--font-geist-mono)", color: "var(--navy-700)", letterSpacing: "-0.04em" }}
-                  >
-                    {s.n}
-                  </span>
-                  <span className="eyebrow">Step {s.n}</span>
-                </div>
-                <span
-                  className="text-xs font-medium px-2.5 py-1 rounded-full"
-                  style={{ background: "var(--sky-50)", color: "var(--sky-700)", border: "1px solid var(--sky-100)" }}
-                >
-                  ~ {s.est}
-                </span>
-              </div>
-              <h3 className="font-bold text-navy-900 text-lg">{s.title}</h3>
-              <p className="text-sm leading-relaxed" style={{ color: "var(--ink-600)" }}>{s.desc}</p>
-            </div>
+    <section className="py-10 md:py-16 relative">
+      <div className={WRAP}>
+        <Heading sub="Then we stay with you for hospital visits and claims.">Three steps to get covered</Heading>
+        <ol className="grid grid-cols-3 relative mt-7 max-w-3xl md:mx-auto">
+          <span aria-hidden className="absolute top-7 h-0.5" style={{ left: "16.6%", right: "16.6%", background: "var(--sky-300)" }} />
+          {steps.map((s, i) => (
+            <li key={s.title} className="relative flex flex-col items-center text-center px-1">
+              <span className="w-14 h-14 rounded-full flex items-center justify-center" style={{ background: "var(--navy-700)", color: "#fff", boxShadow: "0 0 0 5px var(--navy-50)" }}>
+                <s.icon size={24} strokeWidth={1.75} aria-hidden />
+              </span>
+              <h3 className="font-bold text-[15px] md:text-lg leading-snug mt-3" style={{ color: "var(--navy-950)" }}>{i + 1}. {s.title}</h3>
+              <p className="text-[13px] md:text-sm leading-snug mt-1" style={{ color: "var(--ink-600)" }}>{s.desc}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )
