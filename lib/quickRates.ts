@@ -66,7 +66,7 @@ export const BENEFITS: Record<"mdc" | "fc", string[]> = {
   fc: [
     "Ultra-high annual limit — ฿60M to ฿120M",
     "Higher room allowance: ฿10,000 a day (Platinum ฿80M) or ฿15,000 (Beyond Platinum ฿100M)",
-    "Check-ups, vaccinations and rehab included",
+    "Check-ups, vaccinations and rehab: included on ฿100M, with the as-charged OPD add-on on ฿80M",
     "Beyond Platinum ฿100M: out-patient visits and dental included",
     "Direct billing at network hospitals",
   ],

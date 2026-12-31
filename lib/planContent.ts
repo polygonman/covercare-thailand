@@ -111,15 +111,15 @@ export const PLAN_CONTENT: PlanContent[] = [
     engineId: "fc80",
     name: "My First Class Ultra — Platinum ฿80M",
     shortName: "First Class Ultra ฿80M",
-    tagline: "Top tier · best OPD & coverage",
+    tagline: "High limit · better room",
     positioning:
-      "High-limit protection at hospitals in Thailand: ฿80M a year, ฿10,000 a day for your room, and check-ups, vaccinations and rehab included.",
+      "High-limit protection at hospitals in Thailand: ฿80M a year and ฿10,000 a day for your room, with check-ups, vaccinations and rehab when you add out-patient cover.",
     bestFor:
-      "Designed for expats who want a much higher limit and room allowance than Double Care, with preventive care built in. A strong choice if broad cover in Thailand matters more than price.",
+      "Designed for expats who want a much higher limit and room allowance than Double Care, with preventive care available through the out-patient add-on. A strong choice if broad cover in Thailand matters more than price.",
     benefits: [
       "฿80M annual limit for substantial protection against major medical costs",
       "Room & board up to ฿10,000 a day; doctor fees, surgery, medicines and ICU room paid as charged within the annual limit",
-      "Annual health check-up up to ฿15,000, vaccinations up to ฿50,000 and rehab up to ฿20,000 a year (check-ups and vaccinations after 12 months)",
+      "With the as-charged OPD add-on: annual health check-up up to ฿15,000, vaccinations up to ฿50,000 and rehab up to ฿20,000 a year (check-ups and vaccinations after 12 months)",
       "Cover at hospitals in Thailand, with direct billing at network hospitals",
       "Open to new applicants aged 11–70, renewable each year to age 98 with cover to age 99",
     ],
@@ -133,7 +133,7 @@ export const PLAN_CONTENT: PlanContent[] = [
     ],
     planBetter: [
       "Add OPD if you see doctors often, so everyday care matches your strong in-patient cover",
-      "Choose this tier if you want a high room allowance and preventive care without paying for the ฿100M flagship",
+      "Choose this tier if you want a high room allowance without paying for the ฿100M flagship; add as-charged OPD to get check-ups and vaccinations",
       "Apply while younger to lock in a lower age band on a premium plan",
       "Compare it with Double Care ฿15M if most of what you need is in-patient cover",
     ],

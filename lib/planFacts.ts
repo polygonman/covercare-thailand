@@ -20,7 +20,7 @@ export const PLAN_STATS: Record<string, Stat[]> = {
   "first-class-ultra-80m": [
     { big: "฿80M", small: "a year, at hospitals in Thailand" },
     { big: "฿10,000", small: "a day for your room" },
-    { big: "฿15,000", small: "a year for a health check-up, after the first 12 months" },
+    { big: "Add-on", small: "out-patient cover, which also brings check-ups, vaccinations and rehab" },
     { big: "11–70", small: "age to join, then renew each year to 98" },
   ],
   "first-class-ultra-100m": [
@@ -41,7 +41,7 @@ export const PLAN_FIT: Record<string, { yes: string[]; no: string[] }> = {
     no: [
       "You see a doctor often and want out-patient visits included (here it's an add-on).",
       "You want a room allowance above ฿3,000 a day.",
-      "You want check-ups and vaccinations covered (First Class Ultra includes them).",
+      "You want larger check-up and vaccination cover (here ฿1,000 a year after 12 months; First Class Ultra ฿100M includes far more).",
     ],
   },
   "my-double-care-15m": {
@@ -52,14 +52,14 @@ export const PLAN_FIT: Record<string, { yes: string[]; no: string[] }> = {
     ],
     no: [
       "You see a doctor often and want out-patient visits included (here it's an add-on).",
-      "You want check-ups and vaccinations covered: First Class Ultra includes them.",
+      "You want larger check-up and vaccination cover (here ฿2,500 a year after 12 months; First Class Ultra ฿100M includes far more).",
       "Price matters most: the ฿8M tier has a ฿30,000 deductible version.",
     ],
   },
   "first-class-ultra-80m": {
     yes: [
       "You want a high room allowance: ฿10,000 a day.",
-      "You'd use the yearly check-up, vaccinations and rehab cover.",
+      "You'd add out-patient cover and use its yearly check-up, vaccinations and rehab.",
       "You want much higher limits than Double Care without the flagship price.",
     ],
     no: [
