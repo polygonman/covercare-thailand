@@ -4,7 +4,7 @@ import { BookOpen, ArrowRight } from "lucide-react"
 export default function GuideBanner() {
   return (
     <section
-      className="py-14 relative overflow-hidden"
+      className="py-10 md:py-14 relative overflow-hidden"
       style={{ background: "linear-gradient(135deg, var(--navy-800), var(--navy-950))" }}
     >
       {/* Subtle orb */}
@@ -17,7 +17,7 @@ export default function GuideBanner() {
           filter: "blur(60px)",
         }}
       />
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+      <div className="relative z-10 max-w-[75rem] mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
         <div className="flex items-start gap-5">
           <div
             className="hidden md:flex w-12 h-12 rounded-xl items-center justify-center flex-shrink-0"
@@ -27,14 +27,11 @@ export default function GuideBanner() {
           </div>
           <div>
             <p className="text-xs font-semibold mb-1.5 uppercase tracking-wider" style={{ color: "var(--sky-300)" }}>
-              Free Resource
+              Free PDF
             </p>
-            <h2 className="text-2xl font-black mb-2" style={{ color: "#fff", letterSpacing: "-0.02em" }}>
+            <h2 className="text-2xl lg:text-3xl font-black" style={{ color: "#fff", letterSpacing: "-0.02em" }}>
               The Expat&apos;s Complete Guide to Health Insurance in Thailand
             </h2>
-            <p className="text-sm leading-relaxed max-w-lg" style={{ color: "var(--navy-200)" }}>
-              Plain-English PDF covering plans, hospitals, claims, and visas — written by a licensed Allianz Ayudhya advisor.
-            </p>
           </div>
         </div>
         <div className="shrink-0">
@@ -44,7 +41,7 @@ export default function GuideBanner() {
             style={{ background: "var(--sky-500)", color: "#fff", boxShadow: "var(--glow-sky-soft)" }}
           >
             <BookOpen size={15} />
-            Download Free Guide
+            Get the guide
             <ArrowRight size={14} strokeWidth={2.5} />
           </Link>
         </div>

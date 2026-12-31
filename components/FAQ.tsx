@@ -1,7 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown } from "lucide-react"
+import { ChevronDown, MessageCircle } from "lucide-react"
+import WhatsAppLink from "./WhatsAppLink"
 import { annualPremium, mainContract, thb } from "@/lib/quickRates"
 
 // All-in yearly price for a healthy 35-year-old man, from the rate engine.
@@ -14,7 +15,7 @@ const faqs = [
   },
   {
     q: "Can I use my insurance at any hospital?",
-    a: "Yes, for emergency reimbursement. For direct billing (cashless treatment), our team will help you find the nearest network hospital that offers it for your policy — Allianz Ayudhya's network has 343 hospitals across Thailand, and the rules differ from hospital to hospital. The hospital pages on this site show each one's claim status.",
+    a: "Yes, at any hospital in Thailand. Where there's no direct billing, you pay first and claim back. For direct billing (cashless treatment), our team will help you find the nearest network hospital that offers it for your policy — Allianz Ayudhya's network has 343 hospitals across Thailand, and the rules differ from hospital to hospital. The hospital pages on this site show each one's claim status.",
   },
   {
     q: "How does the claims process work?",
@@ -38,16 +39,16 @@ export default function FAQ() {
   const [open, setOpen] = useState<number | null>(null)
 
   return (
-    <section id="faq" className="py-20 relative">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6">
-        <header className="text-center mb-14">
-          <span className="eyebrow">/ FAQ</span>
-          <h2 className="text-3xl md:text-4xl font-black mt-3 mb-4" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>
-            Everything before you commit.
+    <section id="faq" className="py-10 md:py-16 relative scroll-mt-20">
+      <div className="max-w-3xl lg:max-w-[75rem] mx-auto px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_1.7fr] lg:gap-16 lg:items-start">
+        <header className="text-center lg:text-left mb-7 md:mb-10 lg:mb-0">
+          <h2 className="text-3xl md:text-4xl font-black" style={{ color: "var(--navy-950)", letterSpacing: "-0.025em" }}>
+            Common questions
           </h2>
-          <p className="text-lg" style={{ color: "var(--ink-600)" }}>
-            Every question you should ask before getting covered.
-          </p>
+          <p className="hidden lg:block text-lg mt-1.5" style={{ color: "var(--ink-600)" }}>Yours isn&apos;t here? Ask us, in English.</p>
+          <WhatsAppLink source="faq" href={`https://wa.me/66611965363?text=${encodeURIComponent("Hi! I have a question about health insurance in Thailand.")}`} className="hidden lg:inline-flex items-center gap-2 min-h-12 px-6 mt-6 rounded-full text-base font-semibold text-white" style={{ background: "#15803D" }}>
+            <MessageCircle size={18} aria-hidden /> Ask a question
+          </WhatsAppLink>
         </header>
 
         <div className="flex flex-col gap-3">
@@ -76,7 +77,7 @@ export default function FAQ() {
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-sm leading-snug">{q}</span>
+                  <span className="text-sm lg:text-base leading-snug">{q}</span>
                 </span>
                 <ChevronDown
                   size={18}
@@ -84,19 +85,19 @@ export default function FAQ() {
                   style={{ color: "var(--sky-500)" }}
                 />
               </button>
-              {open === i && (
-                <div
-                  className="px-6 pb-5 text-sm leading-relaxed"
-                  style={{
-                    color: "var(--ink-600)",
-                    borderTop: "1px solid var(--glass-border)",
-                    paddingTop: 16,
-                    marginLeft: 24,
-                  }}
-                >
-                  {a}
-                </div>
-              )}
+              {/* Always in the HTML, so search engines can read the answer too. */}
+              <div
+                hidden={open !== i}
+                className="px-6 pb-5 text-sm lg:text-base leading-relaxed"
+                style={{
+                  color: "var(--ink-600)",
+                  borderTop: "1px solid var(--glass-border)",
+                  paddingTop: 16,
+                  marginLeft: 24,
+                }}
+              >
+                {a}
+              </div>
             </div>
           ))}
         </div>

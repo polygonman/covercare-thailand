@@ -10,6 +10,8 @@ import { PLAN_CONTENT, planBySlug, brochureEnNote, PLAN_IMAGE_SHADE } from "@/li
 import LastChanceNotice from "@/components/LastChanceNotice"
 import { Check, AlertCircle, Lightbulb, FileDown, MessageCircle, Phone, Mail, ArrowLeft, Languages } from "lucide-react"
 import LineLink from "@/components/LineLink"
+import VisualPlanPage from "@/components/visual/VisualPlanPage"
+import { PLAN_VISUALS } from "@/lib/planVisuals"
 import { PlanAtAGlance, PlanCompare, PlanHospitalAndClaims, BeforeYouApply } from "@/components/PlanSections"
 
 const wa = (t: string) => `https://wa.me/66611965363?text=${encodeURIComponent(t)}`
@@ -33,6 +35,20 @@ export default async function PlanDetail({ params }: { params: Promise<{ slug: s
   const { slug } = await params
   const p = planBySlug(slug)
   if (!p) notFound()
+
+  const visual = PLAN_VISUALS[p.slug]
+  if (visual) {
+    return (
+      <>
+        <Navbar />
+        <main className="fit-wide">
+          <VisualPlanPage p={p} v={visual} />
+        </main>
+        <Footer />
+        <FloatingCTA />
+      </>
+    )
+  }
 
   return (
     <>

@@ -154,7 +154,8 @@ export default function ContactForm() {
         className="text-xs rounded-xl px-4 py-3 mb-6"
         style={{ background: "var(--sky-50)", border: "1px solid var(--sky-100)", color: "var(--navy-700)", lineHeight: 1.5 }}
       >
-        <strong>Before you apply:</strong> Allianz Ayudhya requires you to already be in Thailand with a valid visa/work permit and a Thai phone number to issue a policy. Not there yet? Reach out anyway — we&apos;ll tell you exactly what to sort out before you land.
+        <strong>Before you apply:</strong>{" "}
+        Allianz Ayudhya requires you to already be in Thailand with a valid visa/work permit and a Thai phone number to issue a policy. Not there yet? Reach out anyway — we&apos;ll tell you exactly what to sort out before you land.
       </div>
 
       {/* Progress bar */}
