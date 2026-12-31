@@ -26,11 +26,11 @@ export default function DoublingChart({ limit }: { limit: PlanVisual["limit"] })
             {YEARS.map((y) => (
               <div key={y} className="flex-1 min-w-0 flex flex-col gap-0.5">
                 {y === 6 ? (
-                  <span className="text-center text-sm font-bold pb-1" style={{ color: "var(--navy-900)" }}>฿{base}M</span>
+                  <span className="text-center text-xs pb-1" style={{ color: "var(--ink-600)" }}>back to</span>
                 ) : (
-                  <span className="flex items-center justify-center text-sm font-bold" style={{ height: UNIT, borderRadius: "4px 4px 0 0", background: "var(--sky-300)", color: "var(--navy-950)" }}>+{doubled - base}</span>
+                  <span className="flex items-center justify-center text-[13px] sm:text-sm font-bold" style={{ height: UNIT, borderRadius: "4px 4px 0 0", background: "var(--sky-300)", color: "var(--navy-950)" }}>+{doubled - base}M</span>
                 )}
-                <span className="flex items-center justify-center text-sm font-bold" style={{ height: UNIT, background: "var(--navy-700)", color: "#fff", borderRadius: y === 6 ? "4px 4px 0 0" : 0 }}>{base}</span>
+                <span className="flex items-center justify-center text-[13px] sm:text-sm font-bold" style={{ height: UNIT, background: "var(--navy-700)", color: "#fff", borderRadius: y === 6 ? "4px 4px 0 0" : 0 }}>{base}M</span>
               </div>
             ))}
           </div>

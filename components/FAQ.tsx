@@ -14,7 +14,7 @@ const faqs = [
   },
   {
     q: "Can I use my insurance at any hospital?",
-    a: "Yes, for emergency reimbursement. For direct billing (cashless treatment), our team will help you find the nearest network hospital that offers it for your policy — Allianz Ayudhya's network has 343 hospitals across Thailand, and the rules differ from hospital to hospital. The hospital pages on this site show each one's claim status.",
+    a: "Yes, at any hospital in Thailand. Where there's no direct billing, you pay first and claim back. For direct billing (cashless treatment), our team will help you find the nearest network hospital that offers it for your policy — Allianz Ayudhya's network has 343 hospitals across Thailand, and the rules differ from hospital to hospital. The hospital pages on this site show each one's claim status.",
   },
   {
     q: "How does the claims process work?",

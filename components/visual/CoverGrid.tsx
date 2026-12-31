@@ -27,7 +27,7 @@ export default function CoverGrid({ v }: { v: PlanVisual }) {
   return (
     <div className="grid lg:grid-cols-[1.35fr_1fr] gap-4">
       <Band icon={<Check size={17} strokeWidth={3} aria-hidden />} color="#15803D" bg="#DCFCE7" title={`Paid at actual cost, within ฿${v.limit.base}M a year`}>
-        <ul className="grid grid-cols-3 sm:grid-cols-4 gap-2">{v.full.map((it) => <Tile key={it.label} it={it} />)}</ul>
+        <ul className="grid grid-cols-3 gap-2">{v.full.map((it) => <Tile key={it.label} it={it} />)}</ul>
       </Band>
       <Band icon={<Gauge size={16} strokeWidth={2.5} aria-hidden />} color="#92400E" bg="#FEF3C7" title="Paid up to a limit">
         <ul>

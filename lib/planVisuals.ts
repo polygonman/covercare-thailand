@@ -3,7 +3,7 @@
 // pages 2, 3 and 5): plan 2 = the 15M tier. Keep every value traceable to a brochure page.
 import type { LucideIcon } from "lucide-react"
 import {
-  Activity, Ambulance, Baby, BedDouble, Droplets, HeartPulse, Pill, Plane, Scissors, ScanLine, Stethoscope, Syringe, Siren,
+  Activity, Ambulance, Baby, BedDouble, Droplets, HandHeart, HeartPulse, Pill, Plane, Scissors, ScanLine, Stethoscope, Syringe, Siren,
 } from "lucide-react"
 
 export type CoverItem = { icon: LucideIcon; label: string; value?: string; note?: string }
@@ -29,6 +29,7 @@ export const PLAN_VISUALS: Record<string, PlanVisual> = {
     full: [
       { icon: Scissors, label: "Surgery" },
       { icon: Activity, label: "Intensive care" },
+      { icon: HandHeart, label: "Nursing in hospital" },
       { icon: HeartPulse, label: "Cancer treatment" },
       { icon: Droplets, label: "Dialysis" },
       { icon: ScanLine, label: "Scans and lab tests for a stay" },
@@ -111,7 +112,7 @@ export type LadderPlan = {
 
 export const LADDER: LadderPlan[] = [
   { slug: "my-double-care-8m", engineId: "mdc8", name: "Double Care ฿8M", limit: 8, doubled: 16, room: "฿3,000", clinic: "Add-on", clinicIn: false, why: "Lowest price", until: "April 2027" },
-  { slug: "my-double-care-15m", engineId: "mdc15", name: "Double Care ฿15M", limit: 15, doubled: 30, room: "฿6,000", clinic: "Add-on", clinicIn: false, why: "Good middle choice for a long stay", until: "April 2027" },
-  { slug: "first-class-ultra-80m", engineId: "fc80", name: "First Class Ultra ฿80M", limit: 80, room: "฿10,000", clinic: "Add-on", clinicIn: false, why: "Much higher limit, better room" },
-  { slug: "first-class-ultra-100m", engineId: "fc100", name: "First Class Ultra ฿100M", limit: 100, room: "฿15,000", clinic: "Included", clinicIn: true, why: "Clinic visits, dental and childbirth too" },
+  { slug: "my-double-care-15m", engineId: "mdc15", name: "Double Care ฿15M", limit: 15, doubled: 30, room: "฿6,000", clinic: "Add-on", clinicIn: false, why: "Good middle choice", until: "April 2027" },
+  { slug: "first-class-ultra-80m", engineId: "fc80", name: "First Class Ultra ฿80M", limit: 80, room: "฿10,000", clinic: "Add-on", clinicIn: false, why: "High limit, better room" },
+  { slug: "first-class-ultra-100m", engineId: "fc100", name: "First Class Ultra ฿100M", limit: 100, room: "฿15,000", clinic: "Included", clinicIn: true, why: "Clinic, dental and childbirth" },
 ]

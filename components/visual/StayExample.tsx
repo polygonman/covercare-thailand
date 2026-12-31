@@ -80,7 +80,8 @@ export default function StayExample({ roomPerDay, doctorPerDay }: { roomPerDay: 
       </div>
 
       <p className="text-sm md:col-span-2" style={{ color: "var(--ink-600)" }}>
-        <strong style={{ color: "var(--navy-900)" }}>Example only.</strong> We made up this bill; it isn&apos;t any hospital&apos;s price. It assumes a covered illness after the first 30 days and treatment Allianz Ayudhya accepts as necessary.
+        <strong style={{ color: "var(--navy-900)" }}>Example only.</strong>{" "}
+        We made up this bill; it isn&apos;t any hospital&apos;s price. It assumes a covered illness after the first 30 days and treatment Allianz Ayudhya accepts as necessary.
       </p>
     </div>
   )
