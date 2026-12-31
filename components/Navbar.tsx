@@ -47,8 +47,8 @@ export default function Navbar() {
           <Image src="/logo-wordmark.svg" alt="covercare" width={116} height={26} priority />
         </Link>
 
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-0.5 flex-1 justify-center">
+        {/* Desktop links. Below 1024px the full row does not fit, so tablets get the menu button. */}
+        <div className="hidden lg:flex items-center gap-0.5 flex-1 justify-center">
           {links.map((l) => (
             <Link
               key={l.href}
@@ -61,7 +61,7 @@ export default function Navbar() {
         </div>
 
         {/* Desktop CTA */}
-        <div className="hidden md:flex items-center gap-2 flex-shrink-0">
+        <div className="hidden md:flex items-center gap-2 flex-shrink-0 ml-auto">
           <Link
             href="/contact"
             className="text-sm font-medium text-navy-700 px-4 py-2 rounded-full border border-[rgba(0,30,77,0.12)] hover:bg-navy-50 transition-colors duration-150"
@@ -80,7 +80,7 @@ export default function Navbar() {
 
         {/* Mobile hamburger */}
         <button
-          className="md:hidden p-2 rounded-full hover:bg-navy-50 transition-colors"
+          className="lg:hidden p-2 rounded-full hover:bg-navy-50 transition-colors"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
           style={{ color: "var(--navy-700)", background: "transparent", border: "none", cursor: "pointer" }}
@@ -92,7 +92,7 @@ export default function Navbar() {
       {/* Mobile drawer */}
       {open && (
         <div
-          className="md:hidden fixed z-40 flex flex-col gap-1"
+          className="lg:hidden fixed z-40 flex flex-col gap-1"
           style={{
             top: 80,
             left: 16,

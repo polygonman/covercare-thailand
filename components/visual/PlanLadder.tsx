@@ -23,7 +23,7 @@ export default function PlanLadder({ current, across }: { current?: string; acro
               <span className="flex items-start justify-between gap-3 md:flex-col">
                 <span className="min-w-0">
                   <span className="block font-bold text-[15px] sm:text-base leading-tight" style={{ color: "var(--navy-950)" }}>{p.name}</span>
-                  <span className="block text-[13px] sm:text-sm mt-0.5 leading-snug" style={{ color: "var(--ink-600)" }}>{here ? "This page. " : ""}{p.why}</span>
+                  <span className="block text-[13px] sm:text-sm mt-0.5 leading-snug" style={{ color: "var(--ink-600)" }}>{here ? <>This page<span className="md:hidden">. {p.why}</span></> : p.why}</span>
                 </span>
                 <span className="text-right shrink-0 flex items-center gap-1 md:text-left md:w-full md:justify-between">
                   <span className="md:flex md:items-baseline md:gap-1.5">
