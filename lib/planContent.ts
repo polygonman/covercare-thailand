@@ -111,7 +111,7 @@ export const PLAN_CONTENT: PlanContent[] = [
     engineId: "fc80",
     name: "My First Class Ultra — Platinum ฿80M",
     shortName: "First Class Ultra ฿80M",
-    tagline: "Top tier · best OPD & coverage",
+    tagline: "High limit · better room",
     positioning:
       "High-limit protection at hospitals in Thailand: ฿80M a year and ฿10,000 a day for your room, with check-ups, vaccinations and rehab when you add out-patient cover.",
     bestFor:
