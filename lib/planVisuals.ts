@@ -237,3 +237,11 @@ export const LADDER: LadderPlan[] = [
   { slug: "first-class-ultra-80m", engineId: "fc80", name: "First Class Ultra ฿80M", limit: 80, room: "฿10,000", clinic: "Add-on", clinicIn: false, why: "High limit, better room" },
   { slug: "first-class-ultra-100m", engineId: "fc100", name: "First Class Ultra ฿100M", limit: 100, room: "฿15,000", clinic: "Included", clinicIn: true, why: "Clinic, dental and childbirth" },
 ]
+
+// First Class Ultra 80M, clinic add-on with a set amount a visit (OPDMFCPD), the ฿3,000 plan.
+// Company rate table, Apr 2026, job class 1 and 2. New applicants up to age 60 only.
+export const SET_VISIT = { perVisit: 3000, maxAge: 60 }
+export function setVisitPremium(age: number, gender: "m" | "f"): number | null {
+  if (age < 11 || age > SET_VISIT.maxAge) return null
+  return gender === "f" && age >= 16 ? 15050 : 10750
+}

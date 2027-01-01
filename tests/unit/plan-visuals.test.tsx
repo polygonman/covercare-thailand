@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest"
 import { fireEvent, render, screen } from "@testing-library/react"
-import { LADDER, PLAN_VISUALS, TEN_ILLNESSES, splitStay } from "@/lib/planVisuals"
+import { LADDER, PLAN_VISUALS, TEN_ILLNESSES, setVisitPremium, splitStay } from "@/lib/planVisuals"
 import { COMPARE } from "@/lib/planFacts"
 import { PLANS, annualPremium, opdPremium } from "@/lib/quickRates"
 import { planEstimate } from "@/lib/planReply"
@@ -49,6 +49,18 @@ describe("plan pictures", () => {
     expect(48159 + opdPremium(fc80, 35, "m")!).toBe(75506)
     expect(planEstimate({ planId: "fc100", age: 35, gender: "m" })).toBe(108093)
     expect(planEstimate({ planId: "fc100", age: 50, gender: "f" })).toBe(195922)
+  })
+
+  it("prices the set-amount clinic add-on as the brochure does, and stops at 60", () => {
+    // First Class Ultra brochure page 6, OPDMFCPD plan 3000, with the life policy.
+    const all = (age: number, gender: "m" | "f") => planEstimate({ planId: "fc80", age, gender })! + setVisitPremium(age, gender)!
+    expect(all(35, "m")).toBe(58909)
+    expect(all(35, "f")).toBe(72771)
+    expect(all(45, "m")).toBe(64943)
+    expect(all(45, "f")).toBe(80478)
+    expect(all(60, "m")).toBe(101567)
+    expect(all(60, "f")).toBe(103323)
+    expect(setVisitPremium(61, "m")).toBeNull()
   })
 
   it("labels the bill as an example and updates it with the room price", () => {

@@ -4,6 +4,7 @@ import { Check, MessageCircle, X } from "lucide-react"
 import WhatsAppLink from "@/components/WhatsAppLink"
 import { planEstimate } from "@/lib/planReply"
 import { PLANS, opdPremium, thb } from "@/lib/quickRates"
+import { SET_VISIT, setVisitPremium } from "@/lib/planVisuals"
 import { usePick } from "./pick"
 import { CARD, waLink } from "./bits"
 
@@ -11,9 +12,11 @@ export default function ClinicAddOns({ engineId, planName }: { engineId: string;
   const { pick } = usePick()
   const base = planEstimate({ planId: engineId, ...pick })
   const opd = opdPremium(PLANS.find((x) => x.id === engineId)!, pick.age, pick.gender)
+  const setVisit = setVisitPremium(pick.age, pick.gender)
+  const who = `I'm ${pick.age}, ${pick.gender === "m" ? "male" : "female"}.`
   const options = [
     { name: "Hospital only", price: base, yes: ["Hospital stays"], no: ["Clinic visits", "Check-ups, vaccines and rehab", "Dental"] },
-    { name: "With a set amount a visit", price: null, yes: ["Hospital stays", "30 clinic visits a year, ฿400 to ฿6,000 each"], no: ["Check-ups, vaccines and rehab", "Dental"] },
+    { name: "With a set amount a visit", price: base == null || setVisit == null ? null : base + setVisit, yes: ["Hospital stays", `30 clinic visits a year, up to ${thb(SET_VISIT.perVisit)} each. You can choose from ฿400 to ฿6,000`], no: ["Check-ups, vaccines and rehab", "Dental"] },
     {
       name: "With clinic visits at actual cost",
       price: base == null || opd == null ? null : base + opd,
@@ -29,8 +32,10 @@ export default function ClinicAddOns({ engineId, planName }: { engineId: string;
             <h3 className="text-base sm:text-lg font-bold" style={{ color: "var(--navy-950)" }}>{o.name}</h3>
             {o.price != null ? (
               <p className="mt-1"><strong className="text-2xl lg:text-3xl font-black" style={{ color: "var(--navy-900)", letterSpacing: "-0.02em" }}>{thb(o.price)}</strong> <span className="text-sm" style={{ color: "var(--ink-600)" }}>a year</span></p>
+            ) : i === 1 && pick.age > SET_VISIT.maxAge ? (
+              <p className="mt-1 text-base font-semibold" style={{ color: "var(--ink-700)" }}>New applicants up to age {SET_VISIT.maxAge} only</p>
             ) : (
-              <WhatsAppLink source="plan_detail_opd" href={waLink(i === 1 ? `Hi! How much is ${planName} with a set amount for each clinic visit? I'm ${pick.age}, ${pick.gender === "m" ? "male" : "female"}.` : `Hi! How much is ${planName} with clinic visits at actual cost? I'm ${pick.age}, ${pick.gender === "m" ? "male" : "female"}.`)} className="inline-flex items-center gap-1.5 min-h-11 text-base font-semibold underline self-start" style={{ color: "#15803D" }}>
+              <WhatsAppLink source="plan_detail_opd" href={waLink(`Hi! How much is ${planName} ${o.name.charAt(0).toLowerCase()}${o.name.slice(1)}? ${who}`)} className="inline-flex items-center gap-1.5 min-h-11 text-base font-semibold underline self-start" style={{ color: "#15803D" }}>
                 <MessageCircle size={17} aria-hidden /> Ask for this price
               </WhatsAppLink>
             )}

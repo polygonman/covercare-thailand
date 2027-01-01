@@ -25,6 +25,7 @@ import CoverStarts from "./CoverStarts"
 import Deductible from "./Deductible"
 import ClinicAddOns from "./ClinicAddOns"
 import EverydayCare from "./EverydayCare"
+import DentalNote from "./DentalNote"
 
 const WHITE = { background: "#fff" }
 const GREY = { background: "var(--ink-50)" }
@@ -132,12 +133,14 @@ export default function VisualPlanPage({ p, v }: { p: PlanContent; v: PlanVisual
             <>
               <Heading sub="Start with hospital care. Add clinic visits only if you'll use them.">Hospital only, or clinic visits too?</Heading>
               <ClinicAddOns engineId={p.engineId} planName={p.shortName} />
+              <DentalNote planName={p.shortName} />
             </>
           )}
           {v.everyday && (
             <>
               <Heading sub="On our other plans these are smaller, an add-on, or not offered.">Everyday care is already in</Heading>
               <EverydayCare items={v.everyday} />
+              <DentalNote planName={p.shortName} />
             </>
           )}
         </div>
