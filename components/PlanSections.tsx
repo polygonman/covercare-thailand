@@ -167,7 +167,7 @@ export function BeforeYouApply({ p }: { p: PlanContent }) {
     { icon: CalendarClock, text: p.slug === "my-double-care-8m" ? "New applicants can join at age 11 to 70. Children from 1 month 1 day to 10 years can join this tier only, with the ฿30,000 deductible." : "New applicants can join at age 11 to 70." },
     { icon: HeartPulse, text: "Allianz Ayudhya decides on your application from your health questions. Declare every condition: an undeclared one can get a claim refused." },
     { icon: FileText, text: "The plan sits on a small whole-life main contract (My Whole Life A99/20). It's in every price on this page." },
-    ...(isFc ? [{ icon: Clock, text: "Illness is covered from 30 days after the plan starts. Some benefits wait longer, such as 12 months for check-ups." }] : []),
+    ...(isFc ? [{ icon: Clock, text: "Illness is covered from 30 days after the plan starts. Some benefits wait longer, such as 12 months for check-ups (on ฿80M, only with the as-charged OPD add-on)." }] : []),
   ]
   return (
     <section className="py-10" style={{ background: "#fff" }} id="before-you-apply">

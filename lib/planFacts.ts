@@ -20,7 +20,7 @@ export const PLAN_STATS: Record<string, Stat[]> = {
   "first-class-ultra-80m": [
     { big: "฿80M", small: "a year, at hospitals in Thailand" },
     { big: "฿10,000", small: "a day for your room" },
-    { big: "Add-on", small: "out-patient cover, which also brings check-ups, vaccinations and rehab" },
+    { big: "Add-on", small: "out-patient cover; the as-charged one also brings check-ups, vaccinations and rehab" },
     { big: "11–70", small: "age to join, then renew each year to 98" },
   ],
   "first-class-ultra-100m": [
@@ -59,7 +59,7 @@ export const PLAN_FIT: Record<string, { yes: string[]; no: string[] }> = {
   "first-class-ultra-80m": {
     yes: [
       "You want a high room allowance: ฿10,000 a day.",
-      "You'd add out-patient cover and use its yearly check-up, vaccinations and rehab.",
+      "You'd add clinic visits at actual cost and use the yearly check-up, vaccinations and rehab that come with them.",
       "You want much higher limits than Double Care without the flagship price.",
     ],
     no: [

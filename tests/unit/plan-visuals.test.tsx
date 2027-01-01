@@ -1,7 +1,8 @@
 import { describe, it, expect } from "vitest"
 import { fireEvent, render, screen } from "@testing-library/react"
 import { LADDER, PLAN_VISUALS, TEN_ILLNESSES, setVisitPremium, splitStay } from "@/lib/planVisuals"
-import { COMPARE } from "@/lib/planFacts"
+import { PLAN_CONTENT } from "@/lib/planContent"
+import { COMPARE, PLAN_FIT, PLAN_STATS } from "@/lib/planFacts"
 import { PLANS, annualPremium, opdPremium } from "@/lib/quickRates"
 import { planEstimate } from "@/lib/planReply"
 import StayExample from "@/components/visual/StayExample"
@@ -68,5 +69,24 @@ describe("plan pictures", () => {
     expect(screen.getByText(/Example only/)).toBeInTheDocument()
     fireEvent.click(screen.getByRole("button", { name: "฿12,000" }))
     expect(screen.getByText("฿30,000")).toBeInTheDocument()
+  })
+})
+
+describe("First Class Ultra 80M summaries", () => {
+  it("name the actual-cost (as-charged) add-on wherever they promise check-ups or vaccines", () => {
+    const p = PLAN_CONTENT.find((x) => x.slug === "first-class-ultra-80m")!
+    const v = PLAN_VISUALS["first-class-ultra-80m"]
+    const lines = [
+      p.positioning,
+      ...p.bestFor.split(". "),
+      ...p.benefits,
+      ...p.planBetter,
+      ...PLAN_STATS[p.slug].map((s) => s.small),
+      ...PLAN_FIT[p.slug].yes,
+      ...v.not.map((i) => `${i.label} ${i.note ?? ""}`),
+      ...v.startsAfter.map((s) => s.what),
+    ].filter((t) => /check-?up|vaccin|rehab/i.test(t))
+    expect(lines.length).toBeGreaterThan(5)
+    for (const t of lines) expect(t).toMatch(/as-charged|actual cost/)
   })
 })

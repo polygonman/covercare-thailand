@@ -113,9 +113,9 @@ export const PLAN_CONTENT: PlanContent[] = [
     shortName: "First Class Ultra ฿80M",
     tagline: "High limit · better room",
     positioning:
-      "High-limit protection at hospitals in Thailand: ฿80M a year and ฿10,000 a day for your room, with check-ups, vaccinations and rehab when you add out-patient cover.",
+      "High-limit protection at hospitals in Thailand: ฿80M a year and ฿10,000 a day for your room, with check-ups, vaccinations and rehab when you add the as-charged out-patient (OPD) cover.",
     bestFor:
-      "Designed for expats who want a much higher limit and room allowance than Double Care, with preventive care available through the out-patient add-on. A strong choice if broad cover in Thailand matters more than price.",
+      "Designed for expats who want a much higher limit and room allowance than Double Care, with check-ups and vaccinations available through the as-charged OPD add-on. A strong choice if broad cover in Thailand matters more than price.",
     benefits: [
       "฿80M annual limit for substantial protection against major medical costs",
       "Room & board up to ฿10,000 a day; doctor fees, surgery, medicines and ICU room paid as charged within the annual limit",

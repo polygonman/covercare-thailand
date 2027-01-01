@@ -46,7 +46,7 @@ export default function ClinicAddOns({ engineId, planName }: { engineId: string;
           </li>
         ))}
       </ul>
-      <p className="text-sm mt-3" style={{ color: "var(--ink-600)" }}>Estimates for the age and sex you picked above, with the life policy included. Check-ups and vaccines start after 12 months.</p>
+      <p className="text-sm mt-3" style={{ color: "var(--ink-600)" }}>Estimates for the age and sex you picked above, with the life policy included. Check-ups and vaccines come only with clinic visits at actual cost, and start after 12 months.</p>
     </div>
   )
 }
