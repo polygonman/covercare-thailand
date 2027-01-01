@@ -7,8 +7,8 @@ import { waLink } from "./bits"
 export default function DentalNote({ planName }: { planName: string }) {
   return (
     <p className="text-sm lg:text-base mt-3" style={{ color: "var(--ink-700)" }}>
-      <strong style={{ color: "var(--navy-950)" }}>Planning dental work?</strong> The Thai and English brochures differ on when dental cover starts, so check with us before you book.{" "}
-      <WhatsAppLink source="plan_detail_dental" href={waLink(`Hi! When does dental cover start on ${planName}?`)} className="inline-flex items-center gap-1.5 min-h-11 font-semibold underline" style={{ color: "#15803D" }}>
+      <strong style={{ color: "var(--navy-950)" }}>Planning dental work?</strong> The Thai and English brochures differ on when dental cover starts, so check with us before you book.
+      <WhatsAppLink source="plan_detail_dental" href={waLink(`Hi! When does dental cover start on ${planName}?`)} className="flex w-fit items-center gap-1.5 min-h-11 font-semibold underline" style={{ color: "#15803D" }}>
         <MessageCircle size={16} aria-hidden /> Ask about dental
       </WhatsAppLink>
     </p>
